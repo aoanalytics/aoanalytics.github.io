@@ -3,421 +3,595 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#f8fafb" />
-<meta name="description" content="Alfred by A&amp;O Analytics is the human-in-the-loop agentic options research desk for beginner and intermediate traders. Agents read charts, options flow, dealer levels and news, explain every setup in plain English, and keep every result on a public record. Education, not advice." />
-<title>Alfred: know when to trade, know when to wait | A&amp;O Analytics</title>
+<meta name="theme-color" content="#05070B" />
+<title>Alfred: trade less, on purpose | A&amp;O Analytics</title>
+<meta name="description" content="Alfred by A&amp;O Analytics is an options research desk built against overtrading. You pick the tickers, premium and strikes. The model ranks every setup, agents scan your names all day, and you only act when a setup fits your plan. Education, not advice." />
 <link rel="canonical" href="https://tradewithao.com/" />
 <link rel="icon" href="/ao-logo-small.jpg" />
 <link rel="apple-touch-icon" href="/ao-logo-small.jpg" />
-<meta property="og:title" content="Alfred: know when to trade. Know when to wait." />
-<meta property="og:description" content="For beginner and intermediate options traders. Alfred's agents do the research, explain every setup and say when there is no trade. You make the call." />
+<meta property="og:title" content="Alfred: trade less. On purpose." />
+<meta property="og:description" content="Your tickers. Your premium. Your strikes. Alfred's agents scan your names all day and tell you when there is no trade. You make the call." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://tradewithao.com/" />
 <meta property="og:image" content="https://tradewithao.com/og-branded.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Alfred: know when to trade. Know when to wait." />
-<meta name="twitter:description" content="Your tickers. Your rules. Your AI research desk." />
+<meta name="twitter:title" content="Alfred: trade less. On purpose." />
+<meta name="twitter:description" content="Your tickers. Your rules. Agents that tell you when to wait." />
 <meta name="twitter:image" content="https://tradewithao.com/og-branded.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Alfred by A&O Analytics","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"1","priceCurrency":"USD","description":"$1 initial fee for 30 days, then $50 per month, plus applicable taxes"},"url":"https://tradewithao.com/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Alfred by A&O Analytics","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://tradewithao.com/","description":"Options research and education desk built against overtrading. Not financial advice. Never places trades.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Alfred","price":"1","priceCurrency":"USD","description":"$1 for the first 30 days, then $50 per month. Cancel anytime through Whop."}]}</script>
+<script>(function(){try{var t=localStorage.getItem("ao-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 <style>
-:root{--ink:#101720;--muted:#586677;--rule:#dce4e9;--paper:#f8fafb;--white:#fff;--mint:#00d6a4;--mintdeep:#009978;--rose:#ff365f;--yellow:#ffc83d;--blue:#188dff;--violet:#aa63ff;--charcoal:#0d1014;--soft:#edf5f3;--shadow:0 24px 80px rgba(18,31,41,.12)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:94px}body{margin:0;background:var(--white);color:var(--ink);font-family:Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}::selection{background:#a2f8dd;color:#14291f}.container{max-width:1370px;margin:auto;padding:0 32px}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.muted{color:var(--muted)}.section-title{font-size:clamp(40px,5.1vw,73px);letter-spacing:-.065em;line-height:1.02;margin:10px 0 20px;font-weight:750}.small-title{font-size:clamp(26px,3.1vw,42px);line-height:1.07;letter-spacing:-.053em;margin:10px 0}.body-lg{font-size:19px;line-height:1.65;color:#4c5968}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:750;border-radius:13px;padding:16px 22px;line-height:1;border:1px solid transparent;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--mint);color:#06231c;box-shadow:0 10px 20px #00cf9b27}.btn-primary:hover{background:#2ae8bd;box-shadow:0 14px 26px #00cf9b3d}.btn-dark{background:var(--ink);color:white}.btn-outline{background:transparent;color:inherit;border-color:#9fadb955}.btn-white{background:white;color:var(--ink)}.link{font-size:14px;font-weight:750;display:inline-flex;align-items:center;gap:8px}.link:hover{color:var(--mintdeep)}.pill{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--rule);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:750}.dot{width:7px;height:7px;border-radius:50%;background:var(--mint)}.site-header{position:sticky;top:0;z-index:90;background:#fffffff0;backdrop-filter:blur(18px);border-bottom:1px solid #e5eaee}.header-inner{height:80px;display:flex;align-items:center;gap:36px;justify-content:space-between}.wordmark{font-size:32px;font-weight:810;letter-spacing:-.085em;line-height:1;white-space:nowrap}.wordmark b{color:var(--mintdeep);font-weight:900}.wordmark small{display:block;font-size:8px;letter-spacing:.17em;font-weight:800;margin-top:5px;color:#58687a}.nav-links{display:flex;align-items:center;gap:30px;font-weight:650;font-size:13px}.nav-links a:hover{color:var(--mintdeep)}.header-actions{display:flex;align-items:center;gap:10px}.header-actions .btn{padding:13px 17px;font-size:13px}.icon-btn{border:1px solid var(--rule);border-radius:11px;background:transparent;width:40px;height:40px;font-size:19px;display:grid;place-items:center}.mobile-menu{display:none}
-.hero{background:radial-gradient(ellipse at 73% 16%,#e0fff6 0,transparent 29%),linear-gradient(#fff,#fbfcfd);overflow:hidden;padding-top:86px;padding-bottom:70px}.hero-grid{display:grid;grid-template-columns:42% 58%;align-items:center;gap:10px}.hero-copy{position:relative;z-index:2;padding-bottom:18px}.hero .eyebrow{color:#007e6b}.hero h1{font-weight:760;font-size:clamp(60px,6.1vw,95px);letter-spacing:-.077em;line-height:.99;margin:26px 0 30px;max-width:650px}.hero h1 em{font-style:normal;color:var(--mintdeep)}.hero-copy p{font-size:18px;line-height:1.55;max-width:520px;color:#526172}.hero-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:29px}.hero .caveat{font-size:12px;color:#8d98a5;margin-top:19px}.hero-proof{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:38px;color:#596a77;font-size:12px;font-weight:650}.hero-proof span:before{content:'✓';color:var(--mintdeep);font-weight:900;margin-right:8px}.product-stage{position:relative;padding:32px 0 32px 0;margin-right:-35px}.product-stage:before{content:'';position:absolute;inset:1% -5% 0 4%;background:linear-gradient(135deg,#b4f9e4,#cdeefc 45%,#f2d3ff);filter:blur(62px);opacity:.68}.product-window{position:relative;z-index:1;background:white;border:1px solid #cddbe0;border-radius:21px;box-shadow:0 30px 78px #28394530;overflow:hidden;transform:perspective(1450px) rotateY(-4deg);transform-origin:left center;transition:transform .35s}.product-window:hover{transform:perspective(1450px) rotateY(-1deg)}.product-toolbar{height:45px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #e7eef1;padding:0 14px;background:#f9fbfd}.lights{display:flex;gap:5px}.lights i{width:9px;height:9px;border-radius:50%;background:#dae4e9}.lights i:nth-child(1){background:#ff6964}.lights i:nth-child(2){background:#ffca49}.lights i:nth-child(3){background:#36c780}.toolbar-address{margin:auto;background:#fff;border:1px solid #e5e9ed;border-radius:7px;font-size:10px;color:#8b96a2;padding:6px 12px;min-width:36%;text-align:center}.stage-top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 13px;background:#fcfefe;gap:10px}.stage-brand{font-size:20px;font-weight:800;letter-spacing:-.06em}.stage-brand span{color:var(--mintdeep)}.stage-status{font-size:9px;color:#008d73;background:#e8fff7;border:1px solid #c2eedd;padding:6px 9px;border-radius:50px;font-weight:800}.stage-heading{padding:6px 20px 10px}.stage-heading h3{font-size:18px;letter-spacing:-.04em;margin:0}.stage-heading p{font-size:10px;margin:5px 0;color:#6b7f8d}.agents{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:0 16px 12px}.agent-card{background:#f6f8fa;border:1px solid #e2eaf0;padding:10px 7px;border-radius:10px;min-width:0}.agent-icon{height:24px;width:24px;display:grid;place-items:center;border-radius:8px;color:white;font-size:13px;margin-bottom:5px;font-weight:800}.agent-card span{display:block;font-size:9px;font-weight:800}.agent-card small{font-size:8px;color:#66798b}.index-label{font-size:9px;letter-spacing:.08em;font-weight:850;color:#637487;padding:2px 16px 8px}.tickers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:0 16px}.ticker{min-width:0;position:relative;min-height:128px;text-align:left;border:0;border-radius:10px;color:white;padding:12px 10px;overflow:hidden;box-shadow:inset 0 -2px #00000013;transition:transform .2s,filter .2s,outline .2s}.ticker:hover,.ticker.active{transform:translateY(-4px);outline:3px solid #08251b3d;filter:saturate(1.1)}.ticker.bull{background:linear-gradient(145deg,#0bdfae,#00a886)}.ticker.bear{background:linear-gradient(150deg,#ff6680,#ff325f)}.ticker.neutral{background:linear-gradient(145deg,#ffe47d,#ffc433);color:#222b35}.ticker-top{display:flex;justify-content:space-between;font-size:16px;font-weight:900}.ticker-price{font-size:15px;font-weight:850;margin-top:15px;letter-spacing:-.035em}.ticker-price span{display:block;font-size:9px;margin-top:3px;font-weight:650}.ticker-bottom{margin-top:16px;font-size:9px;font-weight:800;border-radius:5px;background:#ffffffd9;color:#252d33;display:inline-block;padding:5px 7px}.tickers .spark{position:absolute;right:-4px;top:53px;height:33px;width:82px;opacity:.88}.stage-bottom{display:grid;grid-template-columns:1fr 1.2fr;gap:9px;padding:13px 16px 18px}.stage-panel{background:white;border:1px solid #e2e9ed;border-radius:11px;padding:12px}.stage-panel-title{font-size:11px;font-weight:850;margin-bottom:9px}.stage-metrics{display:flex;gap:8px}.stage-metrics div{background:#f4f7fa;border-radius:7px;padding:9px;flex:1}.stage-metrics strong{display:block;font-size:14px}.stage-metrics small{font-size:8px;color:#7a8794}.mini-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.mini-cards span{border-radius:6px;background:#dffcf0;color:#007d62;font-size:9px;font-weight:800;padding:9px 6px;text-align:center}.mini-cards span:nth-child(2){background:#e7f3ff;color:#147bd9}.mini-cards span:nth-child(3){background:#f1e4ff;color:#8544c9}.stage-caption{position:relative;z-index:2;text-align:right;margin:9px 30px 0;color:#738493;font-size:10px}
-.brand-strip{background:#f2f6f7;border-top:1px solid #e7eff2;border-bottom:1px solid #e7eff2;padding:22px 0}.brand-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.brand-row span{font-size:13px;color:#506171;font-weight:700}.brand-row strong{color:#14222a}.brand-row span:before{content:'●';color:var(--mintdeep);font-size:10px;margin-right:8px}
-.workflow{padding:114px 0 120px;background:var(--white)}.split-head{display:grid;grid-template-columns:1fr .62fr;gap:60px;align-items:end;margin-bottom:42px}.split-head p{font-size:18px;line-height:1.5;color:var(--muted)}.workflow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.step{border:1px solid #e0e7eb;background:linear-gradient(white,#f9fbfc);border-radius:18px;padding:24px 18px 26px;min-height:256px;transition:transform .2s,box-shadow .2s}.step:hover{transform:translateY(-5px);box-shadow:0 20px 44px #10213113}.step-no{height:31px;width:31px;border-radius:50%;background:#092b2a;color:#7affd6;display:grid;place-items:center;font-size:13px;font-weight:900;margin-bottom:34px}.step h3{font-size:19px;letter-spacing:-.04em;margin:0 0 12px}.step p{font-size:14px;color:#5e6d7a;line-height:1.57;margin:0}.step:last-child{background:#dffff4;border-color:#b5efdd}.step:last-child .step-no{background:var(--mintdeep);color:white}
-.showcase{background:var(--charcoal);color:white;padding:111px 0 120px;overflow:hidden}.showcase .eyebrow{color:var(--mint)}.showcase .body-lg{color:#b1bcc5}.showcase-header{display:grid;grid-template-columns:.95fr 1fr;gap:50px;align-items:end;margin-bottom:40px}.showcase-tabs{display:flex;gap:9px;flex-wrap:wrap;justify-content:end}.showcase-tabs button{border:1px solid #3b4650;background:transparent;color:#d6e0e6;padding:12px 16px;border-radius:10px;font-weight:800;font-size:12px}.showcase-tabs button.active{background:var(--mint);color:#001f1b;border-color:var(--mint)}.showcase-body{display:grid;grid-template-columns:1.65fr .72fr;gap:20px;align-items:stretch}.shot-frame{border:1px solid #38434a;background:#06090b;border-radius:17px;padding:11px;box-shadow:0 30px 100px #0007;overflow:hidden}.shot-frame img{display:block;width:100%;border-radius:8px;max-height:560px;object-fit:contain;object-position:top}.shot-label{display:flex;justify-content:space-between;align-items:center;color:#9db1bd;font-size:11px;padding:14px 10px 5px;gap:10px}.shot-copy{border:1px solid #33404a;background:#191f24;border-radius:17px;padding:33px;display:flex;flex-direction:column;justify-content:center}.shot-copy .eyebrow{color:var(--mint)}.shot-copy h3{font-size:clamp(28px,3vw,46px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 12px}.shot-copy p{font-size:15px;line-height:1.65;color:#b8c4cb}.shot-copy .btn{margin-top:16px;align-self:flex-start}.data-foot{margin-top:16px;color:#8796a0;font-size:11px;line-height:1.5}
-.options{padding:118px 0;background:linear-gradient(180deg,#f6fafb,#fff)}.options-header{max-width:760px;margin-bottom:42px}.options-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.option{background:var(--white);border:1px solid #dce5eb;border-radius:19px;overflow:hidden;transition:box-shadow .2s,transform .2s;min-width:0}.option:hover{box-shadow:var(--shadow);transform:translateY(-4px)}.option-top{padding:22px 23px 12px;display:flex;justify-content:space-between;align-items:center}.option-top strong{font-size:18px}.option-top small{font-size:11px;font-weight:750}.option.itm{border-top:6px solid var(--mint)}.option.atm{border-top:6px solid var(--blue)}.option.otm{border-top:6px solid var(--violet)}.option.itm .option-type{color:#009b77}.option.atm .option-type{color:#1374d2}.option.otm .option-type{color:#7b42d8}.option-inner{padding:0 23px 22px}.option-ct{font-size:30px;letter-spacing:-.05em;margin:6px 0 3px;font-weight:850}.option-details{font-size:12px;color:#738496}.option-score{font-size:42px;font-weight:850;letter-spacing:-.06em}.option-score span{font-size:15px;color:#83929f;font-weight:650}.option-facts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.fact{border:1px solid #e7ecef;background:#f7f9fa;padding:12px;border-radius:10px;min-height:73px}.fact label{display:block;font-size:10px;font-weight:750;color:#788896;margin-bottom:7px}.fact b{font-size:17px;letter-spacing:-.035em}.option .action{margin-top:13px;border-radius:10px;width:100%;padding:13px;color:var(--ink);border:1px solid #c9d6de;background:white;font-size:13px;font-weight:850}.option .action:hover{background:#eafff6;border-color:var(--mintdeep)}.option-foot{text-align:center;color:#7f8d99;font-size:12px;margin-top:21px}
-.feature-section{padding:112px 0}.feature-head{margin-bottom:38px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card{border:1px solid #e1e8ec;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 14px 45px #25394a09;display:flex;flex-direction:column}.feature-visual{background:#dcebe8;height:235px;overflow:hidden;position:relative;display:grid;place-items:center}.feature-visual img{width:100%;height:100%;object-fit:cover;object-position:top center}.feature-card:nth-child(2) .feature-visual{background:#12171c}.feature-card:nth-child(3) .feature-visual{background:#eaf1ff}.feature-copy{padding:29px;flex:1;display:flex;flex-direction:column}.feature-copy .eyebrow{color:#008b73}.feature-copy h3{font-size:24px;letter-spacing:-.05em;margin:11px 0}.feature-copy p{font-size:14px;line-height:1.55;color:#667482;flex:1}
-.agent-section{padding:110px 0;background:#eff7f4}.agent-intro{display:grid;grid-template-columns:1fr .85fr;gap:60px;align-items:start;margin-bottom:40px}.agent-intro p{font-size:18px;line-height:1.6;color:#5c6b78}.agent-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}.agent-big{border:1px solid #dce8e6;border-radius:16px;background:white;padding:22px;min-height:185px}.agent-big .glyph{width:49px;height:49px;border-radius:14px;color:white;display:grid;place-items:center;font-size:22px;font-weight:850;box-shadow:0 9px 19px #0a203116}.agent-big h4{font-size:16px;letter-spacing:-.025em;margin:18px 0 7px}.agent-big p{font-size:12px;line-height:1.55;color:#5e6d77;margin:0}.agent-criteria{background:#fff;border-radius:15px;border:1px solid #d5e8df;padding:23px 30px;margin-top:23px;display:flex;align-items:center;justify-content:space-between;gap:25px}.agent-criteria strong{font-size:17px}.agent-criteria p{font-size:13px;color:#657783;line-height:1.55;margin:8px 0 0}
-.video-section{padding:110px 0;background:var(--white)}.video-cards{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:15px;margin-top:37px}.video{border-radius:18px;border:1px solid #dfe9ed;overflow:hidden;display:flex;flex-direction:column;background:#fafcfc}.video-cover{position:relative;height:235px;display:grid;place-items:center;overflow:hidden;background:#151c20}.video-cover img{width:100%;height:100%;object-fit:cover;filter:brightness(.54);position:absolute;inset:0}.video-cover:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50%,#00deac20,transparent 60%)}.play{width:66px;height:66px;border-radius:50%;background:var(--mint);color:#102620;border:0;font-size:23px;display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 0 0 12px #ffffff25}.play:hover{transform:scale(1.09)}.video-cover .slot{position:absolute;bottom:14px;left:17px;color:white;font-size:11px;z-index:1;font-weight:750}.video-copy{padding:24px;display:flex;flex:1;flex-direction:column}.video-copy h3{font-size:20px;letter-spacing:-.04em;margin:0 0 9px}.video-copy p{color:#6e7d88;font-size:13px;line-height:1.55;flex:1}.video-copy .link{margin-top:10px}
-.price-section{padding:110px 0;background:#0d1014;color:white}.price-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;align-items:center}.price-section .eyebrow{color:var(--mint)}.price-section p{color:#b4c0c8;font-size:18px;line-height:1.7;max-width:580px}.price-box{border:1px solid #3a4750;background:#1a2025;padding:40px;border-radius:24px}.price-box .cost{font-weight:850;letter-spacing:-.07em;font-size:65px}.price-box .cost small{font-size:16px;color:#acbbc3;letter-spacing:0}.price-box ul{list-style:none;padding:0;margin:23px 0 30px}.price-box li{padding:10px 0;border-bottom:1px solid #343f48;font-size:14px;color:#dce5e9}.price-box li:before{content:'✓';color:var(--mint);font-weight:900;margin-right:11px}.price-box .btn{width:100%}.fineprint{font-size:11px!important;color:#91a1ac!important;line-height:1.5!important;margin:14px 0 0!important}.faq-section{padding:112px 0}.faq-wrap{max-width:970px;margin:auto}.faq-wrap .section-title{text-align:center;margin-bottom:41px}.faq-wrap details{border-bottom:1px solid #dbe5ea;padding:22px 0}.faq-wrap summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:750;font-size:18px;gap:20px}.faq-wrap summary:after{content:'+';font-size:25px;color:var(--mintdeep);font-weight:400}.faq-wrap details[open] summary:after{content:'−'}.faq-wrap details p{color:#5e6f7e;line-height:1.65;font-size:15px;max-width:810px;margin:13px 0 0}.end-cta{margin:45px auto 0;max-width:1308px;border-radius:26px;background:#d8fff2;padding:78px 65px;display:flex;justify-content:space-between;align-items:center;gap:55px}.end-cta h2{font-size:clamp(34px,5vw,65px);line-height:1;letter-spacing:-.065em;margin:0 0 18px}.end-cta p{color:#3c6357;font-size:16px;margin:0}.footer{padding:73px 0 33px;background:white}.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;border-bottom:1px solid #e0e7e9;padding-bottom:45px}.footer-top .wordmark{font-size:35px}.footer-links{display:flex;gap:22px;flex-wrap:wrap;max-width:700px;font-size:13px;color:#495e70;font-weight:650}.footer-links a:hover{color:#009c77}.footer-bottom{display:flex;justify-content:space-between;align-items:end;gap:35px;padding-top:25px;color:#74848e;font-size:11px;line-height:1.6}.footer-bottom p{max-width:850px;margin:0}.footer-bottom span{white-space:nowrap}
-.modal-overlay{position:fixed;inset:0;z-index:400;background:#091419bc;display:none;align-items:center;justify-content:center;padding:25px;backdrop-filter:blur(10px)}.modal-overlay.open{display:flex}.modal{max-width:760px;width:100%;max-height:min(90vh,850px);overflow:auto;background:#fff;border-radius:22px;box-shadow:0 25px 100px #0007;color:#15212d}.modal-head{padding:27px 30px;border-bottom:1px solid #e3ebef;display:flex;justify-content:space-between;align-items:center;gap:15px}.modal-head h2{font-size:27px;letter-spacing:-.05em;margin:0}.modal-close{width:40px;height:40px;background:#f2f5f6;border:0;border-radius:10px;font-size:25px}.modal-body{padding:29px 30px 35px}.modal-body p{font-size:15px;line-height:1.62;color:#4f6474}.modal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.contract-modal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.contract-modal-grid div{background:#f2f6f8;padding:15px;border-radius:11px}.contract-modal-grid span{display:block;font-size:11px;color:#748493}.contract-modal-grid strong{display:block;font-size:23px;margin-top:6px}.demo-question{background:#0f191e;color:#fff;padding:22px;border-radius:15px}.demo-question label{font-size:12px;color:#8bf2cd;text-transform:uppercase;letter-spacing:.08em}.demo-question p{color:#ebf4f2;margin:12px 0 0}.tag{display:inline-block;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:800;background:#defbef;color:#007c5d}.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}.reveal.visible{opacity:1;transform:none}
-body[data-theme="dark"]{--ink:#f7fafc;--muted:#a5b4c0;--rule:#354047;--white:#11161a;--paper:#141a1e;--soft:#202d2b;background:#11161a;color:#f7fafc}body[data-theme="dark"] .site-header{background:#11161af0;border-color:#354047}body[data-theme="dark"] .icon-btn{color:#f7fafc}body[data-theme="dark"] .hero{background:radial-gradient(ellipse at 70% 18%,#11392d 0,transparent 28%),#11161a}body[data-theme="dark"] .hero-copy p,body[data-theme="dark"] .hero-proof,body[data-theme="dark"] .body-lg,body[data-theme="dark"] .split-head p{color:#a9b6bf}body[data-theme="dark"] .wordmark small{color:#c5d0d9}body[data-theme="dark"] .brand-strip{background:#191f24;border-color:#26353d}body[data-theme="dark"] .brand-row span,body[data-theme="dark"] .brand-row strong{color:#c7d1d9}body[data-theme="dark"] .workflow,body[data-theme="dark"] .options,body[data-theme="dark"] .feature-section,body[data-theme="dark"] .video-section,body[data-theme="dark"] .faq-section,body[data-theme="dark"] .footer{background:#11161a}body[data-theme="dark"] .step,body[data-theme="dark"] .option,body[data-theme="dark"] .feature-card,body[data-theme="dark"] .video,body[data-theme="dark"] .agent-big,body[data-theme="dark"] .agent-criteria{background:#1a2228;border-color:#36414b}body[data-theme="dark"] .step p,body[data-theme="dark"] .feature-copy p,body[data-theme="dark"] .option-details,body[data-theme="dark"] .video-copy p,body[data-theme="dark"] .agent-criteria p,body[data-theme="dark"] .faq-wrap details p{color:#abb9c3}body[data-theme="dark"] .fact{background:#232d34;border-color:#3a464e}body[data-theme="dark"] .agent-section{background:#18231f}body[data-theme="dark"] .option .action{background:#172229;border-color:#48615c;color:#b6fff0}body[data-theme="dark"] .modal{background:#192026;color:#f7fafc}body[data-theme="dark"] .modal-body p{color:#c2cfd8}body[data-theme="dark"] .contract-modal-grid div,body[data-theme="dark"] .modal-close{background:#29333a}body[data-theme="dark"] .end-cta{color:#101b1a}
-@media(max-width:1130px){.nav-links{gap:16px}.hero-grid{grid-template-columns:1fr}.hero-copy{max-width:850px}.hero h1{max-width:800px}.product-stage{margin-right:0}.product-window{transform:none}.showcase-body{grid-template-columns:1.4fr 1fr}.workflow-grid{grid-template-columns:repeat(3,1fr)}.agent-grid{grid-template-columns:repeat(3,1fr)}.feature-grid{grid-template-columns:repeat(2,1fr)}.video-cards{grid-template-columns:1fr 1fr}.video-cards .video:first-child{grid-column:span 2}}@media(max-width:770px){.container{padding:0 19px}.site-header .header-inner{height:70px;gap:12px}.header-actions .btn-outline{display:none}.header-actions .btn-primary{padding:12px}.mobile-menu{display:grid}.nav-links{display:none;position:absolute;left:0;top:70px;right:0;padding:20px;background:var(--white);flex-direction:column;align-items:stretch;box-shadow:0 25px 25px #0002}.nav-links.open{display:flex}.hero{padding:75px 0 57px}.hero h1{font-size:clamp(54px,13vw,77px)}.hero-copy p{font-size:16px}.hero-proof{gap:12px}.product-stage{margin:13px -12px 0}.agents{grid-template-columns:repeat(3,1fr)}.agents .agent-card:nth-child(n+4){display:none}.tickers{grid-template-columns:repeat(3,1fr)}.tickers .ticker:nth-child(n+4){display:none}.stage-bottom{grid-template-columns:1fr}.brand-row{justify-content:center;text-align:center}.split-head,.showcase-header,.agent-intro,.price-wrap{grid-template-columns:1fr;gap:18px}.workflow,.showcase,.options,.feature-section,.agent-section,.video-section,.price-section,.faq-section{padding:74px 0}.workflow-grid,.options-grid,.feature-grid,.agent-grid,.video-cards{grid-template-columns:1fr}.video-cards .video:first-child{grid-column:auto}.showcase-body{grid-template-columns:1fr}.showcase-tabs{justify-content:start}.shot-copy{padding:26px}.option-score{font-size:36px}.end-cta{margin:30px 19px 0;display:block;padding:45px 28px}.end-cta .btn{margin-top:24px}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:17px}.stage-caption{font-size:10px;text-align:center}.product-stage:before{opacity:.35}}@media(max-width:470px){.wordmark{font-size:26px}.header-actions .btn-primary{font-size:12px;padding:12px}.icon-btn{width:36px;height:36px}.hero h1{letter-spacing:-.069em}.hero-actions .btn{width:100%}.toolbar-address{font-size:8px}.ticker{min-height:112px}.ticker-price{font-size:12px}.stage-panel{padding:9px}.contract-modal-grid{grid-template-columns:1fr}.modal-head,.modal-body{padding:21px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
-
-/* Agent-connected feature concept */
-.chart-vision{padding:110px 0;background:#f3f8f6;border-top:1px solid #dae7e3;border-bottom:1px solid #dae7e3;color:#101720}.chart-intro{display:grid;grid-template-columns:1fr .72fr;gap:60px;align-items:end;margin-bottom:36px}.chart-vision .body-lg{max-width:780px}.chart-panel{background:#0b0e11;color:#f4f7fa;border-radius:20px;border:1px solid #304047;overflow:hidden;box-shadow:0 34px 90px #11282024}.chart-panel-top{padding:20px 25px;display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #26323a;align-items:center}.chart-panel-top strong{font-size:22px;letter-spacing:-.04em}.chart-panel-top .preview-badge{color:#ffc83c;font-size:10px;letter-spacing:.08em;border:1px solid #6c5b2b;border-radius:30px;padding:6px 11px;font-weight:800}.chart-content{display:grid;grid-template-columns:1.55fr 1fr;gap:0}.chart-image{min-height:390px;border-right:1px solid #243038;padding:22px;display:flex;align-items:center}.chart-image svg{width:100%;height:auto;max-height:370px}.chart-explainer{padding:28px 27px}.chart-explainer .eyebrow{color:#00daa7}.chart-explainer h3{font-size:30px;line-height:1.1;letter-spacing:-.045em;margin:10px 0 16px}.chart-explainer p{color:#c1ced4;line-height:1.6;font-size:14px}.chart-evidence{display:grid;gap:10px;margin:22px 0}.chart-evidence div{background:#171e23;border:1px solid #344047;border-radius:9px;padding:10px;font-size:12px}.chart-evidence b{color:#f3f8f9}.chart-evidence span{float:right;font-size:10px;color:#ffc83c}.chart-footnote{font-size:11px;color:#b2bfc6;margin-top:17px}.chart-vision .btn-primary{font-size:14px}body[data-theme="dark"] .chart-vision{background:#151d1a;border-color:#354a44;color:#f6faf8}
-@media(max-width:1100px){.chart-intro{grid-template-columns:1fr}.chart-content{grid-template-columns:1fr}.chart-image{border-right:0;border-bottom:1px solid #243038}.chart-image svg{max-height:400px}}@media(max-width:770px){.chart-vision{padding:75px 0}.chart-panel-top{padding:15px}.chart-panel-top strong{font-size:16px}.chart-explainer{padding:20px}}
-.option-score{line-height:1}.option-score span{display:block;margin-top:8px;letter-spacing:0}
-
-/* Personalized discipline story */
-.discipline{padding:118px 0;background:#0b1110;color:#f6fbf9;overflow:hidden;position:relative}.discipline:before{content:'';position:absolute;width:620px;height:620px;border-radius:50%;right:-210px;top:-280px;background:radial-gradient(circle,#00d6a426,transparent 67%)}.discipline-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:76px;align-items:center;position:relative}.discipline-copy .eyebrow{color:#68efc3}.discipline-copy .section-title{max-width:590px}.discipline-copy>p{max-width:570px;color:#aebbb7;font-size:18px;line-height:1.68}.discipline-points{display:grid;gap:1px;margin-top:32px;border-top:1px solid #293632}.discipline-points div{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:17px 0;border-bottom:1px solid #293632}.discipline-points strong{color:#74f0c8;font-size:13px;letter-spacing:.05em}.discipline-points span{color:#d0d9d5;font-size:13px;line-height:1.5}.decision-console{background:#121a18;border:1px solid #31403b;border-radius:23px;padding:12px;box-shadow:0 32px 100px #0008}.decision-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 18px;color:#9caea8;font-size:11px}.decision-bar b{color:#eaf5f1;font-size:14px}.decision-body{display:grid;grid-template-columns:1fr 1fr;gap:10px}.decision-card{border-radius:16px;padding:25px;min-height:360px;display:flex;flex-direction:column}.decision-card.wait{background:#201b0c;border:1px solid #695821}.decision-card.review{background:#0c2a22;border:1px solid #246551}.decision-status{display:flex;align-items:center;justify-content:space-between;gap:12px}.decision-status>span{font-size:11px;font-weight:850;letter-spacing:.12em}.decision-card.wait .decision-status>span{color:#ffd465}.decision-card.review .decision-status>span{color:#75f0c7}.decision-score{font-size:13px;color:#dfe8e4}.decision-card h3{font-size:34px;letter-spacing:-.05em;margin:50px 0 12px}.decision-card p{color:#b2c0ba;font-size:13px;line-height:1.6;margin:0}.evidence-list{display:grid;gap:9px;margin-top:auto;padding-top:26px}.evidence-list span{font-size:11px;color:#cbd6d2;padding:10px 11px;border-radius:8px;background:#ffffff08;border:1px solid #ffffff0e}.decision-foot{padding:14px 17px 7px;color:#7f938b;font-size:10px;line-height:1.5}.personalization{padding:118px 0;background:linear-gradient(180deg,#f4faf8,#fff)}.personal-head{display:grid;grid-template-columns:1fr .72fr;gap:65px;align-items:end;margin-bottom:44px}.personal-head>p{color:#5a6b67;font-size:18px;line-height:1.62}.personal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.personal-card{background:#fff;border:1px solid #dbe7e3;border-radius:18px;padding:26px;min-height:260px;box-shadow:0 16px 55px #163b2d0a}.personal-card .number{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#ddf9ef;color:#007e61;font-size:12px;font-weight:900}.personal-card h3{font-size:21px;letter-spacing:-.04em;margin:30px 0 11px}.personal-card p{font-size:13px;color:#667772;line-height:1.62;margin:0}.personal-callout{margin-top:14px;border:1px solid #b9e7d7;background:#e9fbf4;border-radius:19px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:34px}.personal-callout strong{display:block;font-size:20px;letter-spacing:-.03em}.personal-callout p{margin:6px 0 0;color:#4c6a60;font-size:13px;line-height:1.55}.personal-callout .pill{background:#fff;border-color:#9fdcc8;color:#00785c;flex:0 0 auto}.personal-note{font-size:11px;color:#75847f;margin-top:14px;line-height:1.55}body[data-theme="dark"] .personalization{background:#11161a}body[data-theme="dark"] .personal-head>p,body[data-theme="dark"] .personal-card p,body[data-theme="dark"] .personal-note{color:#a9b7b2}body[data-theme="dark"] .personal-card{background:#18211f;border-color:#34443f}body[data-theme="dark"] .personal-card .number{background:#15362c;color:#75efc8}body[data-theme="dark"] .personal-callout{background:#142a23;border-color:#315a4c}body[data-theme="dark"] .personal-callout p{color:#a9bbb4}body[data-theme="dark"] .personal-callout .pill{background:#1b342c;border-color:#3b6e5d;color:#82f4cd}
-@media(max-width:1030px){.discipline-grid,.personal-head{grid-template-columns:1fr;gap:34px}.personal-grid{grid-template-columns:1fr 1fr}}@media(max-width:770px){.discipline,.personalization{padding:76px 0}.decision-body,.personal-grid{grid-template-columns:1fr}.decision-card{min-height:310px}.personal-callout{display:block}.personal-callout .pill{margin-top:18px}.discipline-points div{grid-template-columns:90px 1fr}}
-</style>
-<style id="aox-nov1">
-.aox-who{padding:104px 0;background:#0b1110;color:#f3f8f6}.aox-who .eyebrow{color:var(--mint)}.aox-who h2{color:#fff}
-.aox-who p.lead{color:#b4c2c9;max-width:640px;font-size:18px;line-height:1.55;margin-top:14px}
-.aox-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.aox-col{background:#121a19;border:1px solid #22302d;border-radius:18px;padding:28px}.aox-col h3{margin:10px 0 8px;font-size:22px;letter-spacing:-.02em;color:#fff}
-.aox-col p{color:#aab8bf;line-height:1.55;margin:0}.aox-col .tag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7f8f96}
-.aox-col.me{border-color:#14b8a6;background:linear-gradient(180deg,rgba(20,184,166,.14),rgba(20,184,166,.03))}.aox-col.me .tag{color:#2dd4bf}
-.aox-col ul{margin:14px 0 0;padding-left:18px;color:#d5e2e6;line-height:1.7}
-.aox-oct{padding:104px 0;background:#0d1014;color:#eef2f6}.aox-oct .eyebrow{color:var(--mint)}.aox-oct h2{color:#fff}
-.aox-oct p.lead{color:#b4c2c9;max-width:680px;font-size:18px;line-height:1.55;margin-top:14px}
-.aox-oct-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;margin-top:40px;align-items:stretch}
-.aox-chart{background:#13181e;border:1px solid #252c36;border-radius:18px;padding:22px}.aox-chart h3{margin:0 0 10px;font-size:15px;color:#c6d0d9;font-weight:700}
-.aox-chart svg{width:100%;height:auto;display:block}.aox-chart text{fill:#8c98a6;font-size:12px;font-family:Inter,sans-serif}
-.aox-chart .g{stroke:#252c36;stroke-width:1}.aox-chart .om{fill:none;stroke:#14b8a6;stroke-width:3;stroke-linejoin:round}.aox-chart .spy{fill:none;stroke:#8c98a6;stroke-width:2;stroke-dasharray:5 5}
-.aox-chart .omd{fill:#14b8a6}.aox-chart .omt{fill:#2dd4bf;font-weight:800;font-size:13px}.aox-chart .spyt{fill:#aab4bf;font-weight:700}
-.aox-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.aox-stat{background:#13181e;border:1px solid #252c36;border-radius:16px;padding:20px}.aox-stat .v{font-size:32px;font-weight:900;letter-spacing:-.04em;color:#22c55e}
-.aox-stat .k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#2dd4bf;margin-bottom:6px}.aox-stat p{margin:6px 0 0;color:#aab4bf;font-size:14px;line-height:1.45}
-.aox-note{color:#8c98a6;font-size:13px;line-height:1.5;margin-top:22px;max-width:900px}.aox-note a{color:#2dd4bf}
-@media(max-width:900px){.aox-cols,.aox-oct-grid{grid-template-columns:1fr}.aox-who,.aox-oct{padding:72px 0}}
+:root{--bg:#05070B;--card:#0E1013;--card2:#13161A;--line:#23282F;--line2:#1B1F25;--line3:#2F3640;--ink:#F4F5F2;--soft:#C9CED4;--muted:#A3AAB3;--dim:#8A929C;--off:#5B636D;--g:#00E676;--g2:#5CFFA8;--gbtn:#00E676;--gbtn2:#5CFFA8;--onbtn:#05070B;--gold:#FFD43B;--red:#FF3B5C;--blue:#4C8DFF;--numc:#1F2A24;--gline:#0F5A36;--goldline:#5C4B0C;--blueline:#2B4C8C;--redline:#5A1A26;--goldbg:#2A2410;--gbg:#0B2A1B;--hdr:rgba(5,7,11,.86);--grid:rgba(255,255,255,.05);--orb:1;--shadow:rgba(0,0,0,.55);color-scheme:dark}
+:root[data-theme="light"]{--bg:#F6F7F9;--card:#FFFFFF;--card2:#EEF1F4;--line:#DFE4EA;--line2:#EAEEF2;--line3:#C9D1DA;--ink:#0B0F14;--soft:#323B45;--muted:#55606C;--dim:#68727E;--off:#A2AAB4;--g:#00874A;--g2:#00A85A;--gbtn:#00E676;--gbtn2:#33EE91;--onbtn:#05070B;--gold:#9A6F00;--red:#D81E45;--blue:#2361D6;--numc:#E2E8E5;--gline:#7FD9A9;--goldline:#E8CD7A;--blueline:#A9C3F2;--redline:#F2B3C0;--goldbg:#FFF3CC;--gbg:#DDF8EA;--hdr:rgba(246,247,249,.88);--grid:rgba(0,0,0,.05);--orb:.45;--shadow:rgba(20,30,40,.12);color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-theme]){--bg:#F6F7F9;--card:#FFFFFF;--card2:#EEF1F4;--line:#DFE4EA;--line2:#EAEEF2;--line3:#C9D1DA;--ink:#0B0F14;--soft:#323B45;--muted:#55606C;--dim:#68727E;--off:#A2AAB4;--g:#00874A;--g2:#00A85A;--gbtn:#00E676;--gbtn2:#33EE91;--onbtn:#05070B;--gold:#9A6F00;--red:#D81E45;--blue:#2361D6;--numc:#E2E8E5;--gline:#7FD9A9;--goldline:#E8CD7A;--blueline:#A9C3F2;--redline:#F2B3C0;--goldbg:#FFF3CC;--gbg:#DDF8EA;--hdr:rgba(246,247,249,.88);--grid:rgba(0,0,0,.05);--orb:.45;--shadow:rgba(20,30,40,.12);color-scheme:light}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);transition:background .25s,color .25s;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%}
+a{color:var(--g);text-decoration:none}a:hover{color:var(--g2)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sec{padding:84px 0;border-top:1px solid var(--line)}
+.eye{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--g);text-transform:uppercase}
+.h2{margin:0;font-size:44px;line-height:1.08;font-weight:900;letter-spacing:-.02em}
+.lead{margin:0;font-size:18px;color:var(--soft);line-height:1.5}
+.head{display:flex;flex-direction:column;gap:12px;max-width:820px}
+.col{display:flex;flex-direction:column;gap:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card b{font-size:16px}.card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.chip{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:4px 8px;border-radius:99px;border:1px solid var(--line3);color:var(--muted)}
+.chip.on{color:var(--g);border-color:var(--gline)}.chip.pp{color:var(--gold);border-color:var(--goldline)}.chip.bl{color:var(--blue);border-color:var(--blueline)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{background:var(--card2);color:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font:700 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.step.is-on{background:var(--gbtn);color:var(--onbtn);border-color:var(--g)}
+.shot{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block;background:var(--card)}
+.note{margin:0;font-size:12px;color:var(--dim);line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:800;border-radius:12px;padding:15px 22px;font-size:16px;min-height:48px}
+.btn.pri{background:var(--gbtn);color:var(--onbtn)}.btn.pri:hover{background:var(--gbtn2);color:var(--onbtn)}
+.btn.sec2{border:1px solid var(--line3);color:var(--ink)}.btn.sec2:hover{border-color:var(--g);color:var(--ink)}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--hdr);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{color:var(--ink);font-weight:900;font-size:26px;letter-spacing:-.02em}.logo:hover{color:var(--ink)}.logo span{color:var(--g)}
+.navlinks{display:flex;gap:22px;font-size:14px;font-weight:600;flex-grow:1}.navlinks a{color:var(--muted)}.navlinks a:hover{color:var(--ink)}
+.navcta{display:flex;gap:8px;margin-left:auto;align-items:center}
+.navcta .in{color:var(--ink);font-size:14px;font-weight:600;padding:12px 14px}
+.navcta .go{background:var(--gbtn);color:var(--onbtn);font-size:14px;font-weight:800;padding:11px 16px;border-radius:10px}
+/* hero */
+.hero{padding:92px 0 84px;position:relative;overflow:hidden}
+.hbg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hbg .o{position:absolute;border-radius:50%;opacity:var(--orb)}
+.hbg .o1{width:720px;height:720px;left:-180px;top:-260px;background:radial-gradient(circle,rgba(0,230,118,.34) 0,rgba(0,230,118,0) 62%);animation:drift1 18s ease-in-out infinite alternate}
+.hbg .o2{width:640px;height:640px;right:-180px;top:-20px;background:radial-gradient(circle,rgba(47,107,255,.3) 0,rgba(47,107,255,0) 62%);animation:drift2 22s ease-in-out infinite alternate}
+.hbg .o3{width:560px;height:560px;left:38%;bottom:-320px;background:radial-gradient(circle,rgba(0,184,212,.22) 0,rgba(0,184,212,0) 62%);animation:drift1 26s ease-in-out infinite alternate-reverse}
+.hbg .gl{position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 35%,#000 15%,transparent 72%)}
+@keyframes drift1{to{transform:translate(140px,90px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-160px,70px) scale(.9)}}
+.hero h1{margin:0;font-size:58px;line-height:1.04;font-weight:900;letter-spacing:-.03em}
+.hero h1 span{color:var(--g)}
+.stars{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}.stars b{font-size:15px;color:var(--gold)}
+video.vid{width:100%;border-radius:16px;border:1px solid var(--line);background:var(--card);display:block}
+/* how */
+.num{font-family:"JetBrains Mono",monospace;font-size:40px;font-weight:700;color:var(--numc);line-height:1}
+.track{height:3px;background:var(--line2);border-radius:3px;overflow:hidden}.track span{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--blue))}
+.reads{display:flex;gap:6px;flex-wrap:wrap}.reads span{font-size:12px;font-weight:800;padding:7px 10px;border-radius:99px;color:var(--onbtn)}
+/* trail */
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.trail{position:relative;isolation:isolate}
+.trail::before{content:'';position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 0 68%,#00E676 84%,#B6FFD6 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3.6s linear infinite;pointer-events:none}
+.trail.gold::before{background:conic-gradient(from var(--a),transparent 0 68%,#FFD43B 84%,#FFF1B8 90%,transparent 100%)}
+@keyframes spin{to{--a:360deg}}
+/* agents diagram */
+.beamwrap{background:radial-gradient(ellipse at 50% 50%,#0D1A14 0,#0A0C10 60%);border:1px solid var(--line);border-radius:20px;padding:24px;overflow:hidden}
+.beamwrap svg{width:100%;height:auto;display:block}
+.bp{fill:none;stroke:#1C2128;stroke-width:2}
+.bm{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:9 91;animation:beam 2.8s linear infinite}
+@keyframes beam{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 2.8s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+.vote span{font-size:15px}
+/* dashboard switch */
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;min-width:240px}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--gbtn);border-radius:9px;transition:transform .4s cubic-bezier(.3,1.35,.5,1);box-shadow:0 0 28px rgba(0,230,118,.35)}
+.seg.is-pro .pill{transform:translateX(100%)}
+.segb{position:relative;z-index:1;background:none;border:0;color:var(--soft);font:700 14px Inter,sans-serif;padding:10px 18px;cursor:pointer;min-height:44px;transition:color .3s}
+.segb.is-on{color:var(--onbtn)}
+.barhead{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+/* record */
+.card .big,.big{font-family:"JetBrains Mono",monospace;font-size:44px;font-weight:700;line-height:1}
+.up{color:var(--g)}.dn{color:var(--red)}
+.curve{height:170px;border:1px solid var(--line2);border-radius:10px;background:var(--card2)}
+.curve svg{width:100%;height:100%;display:block}
+.stat b{font-family:"JetBrains Mono",monospace;font-size:26px}
+.tbl{padding:0;gap:0;overflow:hidden}
+.row{display:grid;grid-template-columns:90px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.2fr) 90px;gap:12px;padding:14px 16px;border-top:1px solid var(--line2);font-size:14px;align-items:center}
+.row.h{border-top:0;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--dim)}
+.row .r{text-align:right}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);gap:16px}
+.b2{grid-column:span 2}.b2r{grid-row:span 2}
+.bento .card{transition:transform .3s ease,border-color .3s ease}.bento .card:hover{transform:translateY(-4px);border-color:var(--line3)}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.bub{max-width:88%;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.45}
+.bub.q{align-self:flex-end;background:var(--gbtn);color:var(--onbtn);font-weight:600;border-bottom-right-radius:4px}
+.bub.a{align-self:flex-start;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:4px}
+.dots{display:inline-flex;gap:4px;align-self:flex-start;padding:12px 14px;background:var(--card2);border:1px solid var(--line);border-radius:14px}
+.dots span{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:blink 1.2s infinite}.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.ruleline{font-family:"JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--g2);overflow-wrap:anywhere}
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{padding:28px;gap:14px}
+.plan .nm{font-size:20px;font-weight:800}
+.plan .pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.plan .pr b{font-size:42px;font-weight:900;letter-spacing:-.02em}.plan .pr span{font-size:15px;color:var(--muted)}
+.plan ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.plan li{font-size:15px;color:var(--soft);line-height:1.4;padding-left:26px;position:relative}
+.plan li:before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:900}
+.plan li.no{color:var(--off)}.plan li.no:before{content:"–";color:var(--off)}
+.plan .cta{margin-top:auto;text-align:center;font-weight:800;padding:15px;border-radius:12px;font-size:15px}
+.plan .cta.o{border:1px solid var(--line3);color:var(--ink)}.plan .cta.o:hover{border-color:var(--g)}
+.plan .cta.f{background:var(--gbtn);color:var(--onbtn)}
+.plan.hi{border:2px solid var(--gline);box-shadow:0 0 60px rgba(0,230,118,.12)}
+.tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.1em;padding:5px 10px;border-radius:99px}
+.tag.s{background:var(--goldbg);color:var(--gold)}.tag.g{background:var(--gbg);color:var(--g)}.tag.n{background:var(--card2);color:var(--muted)}
+.why{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:center;padding:24px}
+footer{padding:52px 0;border-top:1px solid var(--line)}
+footer nav{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;font-weight:600}footer nav a{color:var(--muted)}footer nav a:hover{color:var(--ink)}
+.tbtn{width:42px;height:42px;border-radius:10px;border:1px solid var(--line3);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.tbtn:hover{border-color:var(--g)}.tbtn svg{width:19px;height:19px}.tbtn .sun{display:none}
+:root[data-theme="light"] .tbtn .sun{display:block}:root[data-theme="light"] .tbtn .moon{display:none}
+.navcta .in{border:1px solid var(--line3);border-radius:10px;padding:10px 15px!important}.navcta .in:hover{border-color:var(--g);color:var(--ink)}
+.trail::before{opacity:var(--orb)}
+:root[data-theme="light"] .shot,:root[data-theme="light"] video.vid{box-shadow:0 18px 50px rgba(20,30,40,.12)}
+:root[data-theme="light"] .card{box-shadow:0 1px 2px rgba(20,30,40,.04)}
+:root[data-theme="light"] .plan.hi{box-shadow:0 0 50px rgba(0,180,90,.14)}
+.member{font-size:14px;color:var(--muted)}.member a{font-weight:700}
+@media (prefers-reduced-motion:reduce){.hbg .o,.bm,.ring,.trail::before,.dots span{animation:none!important}.bm{stroke-dasharray:none;opacity:.35}.seg .pill{transition:none}html{scroll-behavior:auto}}
+@media (max-width:980px){
+.grid2,.grid3,.plans,.why{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.navlinks{display:none}.h2{font-size:34px}.hero h1{font-size:44px}.hero{padding:64px 0 60px}.sec{padding:64px 0}
+.bento{grid-template-columns:minmax(0,1fr)}.b2,.b2r{grid-column:auto;grid-row:auto}
+.row{grid-template-columns:70px minmax(0,1fr) 70px}.row .hide{display:none}
+}
+@media (max-width:560px){
+.wrap{padding:0 16px}.hero h1{font-size:36px}.h2{font-size:30px}.lead{font-size:16px}.grid4{grid-template-columns:minmax(0,1fr)}
+.navcta{gap:6px}.navcta .in{padding:9px 11px!important;font-size:13px}.navcta .go{padding:10px 12px;font-size:13px}.tbtn{width:38px;height:38px}.logo{font-size:22px}.big{font-size:36px}.btn{width:100%}.seg{min-width:0;width:100%}.beamwrap{padding:10px}
+}
 </style>
 </head>
 <body>
-<header class="site-header" id="top"><div class="container header-inner">
-<a href="#top" class="wordmark" aria-label="Alfred by A&O Analytics home">alfred<b>.</b><small>BY A&amp;O ANALYTICS</small></a>
-<nav id="site-nav" class="nav-links" aria-label="Primary navigation"><a href="#how">How it works</a><a href="#discipline">Why Alfred</a><a href="#agents">Agents</a><a href="#record">Track record</a><a href="#pricing">Pricing</a><a href="/about/">About</a></nav>
-<div class="header-actions"><button class="icon-btn" id="theme-switch" title="Switch to dark mode" aria-label="Toggle dark mode">☾</button><a class="btn btn-outline" href="https://dashboard.tradewithao.com/">Log in</a><a class="btn btn-primary" href="https://whop.com/checkout/plan_GJwXJwksB3D0F/">Try Alfred for $1 <span aria-hidden="true">↗</span></a><button class="icon-btn mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false">☰</button></div>
-</div></header>
+
+<header class="top">
+<div class="wrap">
+<a href="#top" class="logo" aria-label="Alfred home">alfred<span>.</span></a>
+<nav class="navlinks" aria-label="Main">
+<a href="#how">How it works</a><a href="#agents">Agents</a><a href="#dashboard">Dashboard</a><a href="#record">Track record</a><a href="#tools">Tools</a><a href="#plans">Plans</a>
+</nav>
+<div class="navcta">
+<button type="button" class="tbtn" id="themeBtn" aria-label="Switch to light mode" title="Light or dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<a class="in" href="https://dashboard.tradewithao.com/login">Log in</a>
+<a class="go" href="https://dashboard.tradewithao.com/signup">Sign up</a>
+</div>
+</div>
+</header>
+
 <main>
-<section class="hero"><div class="container hero-grid">
-<div class="hero-copy"><span class="eyebrow">The human-in-the-loop agentic options research desk</span><h1>Know when to trade.<br><em>Know when to wait.</em></h1><p>Pick your tickers, budget and contracts. Alfred watches the chart, the options and the flow, prices the contracts that fit you, and tells you plainly when nothing does. You decide; Alfred never trades in your brokerage account.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="https://whop.com/checkout/plan_GJwXJwksB3D0F/">Try Alfred for $1 <span>↗</span></a><button class="btn btn-outline" data-modal="video" aria-label="Explore available product videos">▶ &nbsp;Watch the desk work</button></div>
-<div class="hero-proof"><span>Your watchlist and plan</span><span>Agents explain every read</span><span>Every result public</span><span>You make the call</span></div><p class="caveat">Research and education only · Product illustration · Snapshot examples are not live quotes. Options carry substantial risk.</p></div>
-<div class="product-stage"><div class="product-window"><div class="product-toolbar"><span class="lights"><i></i><i></i><i></i></span><span class="toolbar-address">Alfred / Today · interactive preview</span><span style="font-size:10px;color:#83909b">◎</span></div>
-<div class="stage-top"><span class="stage-brand">alfred<span>.</span></span><span class="stage-status">● RESEARCH DESK</span></div>
-<div class="stage-heading"><h3>Your markets. Your research.</h3><p>Specialized desk views, with underlying evidence and clear status.</p></div>
-<div class="agents"><div class="agent-card"><span class="agent-icon" style="background:#00a983">◎</span><span>Macro</span><small>Market context</small></div><div class="agent-card"><span class="agent-icon" style="background:#197dff">▥</span><span>Quant</span><small>Setup research</small></div><div class="agent-card"><span class="agent-icon" style="background:#8e47f4">⌁</span><span>Flow</span><small>Unusual activity</small></div><div class="agent-card"><span class="agent-icon" style="background:#f7b41e">⬡</span><span>Risk</span><small>Condition checks</small></div><div class="agent-card"><span class="agent-icon" style="background:#f93664">▤</span><span>News</span><small>Catalyst context</small></div></div>
-<div class="index-label">ILLUSTRATIVE INDEX SETUPS · SELECT A TILE</div>
-<div class="tickers" id="hero-tickers"><button class="ticker bear active" data-ticker="SPY"><span class="ticker-top">SPY <small>↗</small></span><span class="ticker-price">Research snapshot<span>Under review</span></span><svg viewBox="0 0 100 40" class="spark" aria-hidden="true"><polyline fill="none" stroke="white" stroke-width="2.5" points="0,6 10,12 22,9 31,23 40,19 48,30 60,22 70,33 82,27 100,36"/></svg><span class="ticker-bottom">BEARISH · 2/5</span></button><button class="ticker bear" data-ticker="SPX"><span class="ticker-top">SPX <small>↗</small></span><span class="ticker-price">Research snapshot<span>Wait</span></span><svg viewBox="0 0 100 40" class="spark" aria-hidden="true"><polyline fill="none" stroke="white" stroke-width="2.5" points="0,8 10,13 22,17 31,12 40,20 48,25 60,22 70,33 82,30 100,35"/></svg><span class="ticker-bottom">BEARISH · 2/5</span></button><button class="ticker bear" data-ticker="QQQ"><span class="ticker-top">QQQ <small>↗</small></span><span class="ticker-price">Research snapshot<span>Review</span></span><svg viewBox="0 0 100 40" class="spark" aria-hidden="true"><polyline fill="none" stroke="white" stroke-width="2.5" points="0,10 10,13 22,11 31,23 40,16 48,27 60,23 70,33 82,30 100,32"/></svg><span class="ticker-bottom">MIXED · 3/5</span></button><button class="ticker bull" data-ticker="NVDA"><span class="ticker-top">NVDA <small>↗</small></span><span class="ticker-price">Research snapshot<span>Review</span></span><svg viewBox="0 0 100 40" class="spark" aria-hidden="true"><polyline fill="none" stroke="white" stroke-width="2.5" points="0,35 10,32 22,28 31,32 40,17 48,22 60,11 70,17 82,6 100,3"/></svg><span class="ticker-bottom">BULLISH · 4/5</span></button><button class="ticker neutral" data-ticker="IWM"><span class="ticker-top">IWM <small>↗</small></span><span class="ticker-price">Research snapshot<span>Wait</span></span><svg viewBox="0 0 100 40" class="spark" aria-hidden="true"><polyline fill="none" stroke="#ad6810" stroke-width="2.5" points="0,22 10,28 22,19 31,23 40,14 48,23 60,11 70,20 82,12 100,15"/></svg><span class="ticker-bottom">NEUTRAL · 3/5</span></button></div>
-<div class="stage-bottom"><div class="stage-panel"><div class="stage-panel-title" id="stage-title">SPY · Research read</div><div class="stage-metrics"><div><strong id="stage-grade">2/5</strong><small>Setup alignment</small></div><div><strong id="stage-status">REVIEW</strong><small>Research state</small></div></div></div><div class="stage-panel"><div class="stage-panel-title">Explore three contract profiles</div><div class="mini-cards"><span>ITM</span><span>ATM</span><span>OTM</span></div><button class="link" style="border:0;background:none;margin-top:12px;color:#047e67;padding:0" data-modal="contracts">View research comparison ↗</button></div></div>
-</div><div class="stage-caption">Interactive concept based on Alfred's product design—not a live market feed.</div></div>
-</div></section>
-<div class="brand-strip"><div class="container brand-row"><span><strong>Built for developing traders</strong>, beginner to intermediate</span><span>0DTE through LEAPS</span><span>Agents graded in public</span><span>We don't sell alerts</span></div></div>
-<section class="aox-who" id="who"><div class="container"><span class="eyebrow">Who Alfred is for</span><h2 class="section-title">Options tools are built for experts.<br>Alfred is built for everyone else.</h2><p class="lead">Developing traders, beginner to intermediate, piece together charts, chains, flow, news and socials, and by the time they decide, the move is gone. Alfred bridges information and execution, with you in the loop.</p>
-<div class="aox-cols"><div class="aox-col"><span class="tag">Expert tools</span><h3>Data, if you already know what to do with it</h3><p>Charts, flow feeds and option chains are powerful, but they assume you can read and combine them fast enough to act.</p></div>
-<div class="aox-col"><span class="tag">Signal groups</span><h3>Alerts to copy</h3><p>Someone else's entry, no explanation, and no record of the losses. You learn nothing and depend on the next alert.</p></div>
-<div class="aox-col me"><span class="tag">Alfred</span><h3>Research, explained. Your call.</h3><ul><li>Every ticker rated 1 to 5, across 0DTE to LEAPS</li><li>Agents explain what supports it and what would prove it wrong</li><li>Says when there is no trade</li><li>We don't sell alerts. Our agents are graded in public</li></ul></div></div></div></section>
-<section class="workflow" id="how"><div class="container"><div class="split-head"><div><span class="eyebrow" style="color:#008c70">The Alfred workflow</span><h2 class="section-title">From market noise<br>to a clearer next step.</h2></div><p>Five connected steps. No juggling ten tabs or accepting somebody else’s broadcast entry. The work starts with your markets and ends with your decision.</p></div><div class="workflow-grid"><div class="step reveal"><span class="step-no">01</span><h3>Define your desk.</h3><p>Select the tickers, strategies, expiries and risk limits that matter to you.</p></div><div class="step reveal"><span class="step-no">02</span><h3>Let Alfred scan.</h3><p>Continuously organize technicals, flow, gamma, volatility and news in one view.</p></div><div class="step reveal"><span class="step-no">03</span><h3>Read the grade.</h3><p>See why the desk says WAIT or REVIEW, including supporting and conflicting evidence.</p></div><div class="step reveal"><span class="step-no">04</span><h3>Compare contracts.</h3><p>Study premium, liquidity, Greeks and plan fit across ITM, ATM and OTM structures.</p></div><div class="step reveal"><span class="step-no">05</span><h3>Plan. Manage. Review.</h3><p>Prepare the idea, track the position and learn from the outcome. Execution stays yours.</p></div></div></div></section>
-<section class="discipline" id="discipline"><div class="container discipline-grid"><div class="discipline-copy"><span class="eyebrow">The discipline layer</span><h2 class="section-title">The edge is not always a trade.</h2><p>The expensive mistakes often begin before an order: chasing a move, forcing mixed evidence, or choosing a contract that does not fit the plan. Alfred is designed to make restraint visible—not bury it behind another stream of signals.</p><div class="discipline-points"><div><strong>WAIT</strong><span>The evidence is incomplete, conflicted, stale or outside the saved plan.</span></div><div><strong>REVIEW</strong><span>A setup has enough alignment to investigate, with the risks and disagreements still attached.</span></div><div><strong>YOU DECIDE</strong><span>Alfred organizes research. It does not place the retail customer’s brokerage order.</span></div></div></div><div class="decision-console reveal" aria-label="Illustrative WAIT and REVIEW comparison"><div class="decision-bar"><b>Alfred · evidence state</b><span>ILLUSTRATIVE RESEARCH EXAMPLE</span></div><div class="decision-body"><article class="decision-card wait"><div class="decision-status"><span>WAIT</span><b class="decision-score">3/5</b></div><h3>Patience is a valid position.</h3><p>Mixed trend, location and flow. No contract evaluation until the underlying setup qualifies.</p><div class="evidence-list"><span>↗ Momentum is improving</span><span>— Dealer level blocks the path</span><span>! Confirmation is still missing</span></div></article><article class="decision-card review"><div class="decision-status"><span>REVIEW</span><b class="decision-score">5/5</b></div><h3>Now inspect the structure.</h3><p>Setup evidence aligns. Compare premium, spread, Greeks, expiry and risk-budget fit before deciding.</p><div class="evidence-list"><span>✓ Trend and location align</span><span>✓ Options activity adds context</span><span>↗ Three contract profiles to compare</span></div></article></div><div class="decision-foot">Grades organize research criteria; they are not probabilities of profit or instructions to trade.</div></div></div></section>
-<section class="showcase" id="platform"><div class="container"><div class="showcase-header"><div><span class="eyebrow">The product, not a promise</span><h2 class="section-title">The desk you<br>actually use.</h2><p class="body-lg">Simple when you want clarity. Pro when you want depth. A shared research foundation designed to keep every piece of evidence in reach.</p></div><div class="showcase-tabs" role="tablist" aria-label="Product screenshots"><button type="button" role="tab" class="active" data-showcase="simple" aria-selected="true" tabindex="0">Simple</button><button type="button" role="tab" data-showcase="pro" aria-selected="false" tabindex="-1">Pro contracts</button><button type="button" role="tab" data-showcase="flow" aria-selected="false" tabindex="-1">Flow Intelligence</button></div></div><div class="showcase-body"><div class="shot-frame"><img id="showcase-img" src="/images/alfred-v2/alfred-cbc69c641d5b.webp" alt="Captured A&O dashboard with setup tiles and index summaries" loading="lazy" /><div class="shot-label"><span id="showcase-label">Customer dashboard · October 26, 2026 captured screen</span><span>Selected product view</span></div></div><div class="shot-copy"><span class="eyebrow" id="showcase-overline">Simple Mode</span><h3 id="showcase-heading">Familiar, colorful, immediate.</h3><p id="showcase-desc">The index tiles and Top 10 cards your beta traders already use. Alfred puts market context and individual setup statuses in one glance, without hiding the research behind the colors.</p><a href="https://dashboard.tradewithao.com/" class="btn btn-primary">Explore Alfred <span>↗</span></a><div class="data-foot" id="showcase-note">Screenshot sourced from the user-provided dashboard capture. Quotes shown in the image are historical, not current prices.</div></div></div></div></section>
-<section class="personalization" id="personalization"><div class="container"><div class="personal-head"><div><span class="eyebrow" style="color:#00886b">One desk. Your operating rules.</span><h2 class="section-title">Personalized before the market opens.</h2></div><p>Alfred’s job is not to send the same call to every trader. It keeps the market-wide research intact, then shows how the setup relates to the markets, horizons and limits you chose.</p></div><div class="personal-grid"><article class="personal-card reveal"><span class="number">01</span><h3>Markets &amp; watchlists</h3><p>Focus the desk on the indices, stocks and themes you actually follow.</p></article><article class="personal-card reveal"><span class="number">02</span><h3>Strategies &amp; expiries</h3><p>Research fast 0DTE context, weekly structures, swing trades or longer-dated ideas.</p></article><article class="personal-card reveal"><span class="number">03</span><h3>Risk-budget fit</h3><p>Compare contract cost with saved allocation and position limits. See when a setup is outside the plan.</p></article><article class="personal-card reveal"><span class="number">04</span><h3>Personal watch alerts</h3><p>Optional 5/5 browser alerts monitor your desk for qualifying setups—not a mass entry copied to everyone.</p></article></div><div class="personal-callout"><div><strong>Market evidence stays consistent. Plan fit becomes personal.</strong><p>Alfred can show the same setup to two traders while making different risk-budget constraints visible. It never turns a fit label into a guarantee.</p></div><span class="pill">PERSONALIZED RESEARCH · HUMAN EXECUTION</span></div><p class="personal-note">Feature availability and live data depend on the released dashboard, market-data status and browser notification permission. Alerts and grades are research aids, not recommendations.</p></div></section>
-<section class="chart-vision" id="agent-chart"><div class="container"><div class="chart-intro"><div><span class="eyebrow" style="color:#008f76">Next-generation chart intelligence · staged concept</span><h2 class="section-title">A chart that<br>shows its work.</h2></div><div><p class="body-lg">Follow price, flow and changing market structure through a single evidence trail. Select an event to see what a research module observed, what it inferred, and what challenged the original thesis.</p><a class="btn btn-primary" href="/v2/agent-chart.html">Try the interactive agent chart ↗</a></div></div><div class="chart-panel"><div class="chart-panel-top"><strong>SPY · Price, flow &amp; research evidence</strong><span class="preview-badge">PRODUCT CONCEPT · SYNTHETIC DATA</span></div><div class="chart-content"><div class="chart-image"><svg role="img" aria-label="Illustrative price chart with colored event markers, horizontal estimated levels and volume histogram" viewBox="0 0 850 440"><defs><linearGradient id="chartglow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#00d2a5" stop-opacity=".16"/><stop offset="1" stop-color="#00d2a5" stop-opacity="0"/></linearGradient></defs><g stroke="#2e3a40" stroke-width="1"><path d="M30 40H823M30 120H823M30 200H823M30 280H823M30 360H823M30 40V400M180 40V400M330 40V400M480 40V400M630 40V400M823 40V400"/></g><path d="M30 155L110 143 195 140 300 143 390 138 495 141 610 140 705 139 823 136" fill="none" stroke="#009cf4" stroke-width="3"/><path d="M30 230L90 237 155 203 210 180 270 191 320 167 373 187 425 199 484 179 528 216 574 204 628 195 690 228 738 199 823 221" fill="none" stroke="#00d5a2" stroke-width="3.2"/><path d="M30 230L90 237 155 203 210 180 270 191 320 167 373 187 425 199 484 179 528 216 574 204 628 195 690 228 738 199 823 221V360H30Z" fill="url(#chartglow)"/><path d="M30 96H823" stroke="#00d5a2" stroke-width="2"/><path d="M30 277H823" stroke="#ff3d63" stroke-width="2"/><path d="M30 256C150 242 250 255 350 260S570 280 680 251S780 245 823 237" stroke="#ffc83c" stroke-width="2.5" stroke-dasharray="5 7" fill="none"/><g><circle cx="210" cy="180" r="13" fill="#101820" stroke="#00d5a2" stroke-width="3"/><circle cx="210" cy="180" r="6" fill="#00d5a2"/><circle cx="484" cy="179" r="13" fill="#101820" stroke="#aa73f8" stroke-width="3"/><circle cx="484" cy="179" r="6" fill="#aa73f8"/><circle cx="690" cy="228" r="13" fill="#101820" stroke="#ff3d63" stroke-width="3"/><circle cx="690" cy="228" r="6" fill="#ff3d63"/></g><g fill="#00d5a2" opacity=".4"><rect x="30" y="373" width="12" height="20"/><rect x="62" y="371" width="12" height="23"/><rect x="94" y="370" width="12" height="24"/><rect x="126" y="377" width="12" height="16"/><rect x="158" y="365" width="12" height="29"/><rect x="190" y="369" width="12" height="24"/><rect x="222" y="370" width="12" height="24"/><rect x="254" y="373" width="12" height="20"/><rect x="286" y="380" width="12" height="14"/><rect x="318" y="364" width="12" height="30"/><rect x="350" y="371" width="12" height="23"/><rect x="382" y="367" width="12" height="27"/><rect x="414" y="373" width="12" height="21"/><rect x="446" y="377" width="12" height="17"/><rect x="478" y="369" width="12" height="25"/><rect x="510" y="382" width="12" height="12"/><rect x="542" y="373" width="12" height="21"/><rect x="574" y="367" width="12" height="27"/><rect x="606" y="372" width="12" height="22"/><rect x="638" y="366" width="12" height="28"/><rect x="670" y="373" width="12" height="21"/><rect x="702" y="365" width="12" height="29"/><rect x="734" y="370" width="12" height="24"/><rect x="766" y="377" width="12" height="17"/></g><g fill="#a5b2be" font-size="13"><text x="34" y="423">9:30</text><text x="245" y="423">11:00</text><text x="495" y="423">1:00</text><text x="735" y="423">3:30</text></g><g font-size="13" font-weight="bold"><text x="693" y="89" fill="#00d5a2">EST. CALL WALL</text><text x="693" y="271" fill="#ff3d63">EST. PUT WALL</text></g></svg></div><div class="chart-explainer"><span class="eyebrow">Click a print. See the evidence.</span><h3>What changed—and why?</h3><p>Agents and rule-based research modules should explain their findings alongside contradictory context, not just flash a buy or sell label.</p><div class="chart-evidence"><div><b>Quant</b><span>OBSERVED</span><br>VWAP and price context</div><div><b>Options Flow</b><span>INFERRED</span><br>Print-side estimate, not confirmed intent</div><div><b>Dealers</b><span>ESTIMATED</span><br>Point-in-time gamma-level trail</div><div><b>Risk</b><span>RESEARCH ONLY</span><br>Which thesis assumptions changed?</div></div><a class="btn btn-primary" href="/v2/agent-chart.html">Explore the clickable replay ↗</a><div class="chart-footnote">Concept demonstration only. No autonomous order execution, real-time data or genuine agent outputs are included in this preview.</div></div></div></div></div></section>
-<section class="options" id="trading"><div class="container"><div class="options-header"><span class="eyebrow" style="color:#008c6e">Options, without the guessing game</span><h2 class="section-title">Same underlying.<br>Different ways to study it.</h2><p class="body-lg">When you open a setup, Alfred brings the contract comparison forward. Learn what the premium, liquidity and Greeks imply before going deeper into the chain.</p></div><div class="options-grid">
-<div class="option itm reveal"><div class="option-top"><strong class="option-type">ITM <small>· In the money</small></strong><span class="pill">More intrinsic value</span></div><div class="option-inner"><div class="option-ct">MSFT 520C</div><div class="option-details">Historical screenshot example · Oct 26</div><div class="option-score" style="color:#009e76">88<span>/100 research fit</span></div><div class="option-facts"><div class="fact"><label>Bid / Ask</label><b>$19.25 / $19.75</b></div><div class="fact"><label>Delta</label><b>0.64</b></div><div class="fact"><label>Reference Mark</label><b>$19.50</b></div><div class="fact"><label>Max long-option loss¹</label><b>$1,950</b></div></div><button class="action" data-modal="itm">Explore the ITM trade-offs ↗</button></div></div>
-<div class="option atm reveal"><div class="option-top"><strong class="option-type">ATM <small>· At the money</small></strong><span class="pill">Price sensitivity</span></div><div class="option-inner"><div class="option-ct">MSFT 530C</div><div class="option-details">Historical screenshot example · Oct 26</div><div class="option-score" style="color:#188dff">88<span>/100 research fit</span></div><div class="option-facts"><div class="fact"><label>Bid / Ask</label><b>$13.65 / $13.95</b></div><div class="fact"><label>Delta</label><b>0.52</b></div><div class="fact"><label>Reference Mark</label><b>$13.80</b></div><div class="fact"><label>Max long-option loss¹</label><b>$1,380</b></div></div><button class="action" data-modal="atm">Explore the ATM trade-offs ↗</button></div></div>
-<div class="option otm reveal"><div class="option-top"><strong class="option-type">OTM <small>· Out of the money</small></strong><span class="pill">Greater decay risk</span></div><div class="option-inner"><div class="option-ct">MSFT 535C</div><div class="option-details">Historical screenshot example · Oct 26</div><div class="option-score" style="color:#9b56f6">81<span>/100 research fit</span></div><div class="option-facts"><div class="fact"><label>Bid / Ask</label><b>$11.25 / $11.70</b></div><div class="fact"><label>Delta</label><b>0.46</b></div><div class="fact"><label>Reference Mark</label><b>$11.48</b></div><div class="fact"><label>Max long-option loss¹</label><b>$1,148</b></div></div><button class="action" data-modal="otm">Explore the OTM trade-offs ↗</button></div></div>
-</div><div class="option-foot">¹ Reference Mark × 100 for one long standard contract, excluding fees, using captured values. A fit score is not a probability of profit. These are historical research examples, not live offers or trade instructions.</div></div></section>
-<section class="feature-section" id="investing"><div class="container"><div class="feature-head"><span class="eyebrow" style="color:#009477">More than one way to participate</span><h2 class="section-title">Trading. Investing.<br>Research. One desk.</h2><p class="body-lg">Fast-moving options need quick context. Shares, covered calls and longer-term strategies require patience. Alfred brings both workflows into the same place.</p></div><div class="feature-grid">
-<article class="feature-card reveal"><div class="feature-visual"><img src="/images/alfred-v2/alfred-7c2d8db798f0.webp" width="1600" height="601" alt="Captured options contract comparison with Greeks and premiums" loading="lazy" /></div><div class="feature-copy"><span class="eyebrow">Trading research</span><h3>The setup behind the contract.</h3><p>Go from ticker-level evidence to an ITM, ATM and OTM comparison with IV, liquidity, Greeks and historical context.</p><button class="link" data-modal="contracts" style="border:0;background:none;padding:0;align-self:flex-start">Explore contract research ↗</button></div></article>
-<article class="feature-card reveal"><div class="feature-visual"><img src="/images/alfred-v2/alfred-afc294ea4d73.webp" width="1600" height="900" alt="Flow research design study showing a print feed and synchronized chart" loading="lazy" /></div><div class="feature-copy"><span class="eyebrow">Flow &amp; dealer intelligence</span><h3>Read the tape in context.</h3><p>Investigate significant prints, bid/ask location, prior open interest, dealer walls and what the print cannot establish.</p><button class="link" data-modal="flow" style="border:0;background:none;padding:0;align-self:flex-start">How Alfred reads flow ↗</button></div></article>
-<article class="feature-card reveal"><div class="feature-visual"><img src="/images/alfred-v2/alfred-3cd0420cd03f.webp" width="1536" height="1024" alt="Illustrative light-first Alfred design board showing product layouts" loading="lazy" /></div><div class="feature-copy"><span class="eyebrow">Investing &amp; Income</span><h3>More than today's trade.</h3><p>Research stocks, longer-dated calls, portfolio context and option-income structures with the same risk-first thinking.</p><button class="link" data-modal="investing" style="border:0;background:none;padding:0;align-self:flex-start">Explore investing workflows ↗</button></div></article>
-</div></div></section>
-<!-- Nov 1 (Pavan): the desk starts with you. Real "Your morning" render with sample data. -->
-<style>
-.ymx{padding:104px 0;border-top:1px solid var(--rule)}
-.ymx .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-.ymx .section-title{font-size:clamp(36px,4.6vw,64px);margin:10px 0 10px}
-.ymx .lede{max-width:680px;color:var(--muted);font-size:17px;line-height:1.55;margin:0}
-.ymx-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:start}
-.ymx-shot{border-radius:22px;overflow:hidden;border:1px solid var(--rule);box-shadow:var(--shadow);background:var(--white)}
-.ymx-shot img{display:block;width:100%;height:auto}
-.ymx-shot .dk{display:none}[data-theme="dark"] .ymx-shot .dk{display:block}[data-theme="dark"] .ymx-shot .lt{display:none}
-.ymx-pts{display:grid;gap:14px}
-.ymx-pt{background:var(--white);border:1px solid var(--rule);border-radius:18px;padding:18px 20px}
-.ymx-pt b{display:block;font-size:17px;margin-bottom:4px}.ymx-pt p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-.ymx-pt .q{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mint);font-weight:600;font-size:14px}
-.ymx .fine{margin-top:18px;font-size:13px;color:var(--muted);max-width:920px}
-@media (max-width:980px){.ymx-grid{grid-template-columns:1fr}}
-</style>
-<section class="ymx" id="your-morning"><div class="container">
-  <div class="head"><div><span class="eyebrow" style="color:#009477">Your morning</span><h2 class="section-title">It starts with you,<br>not the market.</h2>
-    <p class="lede">Every sign-in opens on your Morning Brief, and the first thing on it is you: your plan for today, your names, your open trades, what Watchtower caught overnight, and what the agents think about the tickers you actually trade. Then the market.</p></div></div>
-  <div class="ymx-grid">
-    <div class="ymx-shot"><img class="lt" src="/images/alfred-v2/your-morning-light.webp" width="1980" height="1779" alt="Alfred's Your morning section: today's plan, your names, your open trades, Watchtower, the agents on your names, and a plan check" loading="lazy"/><img class="dk" src="/images/alfred-v2/your-morning-dark.webp" width="1980" height="1779" alt="Alfred's Your morning section in dark mode" loading="lazy"/></div>
-    <div class="ymx-pts">
-      <div class="ymx-pt"><b>Ask before you click buy</b><p>Alfred checks a trade against the plan you wrote: your budget, your max loss at your stop, trades left today, your styles, earnings and your own history with that ticker.</p><span class="q">✦ can I take NVDA 210C 11/7 at 3.40, 10 contracts?</span></div>
-      <div class="ymx-pt"><b>See how you do with Alfred's read, and against it</b><p>Bring in your trades and Alfred lines each entry up with what its read was at that moment. Your win rate with the read and against it, side by side.</p></div>
-      <div class="ymx-pt"><b>Your plan, kept for you</b><p>Today's trades used, your daily loss room, and a heads-up on your phone at your last trade of the day and at 75% of your limit.</p></div>
-      <div class="ymx-pt"><b>Your journal, your patterns</b><p>Import a broker CSV or log a trade. Your best hour, how long you hold losers, your green and red days, and where you break your plan.</p></div>
-    </div>
-  </div>
-  <p class="fine">Shown with sample data. Your trades stay private to your account and are never used for A&amp;O's research. Alfred is research and education, not financial advice, and never places trades.</p>
-</div></section>
-<!-- Oct 31 (Pavan): the agents, presented as a desk you can meet: who they are, when they work, what they show, with live paper accounts. -->
-<style>
-.agx{padding:104px 0;border-top:1px solid var(--rule)}
-.agx .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
-.agx .section-title{font-size:clamp(36px,4.6vw,64px);margin:10px 0 10px}
-.agx .lede{max-width:660px;color:var(--muted);font-size:17px;line-height:1.55;margin:0}
-.agx-top{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-bottom:56px}
-.agx-card{background:var(--white);border:1px solid var(--rule);border-radius:24px;padding:22px;box-shadow:var(--shadow);min-width:0}
-.agx-card h3{margin:0 0 4px;font-size:15px;font-weight:800}
-.agx-card .k{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.agx-av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
-.agx-av svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.agx-av.lg{width:56px;height:56px}.agx-av.lg svg{width:28px;height:28px}
-.agx-roster{list-style:none;margin:14px 0 0;padding:0}
-.agx-roster li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
-.agx-roster li:first-child{border-top:0}
-.agx-roster .nm{flex:1;min-width:0}.agx-roster .nm b{display:block;font-size:16px}.agx-roster .nm span{font-size:13px;color:var(--muted)}
-.agx-roster .val{text-align:right;font-weight:850;font-size:18px;letter-spacing:-.01em}
-.agx-roster .val small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
-.agx-roster .val .up{color:var(--mintdeep)}[data-theme="dark"] .agx-roster .val .up{color:var(--mint)}.agx-roster .val .dn{color:var(--rose)}
-.agx-note{display:flex;flex-direction:column;gap:14px}
-.agx-note .who{display:flex;align-items:center;gap:12px}
-.agx-note .who small{display:block;color:var(--muted);font-size:12px;font-weight:700}
-.agx-note blockquote{margin:0;font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-.015em}
-.agx-note p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
-.agx-note .trade{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--rule);border-radius:14px;padding:12px 14px;font-weight:800;font-size:14px}
-.agx-note .trade .up{color:var(--mintdeep)}[data-theme="dark"] .agx-note .trade .up{color:var(--mint)}.agx-note .trade .dn{color:var(--rose)}
-.agx-group{margin-top:34px}
-.agx-group>h4{margin:0 0 4px;font-size:22px;font-weight:850;letter-spacing:-.01em}
-.agx-group>p{margin:0 0 16px;color:var(--muted);font-size:15px;max-width:760px}
-.agx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.agx-grid.g4{grid-template-columns:repeat(3,minmax(0,1fr))}
-.agx-agent{background:var(--white);border:1px solid var(--rule);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:transform .2s ease,box-shadow .2s ease}
-.agx-agent:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.agx-agent .top{display:flex;align-items:center;gap:12px}
-.agx-agent .top b{display:block;font-size:18px}.agx-agent .top i{font-style:normal;font-size:13px;color:var(--muted);font-weight:700}
-.agx-agent p{margin:0;font-size:14.5px;line-height:1.5}
-.agx-agent .when{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
-.agx-agent .when span{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--rule)}
-.agx-agent .live{font-size:13px;font-weight:800;color:var(--mintdeep)}[data-theme="dark"] .agx-agent .live{color:var(--mint)}
-.agx-vote{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px;align-items:start}
-.agx-vote h4{margin:0 0 6px;font-size:28px;font-weight:850;letter-spacing:-.02em}
-.agx-vote .intro p{color:var(--muted);font-size:16px;line-height:1.55;margin:0 0 12px}
-.agx-setup .row1{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.agx-setup .row1 b{font-size:22px}.agx-setup .grade{font-weight:850;padding:6px 12px;border-radius:12px;background:rgba(20,184,166,.14);color:#0b8f80}
-.agx-votes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.agx-votes li{display:flex;gap:12px;align-items:center;border:1px solid var(--rule);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.35}
-.agx-votes li .agx-av{width:32px;height:32px}.agx-votes li .agx-av svg{width:16px;height:16px}
-.agx-votes li em{margin-left:auto;font-style:normal;font-size:11px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;white-space:nowrap}
-.agx-votes .s{background:rgba(20,184,166,.14);color:#0b8f80}.agx-votes .a{background:rgba(244,63,94,.12);color:#c81e4a}.agx-votes .n{background:var(--paper);color:var(--muted)}
-.agx .fine{margin-top:22px;font-size:13px;color:var(--muted);max-width:920px}
-@media (max-width:980px){.agx-top,.agx-vote{grid-template-columns:1fr}.agx-grid,.agx-grid.g4{grid-template-columns:1fr 1fr}}
-.agx-wide{grid-column:span 2}
-@media (max-width:620px){.agx-wide{grid-column:auto}.agx-grid,.agx-grid.g4{grid-template-columns:1fr}.agx-note blockquote{font-size:19px}}
-</style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="ag-omega" viewBox="0 0 24 24"><path d="M5 19h4v-2.2A6.5 6.5 0 1 1 15 16.8V19h4"/></symbol>
-<symbol id="ag-earn" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16M12.5 12.5l-2 3h3l-2 3"/></symbol>
-<symbol id="ag-engine" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 8-11h-6z"/></symbol>
-<symbol id="ag-rev" viewBox="0 0 24 24"><path d="M3 5l6 11 4-6 3 4M14 6h5v5"/><path d="M19 6l-6 8"/></symbol>
-<symbol id="ag-macro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/></symbol>
-<symbol id="ag-quant" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
-<symbol id="ag-flow" viewBox="0 0 24 24"><path d="M2 8c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 14c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3"/></symbol>
-<symbol id="ag-risk" viewBox="0 0 24 24"><path d="M12 2.5 4 6v6c0 5 3.4 8.6 8 9.5 4.6-.9 8-4.5 8-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-<symbol id="ag-news" viewBox="0 0 24 24"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4"/></symbol>
-<symbol id="ag-watch" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></symbol>
-</defs></svg>
-<section class="agx" id="agents"><div class="container">
-  <div class="head"><div><span class="eyebrow" style="color:#009477">The agents</span><h2 class="section-title">Meet the desk.</h2>
-    <p class="lede">Ten specialists read the market while you trade. Each one has a single job and a schedule, explains every call in plain English, and keeps its record in public. You stay in charge: Alfred never places a trade for you.</p></div>
-    <a class="btn btn-dark" href="https://dashboard.tradewithao.com/">Open the desk ↗</a></div>
+<section id="top" class="hero">
+<div class="hbg" aria-hidden="true"><span class="o o1"></span><span class="o o2"></span><span class="o o3"></span><span class="gl"></span></div>
+<div class="wrap grid2" style="position:relative;z-index:1">
+<div style="display:flex;flex-direction:column;gap:22px">
+<span class="eye">Trade less. On purpose.</span>
+<h1>Your tickers. Your premium. Your strikes. <span>Alfred finds your best setup.</span></h1>
+<p class="lead" style="font-size:20px">You choose what you trade and how much you spend. The model ranks every setup bullish, bearish or choppy. Agents scan your names all day, so you trade less and wait for the good ones.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn pri" href="https://dashboard.tradewithao.com/signup">Sign up free</a>
+<a class="btn sec2" href="https://whop.com/checkout/plan_GJwXJwksB3D0F/">Try the full desk for $1</a>
+</div>
+<p class="member" style="margin:0">Already a member? <a href="https://dashboard.tradewithao.com/login">Log in</a></p>
+<div class="stars"><b>★★★★★ 5.0</b><a href="https://whop.com/alpha-omega-analytics/reviews/" style="color:var(--muted);text-decoration:underline">from 7 member reviews on Whop</a><span style="color:var(--dim)">· Not an alert service. Alfred never places trades.</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<video class="vid" controls playsinline preload="metadata" poster="/media/alfred-demo-nov19-poster.jpg" src="/media/alfred-demo-nov19.mp4" aria-label="Alfred product demo, 49 seconds"></video>
+<p class="note">49-second product demo. The real dashboard chart and tiles, Nov 19 2026.</p>
+</div>
+</div>
+</section>
 
-  <div class="agx-top">
-    <div class="agx-card"><span class="k">Paper accounts · live from the public record</span><h3 style="margin-top:6px">Every agent starts at $10,000</h3>
-      <ul class="agx-roster">
-        <li><span class="agx-av" style="background:#0f9f8f"><svg><use href="#ag-omega"/></svg></span><div class="nm"><b>Omega</b><span>Picks the day's best setups</span></div><div class="val" id="agx-v-omega">…<small>&nbsp;</small></div></li>
-        <li><span class="agx-av" style="background:#7c4dff"><svg><use href="#ag-earn"/></svg></span><div class="nm"><b>Earnings</b><span>Trades the report, out by morning</span></div><div class="val" id="agx-v-earn">…<small>&nbsp;</small></div></li>
-        <li><span class="agx-av" style="background:#f59e0b"><svg><use href="#ag-engine"/></svg></span><div class="nm"><b>Engine</b><span>Every 5/5 and 1/5 signal, all day</span></div><div class="val" id="agx-v-engine">…<small>&nbsp;</small></div></li>
-      </ul></div>
-    <div class="agx-card agx-note" id="agx-note">
-      <div class="who"><span class="agx-av" style="background:#0f9f8f"><svg><use href="#ag-omega"/></svg></span><div><b>Omega's latest note</b><small id="agx-note-day">Loading the last closed pick…</small></div></div>
-      <blockquote id="agx-note-head">Every pick, win or lose, is written up.</blockquote>
-      <p id="agx-note-body">When a pick closes, Omega says what happened, how long it took and what the stock did. Nothing is removed after the fact.</p>
-      <div class="trade" id="agx-note-trade" hidden><span></span><span></span></div>
-    </div>
-  </div>
+<section id="how" class="sec">
+<div class="wrap col">
+<div class="head"><span class="eye">How it works</span><h2 class="h2">You set the rules. <span style="color:var(--g)">The model does the looking.</span></h2></div>
+<div class="track" aria-hidden="true"><span></span></div>
+<div class="grid4">
+<div class="card"><span class="num">01</span><span class="chip">YOU PICK</span><b>Tickers, premium, strikes, expiry</b><p>Your watchlist, your budget per trade, in, at or out of the money, same-day to LEAPS, or shares.</p></div>
+<div class="card"><span class="num">02</span><span class="chip">THE MODEL RANKS</span><b>Bullish, bearish or choppy</b><p>Every setup gets a read from 1/5 Breakdown to 5/5 Breakout, with the contract that fits your budget.</p></div>
+<div class="card"><span class="num">03</span><span class="chip">AGENTS SCAN</span><b>Your names, all day</b><p>Flow, technicals, dealer positioning, news and economic data. Each agent votes for or against.</p></div>
+<div class="card trail"><span class="num" style="color:var(--gline)">04</span><span class="chip on">YOU DECIDE</span><b>Trade it, or wait</b><p>You get the plan and the level that proves it wrong. Often the answer is wait.</p></div>
+</div>
+<div class="reads">
+<span style="background:#FF3B5C">1/5 BREAKDOWN</span><span style="background:#FF8FA3">2/5 BEARISH SETUP</span><span style="background:#FFD43B">3/5 CHOP</span><span style="background:#7CF2B4">4/5 BULLISH SETUP</span><span style="background:var(--gbtn)">5/5 BREAKOUT</span>
+</div>
+</div>
+</section>
 
-  <div class="agx-group"><h4>The traders (paper, public record)</h4><p>They take positions on paper by fixed, published rules, and every result is kept on tradewithao.com/record.</p>
-    <div class="agx-grid">
-      <div class="agx-agent"><div class="top"><span class="agx-av lg" style="background:#0f9f8f"><svg><use href="#ag-omega"/></svg></span><div><b>Omega</b><i>The patient picker</i></div></div><p>Looks across the desk each morning and takes only the names that clear the bar. Rules were frozen and published before the trades.</p><div class="when"><span>10:05 AM ET</span><span>+30% / −50%</span></div></div>
-      <div class="agx-agent"><div class="top"><span class="agx-av lg" style="background:#7c4dff"><svg><use href="#ag-earn"/></svg></span><div><b>Earnings</b><i>The report-night specialist</i></div></div><p>Before the bell it checks every name reporting tonight or tomorrow morning, skips the ones it can't read, and tells you why it passed.</p><div class="when"><span>3:25 to 3:50 PM ET</span><span>Out next morning</span></div></div>
-      <div class="agx-agent"><div class="top"><span class="agx-av lg" style="background:#f59e0b"><svg><use href="#ag-engine"/></svg></span><div><b>Engine</b><i>The always-on signal</i></div></div><p>Takes every 5/5 and 1/5 signal the moment it fires, all session, so you can see what the raw signal does with no filter.</p><div class="when"><span>All session</span><span>Every signal</span></div></div>
-    </div></div>
+<section class="sec">
+<div class="wrap col">
+<div class="head"><span class="eye">Built against FOMO</span><h2 class="h2">Retail trades more than ever. <span style="color:var(--red)">Most overtrade.</span></h2><p class="lead">The market keeps getting faster. Alfred is built to slow you down: fewer trades, better ones.</p></div>
+<div class="grid4">
+<div class="card"><b class="mono" style="font-size:30px">15.26B</b><p>US options contracts cleared in 2025, up 24.3%.</p><p style="font-size:12px">OCC, Jan 2026</p></div>
+<div class="card"><b class="mono" style="font-size:30px">66.2%</b><p>of S&amp;P 500 index options volume was same-day in July 2026, a record.</p><p style="font-size:12px">Cboe, Aug 2026</p></div>
+<div class="card"><b class="mono" style="font-size:30px">~20%</b><p>of US market volume comes from retail investors.</p><p style="font-size:12px">J.P. Morgan, Apr 2026</p></div>
+<div class="card"><b class="mono" style="font-size:30px">&lt;1%</b><p>of day traders in a 15-year study reliably profited after fees.</p><p style="font-size:12px">Barber, Lee, Liu, Odean, 2014</p></div>
+</div>
+<div class="grid3">
+<div class="card"><span class="chip pp">3/5 CHOP</span><b>It tells you when there is no setup</b><p>A yellow tile means wait. Most days, most tickers are yellow.</p></div>
+<div class="card"><span class="chip pp">PLAN, DON'T CHASE</span><b>No reads in the opening 15 minutes</b><p>First entries come after 9:45 AM ET. A late-entry warning shows when a move is already stretched.</p></div>
+<div class="card"><span class="chip pp">YOUR DAILY PLAN</span><b>A trade limit you set</b><p>Your max trades and daily loss limit sit at the top of your Morning Brief: "0 of 2 trades used".</p></div>
+</div>
+</div>
+</section>
 
-  <div class="agx-group"><h4>The research desk</h4><p>Six analysts read every setup on your watchlist. They vote, they disagree out loud, and each vote says whether it's observed, inferred or missing data.</p>
-    <div class="agx-grid g4">
-      <div class="agx-agent"><div class="top"><span class="agx-av lg" style="background:#00b88c"><svg><use href="#ag-macro"/></svg></span><div><b>Macro</b><i>Reads the room</i></div></div><p>Market regime, breadth, rates and the events on the calendar that can move everything at once.</p><div class="when"><span>All session</span></div></div>
-      <div class="agx-agent"><div class="top"><span class="agx-av lg" style="background:#177fff"><svg><use href="#ag-quant"/></svg></span><div><b>Quant</b><i>Checks the math</i></div></div><p>Setup quality, trend and how similar setups have played out before.</p><div class="when"><span>All session</span></div></div>
-      <div class="agx-agent"><div class="top"><span class="agx-av lg" style="background:#994fff"><svg><use href="#ag-flow"/></svg></span><div><b>Options Flow</b><i>Follows the money</i></div></div><p>Big prints, which side they hit and whether the premium agrees with the chart.</p><div class="when"><span>All session</span></div></div>
-      <div class="agx-agent"><div class="top"><span class="agx-av lg" style="background:#e5a50a"><svg><use href="#ag-risk"/></svg></span><div><b>Risk</b><i>Asks what breaks it</i></div></div><p>Dealer levels, invalidation and anything that would make the setup wrong.</p><div class="when"><span>All session</span></div></div>
-      <div class="agx-agent"><div class="top"><span class="agx-av lg" style="background:#fc3963"><svg><use href="#ag-news"/></svg></span><div><b>News</b><i>Watches the headlines</i></div></div><p>Earnings dates, catalysts and stories that change the picture mid-day.</p><div class="when"><span>All session</span></div></div>
-      <div class="agx-agent"><div class="top"><span class="agx-av lg" style="background:#0ea5e9"><svg><use href="#ag-rev"/></svg></span><div><b>Reversal</b><i>Snipes the turn</i></div></div><p>Spots a stock that trended all day into a key level, then sees the options money and the chart flip. Calls the bottom or the top, with the line that proves it wrong.</p><div class="when"><span>9:45 AM to 3:55 PM ET</span></div></div>
-    </div></div>
+<section id="agents" class="sec">
+<div class="wrap col">
+<div class="head"><span class="eye">The agents</span><h2 class="h2">A team of agents. <span style="color:var(--g)">Each with one job.</span></h2><p class="lead">They scan the whole board and the tickers you are in. Each one is a rule-based check on the desk's data that shows you what it read and why it voted, not a black box.</p></div>
+<div class="beamwrap">
+<svg viewBox="0 0 1120 470" role="img" aria-label="Diagram: the agents and your picks feed the Alfred model, which ranks each setup bullish, choppy or bearish">
+<g font-family="Inter, sans-serif">
+<path class="bp" d="M232 52 C 410 52, 440 250, 528 250"/><path class="bp" d="M232 110 C 410 110, 440 250, 528 250"/><path class="bp" d="M232 168 C 410 168, 440 250, 528 250"/><path class="bp" d="M232 226 C 410 226, 440 250, 528 250"/><path class="bp" d="M232 284 C 410 284, 440 250, 528 250"/><path class="bp" d="M232 342 C 410 342, 440 250, 528 250"/><path class="bp" d="M232 400 C 410 400, 440 250, 528 250"/>
+<path class="bp" d="M600 64 L 600 176"/>
+<path class="bp" d="M672 250 C 760 250, 790 150, 880 150"/><path class="bp" d="M672 250 L 880 250"/><path class="bp" d="M672 250 C 760 250, 790 350, 880 350"/>
+<path class="bm" pathLength="100" stroke="#00E676" d="M232 52 C 410 52, 440 250, 528 250"/>
+<path class="bm" pathLength="100" stroke="#00E676" style="animation-delay:-.4s" d="M232 110 C 410 110, 440 250, 528 250"/>
+<path class="bm" pathLength="100" stroke="#00E676" style="animation-delay:-.8s" d="M232 168 C 410 168, 440 250, 528 250"/>
+<path class="bm" pathLength="100" stroke="#00E676" style="animation-delay:-1.2s" d="M232 226 C 410 226, 440 250, 528 250"/>
+<path class="bm" pathLength="100" stroke="#00E676" style="animation-delay:-1.6s" d="M232 284 C 410 284, 440 250, 528 250"/>
+<path class="bm" pathLength="100" stroke="#00E676" style="animation-delay:-2s" d="M232 342 C 410 342, 440 250, 528 250"/>
+<path class="bm" pathLength="100" stroke="#FFD43B" style="animation-delay:-2.4s" d="M232 400 C 410 400, 440 250, 528 250"/>
+<path class="bm" pathLength="100" stroke="#4C8DFF" style="animation-duration:2s" d="M600 64 L 600 176"/>
+<path class="bm" pathLength="100" stroke="#7CF2B4" style="animation-delay:-.3s" d="M672 250 C 760 250, 790 150, 880 150"/>
+<path class="bm" pathLength="100" stroke="#FFD43B" style="animation-delay:-1.2s" d="M672 250 L 880 250"/>
+<path class="bm" pathLength="100" stroke="#FF8FA3" style="animation-delay:-2.1s" d="M672 250 C 760 250, 790 350, 880 350"/>
+<g font-size="15" font-weight="700" fill="#E6E8EB">
+<rect x="20" y="32" width="212" height="40" rx="10" fill="#0E1013" stroke="#2A3038"/><text x="40" y="57">Options Flow Agent</text>
+<rect x="20" y="90" width="212" height="40" rx="10" fill="#0E1013" stroke="#2A3038"/><text x="40" y="115">Quant · technicals</text>
+<rect x="20" y="148" width="212" height="40" rx="10" fill="#0E1013" stroke="#2A3038"/><text x="40" y="173">Risk · dealer gamma</text>
+<rect x="20" y="206" width="212" height="40" rx="10" fill="#0E1013" stroke="#2A3038"/><text x="40" y="231">Macro Agent</text>
+<rect x="20" y="264" width="212" height="40" rx="10" fill="#0E1013" stroke="#2A3038"/><text x="40" y="289">News Agent</text>
+<rect x="20" y="322" width="212" height="40" rx="10" fill="#0E1013" stroke="#2A3038"/><text x="40" y="347">Reversal Agent</text>
+<rect x="20" y="380" width="212" height="40" rx="10" fill="#0E1013" stroke="#5C4B0C"/><text x="40" y="405">Economic Data Agent</text>
+</g>
+<rect x="424" y="16" width="352" height="48" rx="12" fill="#0B1424" stroke="#2B4C8C"/>
+<text x="600" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#9DBEFF">YOU: tickers · premium · strikes · expiry</text>
+<circle class="ring" cx="600" cy="250" r="72" fill="none" stroke="#00E676" stroke-width="2"/>
+<circle cx="600" cy="250" r="72" fill="#07120D" stroke="#00E676" stroke-width="2"/>
+<text x="600" y="244" text-anchor="middle" font-size="22" font-weight="900" fill="#F4F5F2">alfred<tspan fill="#00E676">.</tspan></text>
+<text x="600" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#8A929C" letter-spacing="1">THE MODEL</text>
+<g font-size="14" font-weight="800" fill="#05070B">
+<rect x="880" y="128" width="220" height="44" rx="22" fill="#7CF2B4"/><text x="990" y="155" text-anchor="middle">4/5 BULLISH SETUP</text>
+<rect x="880" y="228" width="220" height="44" rx="22" fill="#FFD43B"/><text x="990" y="255" text-anchor="middle">3/5 CHOP · WAIT</text>
+<rect x="880" y="328" width="220" height="44" rx="22" fill="#FF8FA3"/><text x="990" y="355" text-anchor="middle">2/5 BEARISH SETUP</text>
+</g>
+<text x="990" y="410" text-anchor="middle" font-size="12" fill="#8A929C">each of your tickers, ranked</text>
+<text x="126" y="450" text-anchor="middle" font-size="12" fill="#8A929C">each agent votes for or against</text>
+</g>
+</svg>
+</div>
+<div class="grid4">
+<div class="card"><span class="chip on">WATCHING</span><b>Macro Agent</b><p>Reads the market regime from the indexes, the options tide and dealer gamma.</p></div>
+<div class="card"><span class="chip on">WATCHING</span><b>Quant Agent</b><p>Grades each setup: trend, VWAP, location and confirmation.</p></div>
+<div class="card"><span class="chip on">WATCHING</span><b>Options Flow Agent</b><p>Scans the large prints and says which side the money is on.</p></div>
+<div class="card"><span class="chip on">WATCHING</span><b>Risk Agent</b><p>Checks dealer positioning and what could break the setup.</p></div>
+<div class="card"><span class="chip on">WATCHING</span><b>News Agent</b><p>Flags earnings and catalysts on your names.</p></div>
+<div class="card"><span class="chip on">WATCHING</span><b>Reversal Agent</b><p>Looks for turns at key levels and washouts.</p></div>
+<div class="card"><span class="chip on">3 MIN BEFORE</span><b>Economic Data Agent</b><p>Warns you 3 minutes before CPI, jobs and Fed releases, when premiums can jump.</p></div>
+<div class="card"><span class="chip on">4 AM TO 8 PM</span><b>Alfred Sentinel</b><p>Watches the charts and calls out big candles, range breaks and washouts.</p></div>
+<div class="card"><span class="chip bl">YOUR TRADES</span><b>Alfred Watchtower</b><p>Watches your watchlist, your trades and your alerts, and pings your phone.</p></div>
+<div class="card"><span class="chip pp">PAPER TRADER</span><b>Omega</b><p>Takes its own paper trades off the model, only when the read and the agents line up.</p></div>
+<div class="card"><span class="chip pp">PAPER TRADER</span><b>Earnings Agent</b><p>Paper trades report nights with defined risk.</p></div>
+<div class="card" style="border-style:dashed"><span class="chip">IN TESTING</span><b>More agents</b><p>New checks are tested on past sessions before they go live.</p></div>
+</div>
+<div class="grid2" style="align-items:stretch">
+<div class="card vote" style="padding:24px;gap:12px">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap"><b style="font-size:18px">A real vote: NVDA, Nov 20 2026</b><span style="font-size:12px;font-weight:800;padding:6px 10px;border-radius:99px;color:var(--onbtn);background:#FF8FA3">2/5 BEARISH SETUP</span></div>
+<span class="eye">For it</span>
+<span>✓ 2/5 bearish read, a setup building</span>
+<span>✓ Below VWAP ($140.67)</span>
+<span>✓ Entry near a key level (location 80/100)</span>
+<span>✓ Both 5-minute trend clouds bearish</span>
+<span class="eye" style="color:var(--red)">Against it</span>
+<span>✕ More options money on the other side: $21.6M vs $9.0M</span>
+<p class="note">Omega took it on paper: NVDA $142 put, closed +103.6%. Paper trade. Past results do not predict future ones.</p>
+</div>
+<img src="/images/v3/omega-nvda-142p-nov20.webp" width="2000" height="1125" loading="lazy" alt="Omega's paper pick card for the NVDA $142 put on November 20 2026" class="shot" style="align-self:center">
+</div>
+</div>
+</section>
 
-  <div class="agx-group"><h4>Yours</h4><p>One agent that works only for you.</p>
-    <div class="agx-grid"><div class="agx-agent agx-wide"><div class="top"><span class="agx-av lg" style="background:#14b8a6"><svg><use href="#ag-watch"/></svg></span><div><b>Watchtower</b><i>Your lookout</i></div></div><p>Tell it in plain English, like "hey, when NVDA hits 5/5 alert me". It shows you exactly what it will watch, waits for your OK, and pings you with the why when it happens.</p><div class="when"><span>Your hours</span><span>Phone and in-app</span><a class="live" href="#watchtower" style="margin-left:6px">See how it works ↓</a></div></div></div></div>
+<section id="dashboard" class="sec">
+<div class="wrap col">
+<div class="barhead">
+<div class="head"><span class="eye">The Alfred Dashboard</span><h2 class="h2">Simple when you're learning. <span style="color:var(--g)">Pro when you're ready.</span></h2></div>
+<div class="seg" id="seg" role="group" aria-label="Dashboard mode">
+<span class="pill" aria-hidden="true"></span>
+<button type="button" class="segb is-on" data-mode="simple" aria-pressed="true">Simple</button>
+<button type="button" class="segb" data-mode="pro" aria-pressed="false">Pro</button>
+</div>
+</div>
+<img id="modeShot" src="/images/v3/dash-simple.webp" width="1440" height="900" loading="lazy" alt="Alfred in Simple mode: greeting, market strip, index setups and top setups as tiles" class="shot">
+<p class="lead" style="font-size:16px"><b id="modeT" style="color:var(--ink)">Simple mode.</b> <span id="modeCap">One screen: the market, the five indexes, your watchlist and the top setups. Each tile is a read, a contract and how much of the evidence agrees.</span></p>
+<p class="note">Product screenshots. Tickers, prices and contracts shown are sample data from the dashboard's test pages.</p>
+</div>
+</section>
 
-  <div class="agx-vote">
-    <div class="intro"><h4>Every call, explained.</h4><p>Open any ticker and the desk shows its work: who's for it, who's against it, and what would change their minds. When they disagree, you see the disagreement instead of a single confident answer.</p><p>Then it's your call.</p></div>
-    <div class="agx-card agx-setup"><div class="row1"><b>NVDA</b><span class="grade">4/5 · building</span></div>
-      <ul class="agx-votes">
-        <li><span class="agx-av" style="background:#00b88c"><svg><use href="#ag-macro"/></svg></span>SPY and QQQ above VWAP, breadth improving<em class="s">For</em></li>
-        <li><span class="agx-av" style="background:#177fff"><svg><use href="#ag-quant"/></svg></span>Higher lows since the open, trend intact<em class="s">For</em></li>
-        <li><span class="agx-av" style="background:#994fff"><svg><use href="#ag-flow"/></svg></span>Call buyers lifting the offer for the last hour<em class="s">For</em></li>
-        <li><span class="agx-av" style="background:#e5a50a"><svg><use href="#ag-risk"/></svg></span>Call wall overhead caps the move for now<em class="n">Neutral</em></li>
-        <li><span class="agx-av" style="background:#fc3963"><svg><use href="#ag-news"/></svg></span>Reports in 9 days, implied move rising<em class="a">Against</em></li>
-      </ul></div>
-  </div>
-  <p class="fine">The NVDA card is an illustration of the desk's layout, not a live read. Paper accounts are hypothetical and use published rules; past results do not predict future results. Options carry substantial risk, including the loss of the entire premium. Research and education only, not financial advice.</p>
-</div></section>
-<script>
-(function(){
-  var API="https://dashboard.tradewithao.com/api/public/";
-  function J(u){return fetch(API+u,{cache:"no-store"}).then(function(r){return r.json()})}
-  function usd(v){return "$"+Math.round(v).toLocaleString("en-US")}
-  function setV(id,bal,start){var e=document.getElementById(id);if(!e)return;var r=(bal/start-1)*100;e.innerHTML=usd(bal)+'<small><span class="'+(r>=0?"up":"dn")+'">'+(r>=0?"+":"−")+Math.abs(r).toFixed(1)+"%</span></small>"}
-  function miss(id){var e=document.getElementById(id);if(e)e.innerHTML='<small><a href="https://tradewithao.com/record/">See the record ↗</a></small>'}
-  J("track-record").then(function(d){
-    var rows=(d.trades||[]).filter(function(x){return x&&!x.shadow&&!x.unpriced&&x.status==="closed"&&isFinite(Number(x.resultPct))&&x.exitAt}).map(function(x){return{x:x,o:Date.parse(x.openedAt)||Date.parse(x.exitAt),e:Date.parse(x.exitAt)}}).sort(function(a,b){return a.o-b.o||a.e-b.e});
-    var done=[];rows.forEach(function(r){var bal=10000;done.forEach(function(c){if(c.e<=r.o)bal+=c.pnl});r.pnl=bal*0.10*Number(r.x.resultPct)/100;done.push(r)});
-    var bal=10000;rows.forEach(function(r){bal+=r.pnl});setV("agx-v-omega",bal,10000);
-    var last=rows.slice().sort(function(a,b){return b.e-a.e})[0];
-    if(last&&last.x){var x=last.x,up=Number(x.resultPct)>=0;
-      document.getElementById("agx-note-day").textContent=new Date(x.exitAt).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})+(x.exitedAt?" · closed "+x.exitedAt+" ET":"");
-      document.getElementById("agx-note-head").textContent=(x.contract||x.ticker)+(up?": target hit.":": stopped out, kept on the record.");
-      if(x.story)document.getElementById("agx-note-body").textContent=String(x.story).replace(/\s*Market read at entry:.*$/,"");
-      var t=document.getElementById("agx-note-trade");t.hidden=false;t.children[0].textContent=(x.read==="Bearish"?"Put":"Call")+" · "+(x.enteredAt?"in "+x.enteredAt:"")+(x.heldFor?" · held "+x.heldFor:"");t.children[1].innerHTML='<span class="'+(up?"up":"dn")+'">'+(up?"+":"−")+Math.abs(Number(x.resultPct)).toFixed(1)+"%</span>"}
-  }).catch(function(){miss("agx-v-omega")});
-  J("earnings-lane").then(function(e){if(!e||!e.ok||!e.account)throw 0;setV("agx-v-earn",e.account.balance,e.account.start||10000)}).catch(function(){miss("agx-v-earn")});
-  J("signal-record?days=10").then(function(s){var p=s.portfolio||{};if(!p.balance)throw 0;setV("agx-v-engine",p.balance,p.start||10000)}).catch(function(){miss("agx-v-engine")});
-})();
-</script>
+<section id="sentinel" class="sec">
+<div class="wrap col">
+<div class="head"><span class="eye">Alfred Sentinel</span><h2 class="h2">Sentinel watches the market. <span style="color:var(--g)">So you don't stare at it.</span></h2><p class="lead">The charts, 4 AM to 8 PM ET. It tells you what the chart just did: a big candle, a range break, a washout. Step through a real morning.</p></div>
+<div class="btns" id="steps" role="group" aria-label="Replay time">
+<button type="button" class="step is-on" data-s="1" aria-pressed="true">10:15 AM</button>
+<button type="button" class="step" data-s="2" aria-pressed="false">10:36 AM</button>
+<button type="button" class="step" data-s="3" aria-pressed="false">11:55 AM</button>
+<button type="button" class="step" data-s="4" aria-pressed="false">12:25 PM</button>
+</div>
+<img id="stepShot" src="/images/v3/sentinel-1015.webp" width="2000" height="1086" loading="lazy" alt="Alfred Sentinel replay: the QQQ 5-minute chart with Sentinel's events marked and the event feed beside it" class="shot">
+<p class="lead" style="font-size:16px"><b id="stepT" style="color:var(--ink)">10:15 AM.</b> <span id="stepCap">QQQ closes under its 9:30 to 9:45 low. Sentinel flags the opening-range break the same minute.</span></p>
+<p class="note">The dashboard's own chart with real QQQ prices, Thursday Nov 19 2026. Sentinel says what the chart did. It is not a read and not advice.</p>
+<div class="grid2">
+<video class="vid" controls playsinline preload="none" poster="/media/alfred-sentinel-poster.jpg" src="/media/alfred-sentinel.mp4" aria-label="Sentinel video, 36 seconds"></video>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="card"><b>Big candles</b><p>A 5-minute candle several times its normal size, with volume.</p></div>
+<div class="card"><b>Range breaks</b><p>The first close outside the opening range or the pre-market range.</p></div>
+<div class="card"><b>Washouts and broken reads</b><p>A deep drop that snaps back, or price breaking against the model's read before the read catches up.</p></div>
+</div>
+</div>
+</div>
+</section>
 
-<section class="video-section" id="videos"><div class="container"><span class="eyebrow" style="color:#009477">See how it works</span><h2 class="section-title">Watch the research<br>come together.</h2><p class="body-lg">Three published walkthroughs show the current product, research workflow and read-only Connect to AI experience. All three open on A&amp;O's video page.</p><div class="video-cards"><article class="video reveal"><div class="video-cover"><img src="/images/alfred-v2/alfred-cbc69c641d5b.webp" width="1600" height="601" alt="A&O customer dashboard video poster" loading="lazy"/><button class="play" aria-label="Open product demo" data-modal="video">▶</button><span class="slot">EXISTING VIDEO · 1:33</span></div><div class="video-copy"><h3>Meet the Alfred desk</h3><p>Your first introduction to the existing research terminal and how to approach a setup.</p><a href="https://tradewithao.com/watch/" class="link">Watch the current demo ↗</a></div></article><article class="video reveal"><div class="video-cover"><img src="/images/alfred-v2/alfred-7c2d8db798f0.webp" width="1600" height="601" alt="Contract research walkthrough video poster" loading="lazy"/><button class="play" aria-label="Open walkthrough" data-modal="video">▶</button><span class="slot">EXISTING WALKTHROUGH · 3:27</span></div><div class="video-copy"><h3>Inside the workflow</h3><p>Walk through the research process, settings, analytics and contract comparison tools.</p><a href="https://tradewithao.com/watch/" class="link">Watch the walkthrough ↗</a></div></article><article class="video reveal"><div class="video-cover"><img src="/images/alfred-v2/alfred-7b3e5a9a6232.webp" width="1536" height="1024" alt="Connect to AI video poster" loading="lazy"/><button class="play" aria-label="Open Connect to AI demo" data-modal="video">▶</button><span class="slot">EXISTING VIDEO · 0:45</span></div><div class="video-copy"><h3>Connect Alfred to AI</h3><p>See how a supported AI assistant can inspect the desk in a read-only research workflow.</p><a href="https://tradewithao.com/watch/" class="link">Watch Connect to AI ↗</a></div></article></div></div></section>
-<!-- Oct 31 (Pavan): the track record is back on the home page, live from the public API, plus a Watchtower illustration. -->
-<style>
-.ao-rec,.ao-wt{padding:96px 0;border-top:1px solid var(--rule)}
-.ao-rec .head,.ao-wt .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-.ao-rec .section-title,.ao-wt .section-title{font-size:clamp(34px,4.2vw,58px);margin:10px 0 10px}
-.ao-rec .lede,.ao-wt .lede{max-width:640px;color:var(--muted);font-size:17px;line-height:1.55;margin:0}
-.ao-books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media (max-width:1240px){.ao-books{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media (max-width:640px){.ao-books{grid-template-columns:1fr!important}}
-.ao-book{background:var(--white);border:1px solid var(--rule);border-radius:22px;padding:22px 22px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;min-width:0}
-.ao-book h3{margin:0;font-size:15px;font-weight:800;letter-spacing:.01em}
-.ao-book .tag{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.ao-book .big{font-size:40px;font-weight:850;letter-spacing:-.04em;line-height:1}
-.ao-book .big.up{color:var(--mintdeep)}.ao-book .big.down{color:var(--rose)}
-[data-theme="dark"] .ao-book .big.up{color:var(--mint)}
-.ao-book .sub{color:var(--muted);font-size:14px;font-weight:600}
-.ao-book .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--rule);padding-top:12px}
-.ao-book .stats div{display:flex;flex-direction:column;gap:2px}.ao-book .stats em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.ao-book .stats b{font-size:18px;font-weight:800}
-.ao-book svg{width:100%;height:84px;display:block}
-.ao-book .note{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
-.ao-rec .foot{margin-top:18px;font-size:13px;color:var(--muted);max-width:900px}
-.wtx-grid{display:grid;grid-template-columns:1.05fr 1fr 0.8fr;gap:18px;align-items:start}
-.wtx-card{background:var(--white);border:1px solid var(--rule);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
-.wtx-card .wtx-step{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#007e6b;margin-bottom:12px}
-[data-theme="dark"] .wtx-card .wtx-step{color:var(--mint)}
-.wtx-ask{display:flex;align-items:center;gap:10px;border:1.5px solid var(--mint);border-radius:999px;padding:12px 16px;font-weight:600;font-size:15px}
-.wtx-ask i{font-style:normal;color:var(--mintdeep)}
-.wtx-bubble{margin-top:14px;background:var(--paper);border-radius:16px;padding:14px;font-size:14px;line-height:1.5}
-.wtx-sum{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
-.wtx-sum li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
-.wtx-sum li b{min-width:86px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.wtx-act{display:flex;gap:8px;margin-top:6px}.wtx-act span{padding:10px 16px;border-radius:12px;font-weight:800;font-size:14px;border:1px solid var(--rule)}
-.wtx-act span.pri{background:var(--mint);border-color:var(--mint);color:#06231c}
-.wtx-phone{border-radius:34px;border:8px solid #0d1014;background:linear-gradient(160deg,#16303a,#0d1014 60%);padding:18px 12px 26px;color:#fff;min-height:360px}
-.wtx-phone .time{text-align:center;font-size:44px;font-weight:300;margin:6px 0 14px;letter-spacing:-.02em}
-.wtx-note{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border-radius:16px;padding:12px;font-size:13px;line-height:1.4}
-.wtx-note .app{display:flex;justify-content:space-between;font-size:11px;font-weight:700;opacity:.8;margin-bottom:6px}
-.wtx-note b{display:block;font-size:14px;margin-bottom:2px}
-.ao-wt .pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-.ao-wt .pts div{font-size:14px;line-height:1.5;color:var(--muted)}.ao-wt .pts b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
-@media (max-width:980px){.ao-books,.wtx-grid,.ao-wt .pts{grid-template-columns:1fr}}
+<section id="watchtower" class="sec">
+<div class="wrap col">
+<div class="head"><span class="eye" style="color:var(--blue)">Alfred Watchtower</span><h2 class="h2">Watchtower watches your trades. <span style="color:var(--blue)">And warns you first.</span></h2><p class="lead">One home for everything that watches for you: the market feed, the trades you track and the alerts you set, sent to your phone.</p></div>
+<div class="grid3" style="align-items:start">
+<figure style="margin:0;display:flex;flex-direction:column;gap:8px"><img src="/images/v3/watchtower-market.webp" width="619" height="640" loading="lazy" alt="Watchtower Market tab showing Sentinel's calls for the day" class="shot"><figcaption class="note">Market: Sentinel's calls for the day. Sample data.</figcaption></figure>
+<figure style="margin:0;display:flex;flex-direction:column;gap:8px"><img src="/images/v3/watchtower-trades.webp" width="619" height="930" loading="lazy" alt="Watchtower My trades tab showing a tracked position and the inbox" class="shot"><figcaption class="note">My trades: a tracked position, its plan and your inbox. Sample data.</figcaption></figure>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="card trail gold" style="border-color:var(--goldline)"><span class="chip pp">ECONOMIC DATA · 8:27 AM</span><b>CPI in 3 minutes · 8:30 AM ET</b><p>CPI is released at 8:30 AM ET. Index and option prices can jump and spreads widen around the release. Research only, not advice.</p></div>
+<div class="card"><b>Why 3 minutes</b><p>Enough time to check your open trades and decide before premiums reprice.</p></div>
+<div class="card"><b>A plan from your fill</b><p>Log your entry and Watchtower builds the stop, the first step and the trail, then tells you at each one.</p></div>
+</div>
+</div>
+<div class="grid2">
+<video class="vid" controls playsinline preload="none" poster="/media/alfred-watchtower-poster.jpg" src="/media/alfred-watchtower.mp4" aria-label="Watchtower video, 32 seconds"></video>
+<div class="card" style="padding:22px;gap:10px">
+<span class="chip">PAPER REPLAY · NOV 18</span>
+<span style="font-size:15px"><span class="mono" style="color:var(--muted)">12:05</span>  Read turns 4/5. Fill logged at $6.56.</span>
+<span style="font-size:15px"><span class="mono" style="color:var(--muted)">12:26</span>  Up 32%. Half off at $8.64.</span>
+<span style="font-size:15px"><span class="mono" style="color:var(--muted)">12:41</span>  The rest exits on the trail at $7.12.</span>
+<div style="border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14px;color:var(--muted)">Whole trade, paper</span><b class="mono" style="font-size:26px;color:var(--g)">+20.1%</b></div>
+</div>
+</div>
+</div>
+</section>
 
-/* Nov 8 (owner: "the spacing between track record and pricing is bad", "on the ChatGPT/Claude or Safari browser there is no login button"):
-   six links that never wrap; below 900px they fold into the menu button; Log in shows at every width. */
-#site-nav a{white-space:nowrap}
-.header-actions .btn-outline{display:inline-flex!important}
-@media (max-width:900px){.nav-links{display:none;position:absolute;left:0;top:70px;right:0;padding:20px;background:var(--white);flex-direction:column;align-items:stretch;box-shadow:0 25px 25px #0002}.nav-links.open{display:flex}#mobile-menu{display:inline-flex!important}}
-@media (max-width:720px){.header-actions .btn{padding:10px 12px;font-size:13px}.header-actions .btn-primary span{display:none}#theme-switch{display:none}.brand-logo{width:140px}}
-@media (max-width:400px){.brand-logo{width:112px}.header-actions{gap:6px}}
-</style>
-<section class="aox-oct" id="october"><div class="container"><span class="eyebrow">A volatile October</span><h2 class="section-title">The market fell.<br>Our agents went up.</h2><p class="lead">Earnings season, geopolitical headlines and a Fed decision. From Oct 5 to 30, SPY fell 1.8%. Over the same days, the agents running on Alfred's model finished up, and every pick is on the public record, losses included.</p>
-<div class="aox-oct-grid"><div class="aox-chart"><h3>Omega, our AI day trader: a $10K paper account vs SPY</h3><svg viewBox="0 0 720 300" role="img" aria-label="Omega paper account vs SPY, Oct 5 to 30, 2026"><line x1="48" x2="704" y1="266.0" y2="266.0" class="g"/><text x="40" y="270.0" text-anchor="end">$6K</text><line x1="48" x2="704" y1="210.4" y2="210.4" class="g"/><text x="40" y="214.4" text-anchor="end">$8K</text><line x1="48" x2="704" y1="154.9" y2="154.9" class="g"/><text x="40" y="158.9" text-anchor="end">$10K</text><line x1="48" x2="704" y1="99.3" y2="99.3" class="g"/><text x="40" y="103.3" text-anchor="end">$12K</text><line x1="48" x2="704" y1="43.8" y2="43.8" class="g"/><text x="40" y="47.8" text-anchor="end">$14K</text><text x="80.8" y="290" text-anchor="middle">Oct 5</text><text x="244.8" y="290" text-anchor="middle">Oct 12</text><text x="408.8" y="290" text-anchor="middle">Oct 19</text><text x="572.8" y="290" text-anchor="middle">Oct 26</text><text x="706.0" y="290" text-anchor="end">Oct 30</text><polyline points="48.0,154.9 80.8,153.0 113.6,151.5 146.4,152.2 179.2,153.3 212.0,151.7 244.8,151.8 277.6,151.9 310.4,154.9 343.2,154.1 376.0,157.2 408.8,156.0 441.6,155.1 474.4,153.6 507.2,156.9 540.0,158.4 572.8,156.4 605.6,154.9 638.4,153.9 671.2,155.0 704.0,159.9" class="spy"/><polyline points="48.0,154.9 80.8,135.9 113.6,135.9 146.4,222.3 179.2,198.4 212.0,190.6 244.8,179.1 277.6,184.7 310.4,156.4 343.2,166.2 376.0,120.3 408.8,140.9 441.6,164.5 474.4,168.0 507.2,168.0 540.0,225.8 572.8,218.3 605.6,190.9 638.4,167.3 671.2,178.2 704.0,55.8" class="om"/><circle cx="704.0" cy="55.8" r="5" class="omd"/><text x="696.0" y="45.8" text-anchor="end" class="omt">Omega $13,568</text><text x="600.0" y="146" text-anchor="end" class="spyt">SPY $9,819</text></svg></div>
-<div class="aox-stats"><div class="aox-stat"><div class="k">Earnings agent</div><div class="v">$15,941</div><p>From $10K in 16 trades, 10 won. Trades the report, out by 10 AM. Oct 21 to 30.</p></div>
-<div class="aox-stat"><div class="k">Omega</div><div class="v">$13,568</div><p>From $10K on 86 picks. Each day's picks are hashed before the outcome.</p></div>
-<div class="aox-stat"><div class="k">Spreads agent</div><div class="v">+$4,337</div><p>On $6,412 paid. 4 of 6 closed spreads up.</p></div>
-<div class="aox-stat"><div class="k">Wheel agent</div><div class="v">+$3,168</div><p>Realized on 2 finished wheels. $7,319 premium collected on 5.</p></div></div></div>
-<p class="aox-note">Paper trades at mid prices, entry vs exit, before spreads and fees. The mid-October dip came while we changed the model's entry and exit rules; new rules were frozen Oct 26. Past results do not predict future results. Education only, not financial advice. <a href="/record/">See every pick, wins and losses →</a></p></div></section>
-<section class="ao-rec" id="record"><div class="container">
-  <div class="head"><div><span class="eyebrow">Track record · every result kept</span><h2 class="section-title">The receipts, live.</h2>
-    <p class="lede">Every pick Omega took, its earnings trades, our own desk trades and the engine's signals. Wins and losses, straight from the public record. Nothing removed after the fact.</p></div>
-    <a class="btn btn-primary" href="https://tradewithao.com/record/">See every trade <span aria-hidden="true">↗</span></a></div>
-  <div class="ao-books">
-    <article class="ao-book" id="ao-book-omega"><span class="tag">Omega · paper picks</span><h3>$10,000 paper account</h3><div class="big">…</div><div class="sub">Loading the live record…</div><svg aria-hidden="true"></svg><div class="stats"></div><p class="note">10% of the balance per pick, rules frozen and published before the trades. Paper results.</p></article>
-    <article class="ao-book" id="ao-book-desk"><span class="tag">Our desk trades · real fills</span><h3>Founder's own account, by hand</h3><div class="big">…</div><div class="sub">Loading…</div><svg aria-hidden="true"></svg><div class="stats"></div><p class="note">Real buy and sell prices from our brokerage export. Account numbers and balances are not shown.</p></article>
-    <article class="ao-book" id="ao-book-earn"><span class="tag">Earnings · paper</span><h3>Trades the report, out by morning</h3><div class="big">…</div><div class="sub">Loading…</div><svg aria-hidden="true"></svg><div class="stats"></div><p class="note">A $10,000 account putting 5% into each earnings trade, out the next morning at +50% / −50% or 10:00 AM. Paper results.</p></article>
-    <article class="ao-book" id="ao-book-engine"><span class="tag">Engine signals · paper</span><h3>Every 5/5 and 1/5, all day</h3><div class="big">…</div><div class="sub">Loading…</div><svg aria-hidden="true"></svg><div class="stats"></div><p class="note">A hypothetical $10,000 account taking every engine signal at +30% / −30%. Paper results.</p></article>
-  </div>
-  <p class="foot">Past results, paper and real, do not predict future results. Options carry substantial risk, including the loss of the entire premium. Education only, not financial advice.</p>
-</div></section>
-<section class="ao-wt" id="watchtower"><div class="container">
-  <div class="head"><div><span class="eyebrow">Alfred Watchtower</span><h2 class="section-title">Just tell Alfred what to watch.</h2>
-    <p class="lede">Say it the way you'd text a friend. Alfred turns it into a rule, shows you exactly what it will watch, and tells you when your conditions are met, with the why behind it.</p></div></div>
-  <div class="wtx-grid">
-    <div class="wtx-card"><div class="wtx-step">1 · Ask</div><div class="wtx-ask"><i>✦</i> hey, when NVDA hits 5/5 alert me</div>
-      <div class="wtx-bubble">Got it. I'll watch <b>NVDA</b> and tell you when its setup reaches <b>5/5 bullish</b>. Check the conditions, then turn it on.</div></div>
-    <div class="wtx-card"><div class="wtx-step">2 · Confirm</div><ul class="wtx-sum"><li><b>Ticker</b>NVDA</li><li><b>When</b>Setup grade reaches 5/5 (bullish)</li><li><b>Hours</b>Regular session</li><li><b>Notify</b>Phone and in-app</li></ul>
-      <div class="wtx-act"><span class="pri">Turn on</span><span>Edit</span></div></div>
-    <div class="wtx-phone" aria-label="Illustration of a phone notification"><div class="time">10:42</div>
-      <div class="wtx-note"><div class="app"><span>alfred. Watchtower</span><span>now</span></div><b>NVDA reached 5/5</b>Price held above VWAP and the options money is on the call side. What would change it: a 5-minute close back under $207.</div></div>
-  </div>
-  <div class="pts"><div><b>Plain English in, exact rule out</b>"Text me if SPY breaks down", "lmk when AMD gets to a 5", "what am I watching".</div><div><b>Nothing turns on by itself</b>Every request shows a confirmation card first. Pause, resume or delete any time.</div><div><b>The why, not just the ping</b>Each alert carries the evidence and what would change the read. You decide what to do with it.</div></div>
-  <p class="foot" style="margin-top:18px;font-size:13px;color:var(--muted)">Illustration of the product. Not a live alert, not a recommendation. Research and education only.</p>
-</div></section>
-<script>
-(function(){
-  var API="https://dashboard.tradewithao.com/api/public/";
-  function el(id){return document.getElementById(id)}
-  function usd(v){return (v<0?"−$":"$")+Math.abs(Math.round(v)).toLocaleString("en-US")}
-  function sgn(v){return (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%"}
-  function spark(svg,vals){if(!svg||vals.length<2)return;var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);if(hi-lo<1e-9)hi=lo+1;var W=300,H=84,p=vals.map(function(v,i){return (i/(vals.length-1)*W).toFixed(1)+","+(4+(hi-v)/(hi-lo)*(H-8)).toFixed(1)});var up=vals[vals.length-1]>=vals[0],c=up?"var(--mint)":"var(--rose)";svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("preserveAspectRatio","none");svg.innerHTML='<polyline points="'+p.join(" ")+'" fill="none" stroke="'+c+'" stroke-width="2.5" vector-effect="non-scaling-stroke"/>'}
-  function fill(id,big,cls,sub,stats,curve){var b=el(id);if(!b)return;var g=b.querySelector(".big");g.textContent=big;g.className="big "+cls;b.querySelector(".sub").textContent=sub;b.querySelector(".stats").innerHTML=stats.map(function(s){return "<div><em>"+s[0]+"</em><b>"+s[1]+"</b></div>"}).join("");spark(b.querySelector("svg"),curve)}
-  function fail(id){var b=el(id);if(b)b.querySelector(".sub").textContent="The live record could not load. See every trade on the record page."}
-  function J(u){return fetch(API+u,{cache:"no-store"}).then(function(r){return r.json()})}
-  J("track-record").then(function(d){
-    var rows=(d.trades||[]).filter(function(x){return x&&!x.shadow&&!x.unpriced&&x.status==="closed"&&isFinite(Number(x.resultPct))&&x.exitAt}).map(function(x){return{x:x,o:Date.parse(x.openedAt)||Date.parse(x.exitAt),e:Date.parse(x.exitAt)}}).sort(function(a,b){return a.o-b.o||a.e-b.e});
-    var done=[];rows.forEach(function(r){var bal=10000;done.forEach(function(c){if(c.e<=r.o)bal+=c.pnl});r.pnl=bal*0.10*Number(r.x.resultPct)/100;done.push(r)});
-    var byE=rows.slice().sort(function(a,b){return a.e-b.e}),bal=10000,curve=[10000];byE.forEach(function(r){bal+=r.pnl;curve.push(bal)});
-    var w=rows.filter(function(r){return r.pnl>0}),gw=w.reduce(function(a,r){return a+r.pnl},0),gl=-rows.filter(function(r){return r.pnl<0}).reduce(function(a,r){return a+r.pnl},0);
-    fill("ao-book-omega",usd(bal),bal>=10000?"up":"down",sgn((bal/10000-1)*100)+" since "+(d.startedAt?new Date(d.startedAt).toLocaleDateString("en-US",{month:"short",day:"numeric"}):"the start")+" · "+rows.length+" closed picks",[["Win rate",rows.length?Math.round(w.length/rows.length*100)+"%":"—"],["Profit factor",gl>0?(gw/gl).toFixed(2):"—"],["Closed",String(rows.length)]],curve);
-  }).catch(function(){fail("ao-book-omega")});
-  J("desk-trades").then(function(v){
-    var t=(v.trades||[]).slice(),a=v.all||{},run=0,curve=[0];t.forEach(function(x){run+=Number(x.pnl)||0;curve.push(run)});
-    fill("ao-book-desk",(a.pnl>=0?"+":"")+usd(a.pnl||0),(a.pnl||0)>=0?"up":"down",(a.trades||0)+" trades over "+(a.days||0)+" days · real fills",[["Win rate",a.winRate!=null?Math.round(a.winRate)+"%":"—"],["Profit factor",a.profitFactor!=null?a.profitFactor.toFixed(2):"—"],["Days",String(a.days||0)]],curve);
-  }).catch(function(){fail("ao-book-desk")});
-  J("earnings-lane").then(function(e){
-    if(!e||!e.ok||!e.account)throw 0;var ac=e.account,st=e.stats||{},cl=(e.trades||[]).filter(function(x){return x.status==="closed"&&isFinite(Number(x.resultPct))}).sort(function(a,b){return String(a.day).localeCompare(String(b.day))});
-    var bal=ac.start||10000,curve=[bal];cl.forEach(function(x){bal+=bal*(ac.size||0.05)*Number(x.resultPct)/100;curve.push(bal)});
-    fill("ao-book-earn",usd(ac.balance),ac.balance>=(ac.start||10000)?"up":"down",sgn(ac.returnPct||0)+" · "+(st.closed||0)+" earnings trades",[["Win rate",st.winRate!=null?st.winRate+"%":"—"],["Beat implied",st.beatImpliedRate!=null?st.beatImpliedRate+"%":"—"],["Closed",String(st.closed||0)]],curve);
-  }).catch(function(){var b=el("ao-book-earn");if(b)b.hidden=true;var g=document.querySelector(".ao-books");if(g)g.style.gridTemplateColumns="repeat(3,minmax(0,1fr))"});
-  J("signal-record?days=10").then(function(s){
-    var p=s.portfolio||{},h=(p.history||[]).slice().reverse(),curve=[p.start||10000];h.forEach(function(x){curve.push(x.balance)});
-    fill("ao-book-engine",usd(p.balance||0),(p.balance||0)>=(p.start||10000)?"up":"down",sgn(p.returnPct||0)+" · "+(p.trades||0)+" closed signals",[["Win rate",p.trades?Math.round((p.wins||0)/p.trades*100)+"%":"—"],["Worst drawdown",p.maxDrawdownPct!=null?"−"+p.maxDrawdownPct+"%":"—"],["Closed",String(p.trades||0)]],curve);
-  }).catch(function(){fail("ao-book-engine")});
-})();
-</script>
-<section class="price-section" id="pricing"><div class="container price-wrap"><div><span class="eyebrow">Straightforward pricing</span><h2 class="section-title">Try the whole<br>research desk.</h2><p>Start with your own watchlist, explore the models, compare structures and test historical ideas. No brokerage transfer. Your capital stays at your own broker.</p><a href="https://tradewithao.com/record/" class="link" style="color:#a3f7dd">Review the public paper record and methodology ↗</a></div><div class="price-box"><span class="pill" style="background:#14392f;color:#a6ffdd;border-color:#2c6452">Desk membership</span><div style="margin-top:14px"><span class="cost">$1</span><span style="color:#b9c6cc;font-size:17px"> for 30 days</span></div><div style="color:#bcc9d0;font-size:15px;margin-top:7px">Then $50/month · Cancel through Whop</div><ul><li>Personal watchlist and research preferences</li><li>Options chain, Greeks, flow and dealer context</li><li>Rule Lab and paper-strategy research</li><li>Morning Brief and portfolio research tools</li><li>Ask Alfred / Connect to AI (beta)</li></ul><a class="btn btn-primary" href="https://whop.com/checkout/plan_GJwXJwksB3D0F/">Start the $1 desk trial ↗</a><p class="fineprint">Verified against the live Whop checkout on October 29, 2026. Initial fee is $1 plus applicable taxes; after 30 days, the subscription renews at $50 per month until canceled.</p></div></div></section>
-<section class="faq-section" id="faq"><div class="container faq-wrap"><span class="eyebrow" style="color:#008970;text-align:center;display:block">Questions worth asking</span><h2 class="section-title">The details matter.</h2><details><summary>Is Alfred an automated trading bot?</summary><p>No. The customer-facing Alfred desk is built around research and human decisions. It does not place brokerage orders for retail customers. Internal Omega paper research is separate from this product and should not be confused with customer execution.</p></details><details><summary>What does a contract-fit score mean?</summary><p>It organizes how the displayed contract compares with the stated research and filtering criteria. It does not mean an 88% chance of profit and is not a prediction of an investment outcome. Always review liquidity, IV, underlying price movement and potential loss.</p></details><details><summary>Can I use Alfred to research stocks and longer-term strategies?</summary><p>Yes. The existing desk includes stock and options research, and A&amp;O is developing a more integrated Investing &amp; Income workflow. Feature availability depends on the released build; illustrations on this page are clearly identified as concepts.</p></details><details><summary>Does a large options print tell us what a trader expects?</summary><p>Not necessarily. A trade may be an opening or closing transaction, a hedge, or one leg of a spread. Print-side estimates and open-interest figures have important limitations. Alfred aims to make these visible rather than present every large call print as a bullish bet.</p></details><details><summary>What is the difference between Simple and Pro?</summary><p>Simple emphasizes the familiar setup tiles, watchlists and quick summaries. Pro is designed to expose deeper contract research, charts, flow, dealer levels and evidence. The two experiences should rely on the same authoritative research data.</p></details><details><summary>How much does it cost?</summary><p>The current checkout lists a $1 initial fee plus applicable taxes for 30 days, followed by $50 per month plus applicable taxes. Final subscription terms are shown in the linked Whop checkout. See the current <a href="https://tradewithao.com/" style="text-decoration:underline">public site</a> for updates.</p></details></div>
-<div class="end-cta"><div><h2>Your markets.<br>Your questions.<br>Your call.</h2><p>Build the research process around the trader you are.</p></div><a class="btn btn-dark" href="https://whop.com/checkout/plan_GJwXJwksB3D0F/">Try Alfred for $1 ↗</a></div></section>
+<section id="record" class="sec">
+<div class="wrap col">
+<div class="head"><span class="eye">Omega's public record</span><h2 class="h2">An agent trades the model on paper. <span style="color:var(--g)">Every trade stays, unedited.</span></h2><p class="lead">Omega takes its own picks from the model at 10:05 AM ET. No one chooses which to show. The numbers below load live from the record, wins and losses.</p></div>
+<div class="grid2" style="align-items:stretch">
+<div class="card" style="padding:24px;gap:10px">
+<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted)">OMEGA PAPER ACCOUNT · $10,000 START · 10% PER PICK</span>
+<b class="big" id="rv">Loading…</b>
+<span style="font-size:14px;color:var(--muted)" id="rs">Loading the live record</span>
+<div class="curve" id="rc" aria-label="Paper account value after each closed pick"></div>
+</div>
+<div class="grid2" style="gap:14px">
+<div class="card stat"><p>WIN RATE</p><b id="rw">–</b><p>wins of closed picks</p></div>
+<div class="card stat"><p>PROFIT FACTOR</p><b id="rp">–</b><p>dollars won per dollar lost</p></div>
+<div class="card stat"><p>AVERAGE WIN / LOSS</p><b id="ra" style="font-size:21px">–</b><p>per closed pick, on the option</p></div>
+<div class="card stat" style="border-color:var(--redline)"><p>DEEPEST DIP</p><b id="rd" style="color:var(--red)">–</b><p>the number most sites hide</p></div>
+</div>
+</div>
+<div class="card tbl" id="rt">
+<div class="row h"><span>DATE</span><span>PAPER PICK</span><span class="hide">ENTRY → EXIT</span><span class="hide">WHY IT CLOSED</span><span class="r">RESULT</span></div>
+<div class="row"><span class="note">Loading the latest closed picks…</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center"><p class="note" style="max-width:760px">Paper trades at quoted prices, before fees and spreads. Not anyone's account. The paper account puts 10% of its balance on each pick. The rules for entries and exits are set before any trade is scored. Past results do not predict future ones.</p><a href="/record/" style="font-weight:800">Open the full record →</a></div>
+</div>
+</section>
+
+<section id="tools" class="sec">
+<div class="wrap col">
+<div class="barhead">
+<div class="head"><span class="eye">Go deeper</span><h2 class="h2">The detail pros pay for. <span style="color:var(--g)">In one place.</span></h2></div>
+<div class="btns" id="toolbtns" role="group" aria-label="Tool">
+<button type="button" class="step is-on" data-t="dealer" aria-pressed="true">Dealer positioning</button>
+<button type="button" class="step" data-t="flow" aria-pressed="false">Options flow</button>
+<button type="button" class="step" data-t="breadth" aria-pressed="false">Breadth</button>
+</div>
+</div>
+<img id="toolShot" src="/images/v3/tool-dealers.webp" width="1452" height="1040" loading="lazy" alt="Dealers page: gamma by strike and expiry with the call wall, put wall, flip and King node" class="shot">
+<p class="lead" style="font-size:16px"><b id="toolT" style="color:var(--ink)">Dealer positioning.</b> <span id="toolCap">GEX, DEX and VEX by strike and expiry, the call wall, put wall, gamma flip and King node, with a bull, base and bear game plan.</span></p>
+<p class="note">Product screenshots with sample data.</p>
+<div class="bento">
+<div class="card b2 b2r" style="padding:24px">
+<span class="chip on">ASK ALFRED</span><b style="font-size:22px">Ask anything. Get the numbers, in plain words.</b>
+<p>Why a read changed, where the walls are, what usually happened next.</p>
+<div class="chat">
+<div class="bub q">Why did QQQ turn bearish on Nov 19?</div>
+<div class="bub a">At 10:36 QQQ closed under VWAP twice, which broke the bullish read. Sixteen minutes later, at 10:52, the model read turned 2/5, a bearish setup building.</div>
+<div class="bub q">What did Sentinel see after that?</div>
+<div class="dots" aria-label="Alfred is typing"><span></span><span></span><span></span></div>
+</div>
+<p class="note" style="margin-top:auto">Example answer written from the Nov 19 replay above.</p>
+</div>
+<div class="card b2" style="padding:24px">
+<span class="chip on">RULE LAB</span><b style="font-size:20px">Test your idea before you risk a dollar.</b>
+<div class="ruleline">IF RSI(5) &lt; 20 ON SPY → replay years of daily bars</div>
+<p>Rule Lab replays your rule on past sessions and shows what happened 5, 10 and 20 sessions later: how often it worked, the average move and the worst drop along the way.</p>
+</div>
+<div class="card trail"><span class="chip">CHARTS</span><b>The read, drawn on the chart</b><p>Candles, VWAP and the three lines that matter: wrong if, entry, target.</p></div>
+<div class="card"><span class="chip">VOLATILITY</span><b>Expected move and IV rank</b><p>What options price in for today, the week and the month.</p></div>
+<div class="card"><span class="chip">ALPHA SHARES</span><b>Stock-only investors</b><p>The same model, no options needed.</p></div>
+<div class="card"><span class="chip">INCOME</span><b>Wheel, CSPs, LEAPS</b><p>Explained with the risks, plus paper agents that run them.</p></div>
+<div class="card b2"><span class="chip">ALPHA PERFORMANCE</span><b style="font-size:18px">Your paper trades, added up</b><p>Every closed paper trade: wins, losses, net and the habits behind them, so you see where you overtrade.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap grid2">
+<div style="display:flex;flex-direction:column;gap:14px">
+<span class="eye">Your money, your control</span>
+<h2 class="h2">Your broker keeps the money. <span style="color:var(--g)">Alfred keeps the picture.</span></h2>
+<p class="lead">Alfred is research and education. It has no brokerage connection and cannot place an order. You make every call.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="card"><b>Never connects to your broker</b><p>Nothing to link, nothing to authorize.</p></div>
+<div class="card"><b>Rules tested before they go live</b><p>New rules are replayed on past sessions first, and changes are logged on the public record.</p></div>
+<div class="card"><b>Paper results are labelled paper</b><p>Every result here says what it is and when it happened.</p></div>
+</div>
+</div>
+</section>
+
+<section id="plans" class="sec">
+<div class="wrap col">
+<div style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">
+<span class="eye">Plans</span>
+<h2 class="h2">Trade less. <span style="color:var(--g)">On purpose.</span></h2>
+<p class="lead" style="max-width:640px">Start free with the Morning Brief and the public record. Move up when you want the live desk on your own tickers.</p>
+</div>
+<div class="plans">
+<div class="card plan">
+<span class="tag n">START HERE</span>
+<span class="nm">Free</span>
+<div class="pr"><b>$0</b><span>forever</span></div>
+<ul>
+<li>The Morning Brief, every trading day</li>
+<li>Index calls from Sentinel, 15 minutes late</li>
+<li>The full public paper record</li>
+<li>Ask Alfred, 3 questions a day</li>
+<li class="no">Live alerts, contracts and the Dashboard</li>
+</ul>
+<a class="cta o" href="https://dashboard.tradewithao.com/signup">Start free</a>
+</div>
+<div class="card plan">
+<span class="tag s">OPENING SOON</span>
+<span class="nm">Sentinel</span>
+<div class="pr"><b>$19</b><span>/month</span></div>
+<ul>
+<li>Live Sentinel alerts to your phone</li>
+<li>The five indexes plus up to 10 of your tickers</li>
+<li>Bounce, washout and big-move alerts</li>
+<li>Everything in Free, with no delay</li>
+<li class="no">Contracts, agents and the Dashboard</li>
+</ul>
+<a class="cta o" href="https://dashboard.tradewithao.com/signup">Start free, upgrade when it opens</a>
+</div>
+<div class="card plan hi trail">
+<span class="tag g">THE FULL DESK</span>
+<span class="nm">Alfred</span>
+<div class="pr"><b>$1</b><span>first 30 days, then $50/month</span></div>
+<ul>
+<li>The Dashboard, Simple and Pro</li>
+<li>Your rules: trade limit, budget, loss limit</li>
+<li>Always-on agents on your tickers</li>
+<li>Contracts from same-day to LEAPS</li>
+<li>Watchtower on every position you log</li>
+<li>Ask Alfred, Rule Lab, dealers, flow and breadth</li>
+<li>Everything in Sentinel</li>
+</ul>
+<a class="cta f" href="https://whop.com/checkout/plan_GJwXJwksB3D0F/">Try Alfred for $1</a>
+</div>
+</div>
+<div class="card why">
+<b style="font-size:20px">Why $50 and not $200?</b>
+<p style="font-size:15px;color:var(--soft)">Because the point is to trade less. A tool that charges like an alert service needs you to trade a lot to feel worth it. Alfred is priced so that skipping a bad trade or two a month covers it.</p>
+</div>
+<p class="note" style="text-align:center">Payments and cancellations run through Whop. Cancel anytime. Education and research, not financial advice.</p>
+</div>
+</section>
+
+<section id="learn" class="sec">
+<div class="wrap col">
+<div class="head"><span class="eye">Learn the basics</span><h2 class="h2">Free guides. <span style="color:var(--g)">Plain English.</span></h2></div>
+<div class="grid3">
+<a href="/how-to-pick-an-options-strike.html" class="card" style="color:var(--ink)"><span class="chip">STRIKES</span><b style="font-size:18px;line-height:1.3">How to pick an options strike</b><p>In, at or out of the money, and what each costs you.</p></a>
+<a href="/how-to-read-call-and-put-walls.html" class="card" style="color:var(--ink)"><span class="chip">DEALERS</span><b style="font-size:18px;line-height:1.3">How to read call and put walls</b><p>Where dealers are positioned and why price reacts there.</p></a>
+<a href="/how-to-read-unusual-options-flow.html" class="card" style="color:var(--ink)"><span class="chip">FLOW</span><b style="font-size:18px;line-height:1.3">How to read unusual options flow</b><p>Which big prints matter and which are noise.</p></a>
+<a href="/how-to-mark-spx-0dte-levels.html" class="card" style="color:var(--ink)"><span class="chip">0DTE</span><b style="font-size:18px;line-height:1.3">How to mark SPX same-day levels</b><p>The few lines worth drawing before the open.</p></a>
+<a href="/how-to-read-spy-positive-vs-negative-gamma.html" class="card" style="color:var(--ink)"><span class="chip">GAMMA</span><b style="font-size:18px;line-height:1.3">Positive vs negative gamma on SPY</b><p>Why some days pin and others run.</p></a>
+<a href="/ao-vs-paying-for-signals.html" class="card" style="color:var(--ink)"><span class="chip">WHY ALFRED</span><b style="font-size:18px;line-height:1.3">Alfred vs paying for alerts</b><p>Your rules and your call, instead of someone else's.</p></a>
+</div>
+</div>
+</section>
 </main>
-<footer class="footer"><div class="container"><div class="footer-top"><a href="#top" class="wordmark">alfred<b>.</b><small>BY A&amp;O ANALYTICS</small></a><nav class="footer-links" aria-label="Footer"><a href="https://tradewithao.com/">Home</a><a href="https://tradewithao.com/watch/">Videos</a><a href="https://tradewithao.com/record/">Track record</a><a href="https://tradewithao.com/guide/AO-Terminal-Member-Guide.pdf">Member guide</a><a href="https://tradewithao.com/about/">About</a><a href="https://tradewithao.com/affiliates/">Affiliates</a><a href="https://tradewithao.com/terms.html">Terms</a><a href="https://tradewithao.com/privacy.html">Privacy</a><a href="https://tradewithao.com/risk.html">Risk disclosure</a><a href="https://tradewithao.com/disclaimer.html">Disclaimer</a><a href="https://tradewithao.com/refund-policy.html">Refund policy</a><a href="https://dashboard.tradewithao.com/">Member login</a></nav></div><div class="footer-bottom"><p>Alpha &amp; Omega Analytics provides educational research tools and market analysis. Options involve substantial risk, including loss of the entire premium paid. Neither historical research nor paper results guarantee future performance. Research-fit scores are not probabilities. Information here is not an instruction to buy or sell a security. Product examples may be historical or illustrative; check timestamps, source notes and current subscription terms.</p><span>© 2026 Alpha &amp; Omega Analytics. All rights reserved.</span></div></div></footer>
-<div class="modal-overlay" id="overlay" role="presentation" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title">Explore Alfred</h2><button class="modal-close" id="modal-close" aria-label="Close dialog">×</button></div><div class="modal-body" id="modal-content"></div></div></div>
+
+<footer>
+<div class="wrap" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+<b style="font-size:22px;font-weight:900">alfred<span style="color:var(--g)">.</span> <span style="font-size:14px;font-weight:600;color:var(--muted)">by A&amp;O Analytics</span></b>
+<nav aria-label="Footer" style="margin-left:auto">
+<a href="https://dashboard.tradewithao.com/login">Log in</a><a href="https://dashboard.tradewithao.com/signup">Sign up</a><a href="https://x.com/AO_Analytics">X</a><a href="/record/">Record</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/risk.html">Risk</a><a href="/disclaimer.html">Disclaimer</a><a href="/refund-policy.html">Refunds</a>
+</nav>
+</div>
+<p class="note" style="font-size:13px;line-height:1.6">Sentinel watches the market. Watchtower watches your trades. Alfred answers. Education and research, not financial advice. A&amp;O Analytics is not a registered investment adviser or broker-dealer. Paper results are hypothetical, before fees, and past results do not predict future ones. Alfred never places trades or connects to a brokerage account. Options involve risk and are not suitable for every investor. Market figures are from the sources named beside them.</p>
+</div>
+</footer>
+
 <script>
-const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
-const views={simple:{src:'/images/alfred-v2/alfred-cbc69c641d5b.webp',label:'Actual captured Simple dashboard · October 26, 2026',overline:'Simple Mode',heading:'Familiar, colorful, immediate.',desc:'The vivid tiles and Top 10 cards your current users already know. Scan market context and setup statuses at a glance, then open the supporting research.',note:'Supplied screenshot of the live customer dashboard; market values are historical and may have changed.'},pro:{src:'/images/alfred-v2/alfred-7c2d8db798f0.webp',label:'Actual captured contract comparison · October 26, 2026',overline:'Pro contract research',heading:'Three alternatives. One evidence trail.',desc:'Study moneyness, bid/ask, reference mark, IV versus historical volatility and the Greeks. The options are research alternatives, not a ranked instruction to buy.',note:'Supplied screenshot from the logged-in A&O dashboard. Pricing, snapshots and model reads are not live here.'},flow:{src:'/images/alfred-v2/alfred-4975396eaa73.webp',label:'Alfred Pro · Options Flow · sample data render',overline:'Flow Intelligence',heading:'A print. Its candle. Its context.',desc:'Click a print in the tape and the chart shows where it landed. The inspector separates what was observed from what is inferred, and says plainly that volume over open interest is a clue, not proof.',note:'Rendered from the shipped Pro Flow page with sample data, not a live market snapshot. The full tape and filters sit below the chart on the desk.'}};
-$$('[data-showcase]').forEach(btn=>btn.addEventListener('click',()=>{const v=views[btn.dataset.showcase];$$('[data-showcase]').forEach(x=>{const active=x===btn;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active));x.tabIndex=active?0:-1;});$('#showcase-img').src=v.src;$('#showcase-img').alt=v.heading;$('#showcase-label').textContent=v.label;$('#showcase-overline').textContent=v.overline;$('#showcase-heading').textContent=v.heading;$('#showcase-desc').textContent=v.desc;$('#showcase-note').textContent=v.note;}));
-const setup={SPY:['2/5','REVIEW'],SPX:['2/5','WAIT'],QQQ:['3/5','REVIEW'],NVDA:['4/5','REVIEW'],IWM:['3/5','WAIT']};
-$$('[data-ticker]').forEach(btn=>btn.addEventListener('click',()=>{$$('[data-ticker]').forEach(x=>x.classList.toggle('active',x===btn));let k=btn.dataset.ticker;$('#stage-title').textContent=k+' · Research read';$('#stage-grade').textContent=setup[k][0];$('#stage-status').textContent=setup[k][1];}));
-const bodies={video:{title:'Watch the current A&O product demos',content:`<p>A&O's existing videos include a <strong>1:33 product demo</strong>, a <strong>3:27 walkthrough</strong>, and a <strong>0:45 Connect to AI clip</strong>. All three clips are published and available now.</p><div class="demo-question"><label>Video library</label><p>These buttons open the current published A&amp;O video page rather than pretending a new video has been recorded.</p></div><div class="modal-actions"><a class="btn btn-primary" href="https://tradewithao.com/watch/" target="_blank" rel="noopener">Open existing videos ↗</a><button class="btn btn-outline" data-close>Continue exploring</button></div>`},'launch-film':{title:'Proposed three-minute demo storyboard',content:`<p><strong>0:00–0:25</strong> — The problem: retail options traders switch between charting, flow, dealers and news.</p><p><strong>0:25–0:55</strong> — A user selects their markets and criteria. Alfred organizes the research.</p><p><strong>0:55–1:40</strong> — Open a setup. Show supporting and conflicting evidence, volume and the three contract profiles.</p><p><strong>1:40–2:20</strong> — Dig into the real options chain, dealer levels, synchronized Flow and Ask Alfred.</p><p><strong>2:20–2:50</strong> — Compare a longer-term share or income strategy and show Rule Lab.</p><p><strong>2:50–3:00</strong> — End on the actual decision workflow and the message: “Your markets. Your research. Your call.”</p><p><span class="tag">PRODUCTION SLOT</span> No video file is attached to this preview.</p>`},contracts:{title:'Three options. Three sets of trade-offs.',content:`<p>The ITM, ATM and OTM profiles are not ranked instructions to purchase a particular security. They show different exposures to price, time and volatility.</p><div class="contract-modal-grid"><div><span>ITM · MSFT 520C</span><strong>Delta 0.64</strong><small>Higher premium / more intrinsic value</small></div><div><span>ATM · MSFT 530C</span><strong>Delta 0.52</strong><small>Greater price sensitivity near the strike</small></div><div><span>OTM · MSFT 535C</span><strong>Delta 0.46</strong><small>Less premium / requires more favorable movement</small></div></div><div class="demo-question"><label>What Alfred should answer</label><p>“Which alternative has the tightest spread? How do the IV, volume, and time-to-expiry differences change the risk?”</p></div><p>The values in the visible comparison were transcribed from the user's Oct 26 MSFT screenshot and should never be treated as current market quotes.</p>`},itm:{title:'ITM contract research · MSFT 520C',content:`<p><strong>Research question:</strong> Is the additional premium justified by the higher delta and intrinsic-value profile?</p><p>Check the bid/ask spread, IV, relative liquidity, and what happens if MSFT stalls. Paying more per contract raises the maximum possible loss of a long call.</p><div class="demo-question"><label>Playbook</label><p>Compare how much of the premium is intrinsic, how much is time value, and whether the observed spread fits your own filter.</p></div>`},atm:{title:'ATM contract research · MSFT 530C',content:`<p><strong>Research question:</strong> How responsive is this option to a price move, and how quickly could time decay offset that benefit?</p><p>An at-the-money contract often balances directional sensitivity and cost differently from ITM or OTM options. Validate IV against historical movement and check liquidity at the actual quote time.</p><div class="demo-question"><label>Playbook</label><p>Ask what underlying movement would be needed for the hypothetical option scenario to overcome premium and costs.</p></div>`},otm:{title:'OTM contract research · MSFT 535C',content:`<p><strong>Research question:</strong> Is the lower premium enough to justify the greater dependence on a favorable underlying move?</p><p>Long out-of-the-money calls can expire worthless. Compare the move required to reach breakeven and check the spread and volume rather than treating the cheaper quoted price as safer.</p><div class="demo-question"><label>Playbook</label><p>Compare the reference mark, time to expiration, implied volatility and the total premium at risk.</p></div>`},flow:{title:'Flow is activity, not confirmed intent',content:`<p>Flow records can indicate unusual option activity, but a call bought near the ask does not establish why the trader transacted. It could be a hedge, a spread leg or a closing position.</p><p>The design goal is one synchronized research page: a flow tape on the left, candlestick chart in the middle, and print intelligence on the right, each linked to timestamped evidence.</p><div class="demo-question"><label>Research integrity</label><p>Classify statements as Observed, Inferred or Unknown. Show prior open interest clearly, and avoid looking ahead during market replay.</p></div>`},investing:{title:'Investing & Income research',content:`<p>This page extends Alfred beyond directional short-term contracts. It compares holding shares, longer-dated calls, covered calls and collars as different approaches with different risks.</p><p><strong>Example research question:</strong> “What options-income approaches should I investigate for shares I already own without giving up too much upside?”</p><div class="demo-question"><label>Human-controlled workflow</label><p>Study eligibility, coverage, assignment risk, earnings, taxes and downside exposure. Passing on the trade is always an available outcome.</p></div><p>Some workflows are under development and must not be presented publicly as fully launched until verified.</p>`}};
-let modalReturnFocus;
-function openModal(which){const v=bodies[which]||bodies.video;modalReturnFocus=document.activeElement;$('#modal-title').textContent=v.title;$('#modal-content').innerHTML=v.content;$('#overlay').classList.add('open');$('#overlay').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#modal-close').focus();$$('[data-close]').forEach(x=>x.addEventListener('click',closeModal));}
-function closeModal(){$('#overlay').classList.remove('open');$('#overlay').setAttribute('aria-hidden','true');document.body.style.overflow='';if(modalReturnFocus?.focus)modalReturnFocus.focus();}
-$$('[data-modal]').forEach(x=>x.addEventListener('click',()=>openModal(x.dataset.modal)));$('#modal-close').addEventListener('click',closeModal);$('#overlay').addEventListener('click',e=>{if(e.target===$('#overlay'))closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-const savedTheme=localStorage.getItem('alfred-preview-theme');if(savedTheme==='dark')document.body.dataset.theme='dark';function updateTheme(){$('#theme-switch').textContent=document.body.dataset.theme==='dark'?'☼':'☾';$('#theme-switch').title=document.body.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode';}updateTheme();$('#theme-switch').addEventListener('click',()=>{document.body.dataset.theme=document.body.dataset.theme==='dark'?'light':'dark';localStorage.setItem('alfred-preview-theme',document.body.dataset.theme);updateTheme();});
-$('#mobile-menu').addEventListener('click',()=>{const m=$('#site-nav');m.classList.toggle('open');const open=m.classList.contains('open');$('#mobile-menu').setAttribute('aria-expanded',String(open));$('#mobile-menu').setAttribute('aria-label',open?'Close navigation':'Open navigation');});$$('.nav-links a').forEach(x=>x.addEventListener('click',()=>{$('#site-nav').classList.remove('open');$('#mobile-menu').setAttribute('aria-expanded','false');$('#mobile-menu').setAttribute('aria-label','Open navigation');}));
-const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}})},{threshold:.13});$$('.reveal').forEach(x=>observer.observe(x));
+(function(){
+  function one(sel){return document.querySelector(sel)}
+  var root=document.documentElement,tb=one("#themeBtn"),meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){var l=root.getAttribute("data-theme")==="light";tb.setAttribute("aria-label",l?"Switch to dark mode":"Switch to light mode");if(meta)meta.setAttribute("content",l?"#F6F7F9":"#05070B")}
+  paint();tb.addEventListener("click",function(){var t=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",t);try{localStorage.setItem("ao-theme",t)}catch(e){}paint()});
+
+  function group(box,attr,fn){var bs=box.querySelectorAll("button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){var on=x===b;x.classList.toggle("is-on",on);x.setAttribute("aria-pressed",on?"true":"false")});fn(b.getAttribute(attr))})})}
+  function show(img,t,c,v){img.src=v[0];img.alt=v[1];img.width=v[4];img.height=v[5];t.textContent=v[2];c.textContent=v[3]}
+  var modes={simple:["/images/v3/dash-simple.webp","Alfred in Simple mode: greeting, market strip, index setups and top setups as tiles","Simple mode.","One screen: the market, the five indexes, your watchlist and the top setups. Each tile is a read, a contract and how much of the evidence agrees.",1440,900],
+    pro:["/images/v3/dash-pro.webp","Alfred in Pro mode: tiles across the top, the live chart with levels and Alfred's brief beside it","Pro mode.","The Engine desk: your tiles, the live chart with the plan drawn on it, and Alfred's brief with the entry area, the level that proves it wrong and the opposing case.",1600,806]};
+  group(one("#seg"),"data-mode",function(m){one("#seg").classList.toggle("is-pro",m==="pro");show(one("#modeShot"),one("#modeT"),one("#modeCap"),modes[m])});
+  var steps={1:["/images/v3/sentinel-1015.webp","Sentinel replay at 10:15 AM: QQQ breaks its opening range","10:15 AM.","QQQ closes under its 9:30 to 9:45 low. Sentinel flags the opening-range break the same minute.",2000,1086],
+    2:["/images/v3/sentinel-1036.webp","Sentinel replay at 10:36 AM: QQQ closes under VWAP twice","10:36 AM.","Two closes under VWAP break the bullish read. Sixteen minutes later the model read turns to 2/5 bearish setup.",2000,1086],
+    3:["/images/v3/sentinel-1155.webp","Sentinel replay at 11:55 AM: a big 5-minute drop","11:55 AM.","A 5-minute drop of 1.10%, 4.5x a normal candle. Sentinel calls the big move.",2000,1086],
+    4:["/images/v3/sentinel-1225.webp","Sentinel replay at 12:25 PM: the washout bounce","12:25 PM.","Down 3.3% from the open, then a +0.84% candle. Sentinel marks the washout bounce and notes these often fade.",2000,1086]};
+  group(one("#steps"),"data-s",function(s){show(one("#stepShot"),one("#stepT"),one("#stepCap"),steps[s])});
+  var tools={dealer:["/images/v3/tool-dealers.webp","Dealers page: gamma by strike and expiry with the call wall, put wall, flip and King node","Dealer positioning.","GEX, DEX and VEX by strike and expiry, the call wall, put wall, gamma flip and King node, with a bull, base and bear game plan.",1452,1040],
+    flow:["/images/v3/tool-flow.webp","Options Flow page: a searchable table of large prints with bullish and bearish premium totals","Options flow.","Every big print, read against the bid and ask. Search by ticker, strike or expiry, filter by size, and see where the premium is leaning.",1512,940],
+    breadth:["/images/v3/tool-breadth.webp","Breadth page: advancers and decliners, share above the 50 and 200 day averages, daily history","Breadth.","How many stocks are taking part: advancers against decliners, the share above their averages, new highs and lows, and sector rotation.",1512,940]};
+  group(one("#toolbtns"),"data-t",function(t){show(one("#toolShot"),one("#toolT"),one("#toolCap"),tools[t])});
+  // preload the other tab images after load so switching is instant
+  window.addEventListener("load",function(){setTimeout(function(){[modes.pro,steps[2],steps[3],steps[4],tools.flow,tools.breadth].forEach(function(v){var i=new Image();i.src=v[0]})},1500)});
+
+  // live record: the same math as the record page (10% of balance per pick, $10,000 start)
+  var API="https://dashboard.tradewithao.com/api/public/";
+  function usd(v){return "$"+Math.round(v).toLocaleString("en-US")}
+  function pct(v){return (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%"}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function day(ms){return new Date(ms).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"America/New_York"})}
+  fetch(API+"track-record",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+    var rows=(d.trades||[]).filter(function(x){return x&&!x.shadow&&!x.unpriced&&x.status==="closed"&&isFinite(Number(x.resultPct))&&x.exitAt}).map(function(x){return{x:x,o:Date.parse(x.openedAt)||Date.parse(x.exitAt),e:Date.parse(x.exitAt)}}).sort(function(a,b){return a.o-b.o||a.e-b.e});
+    if(!rows.length)throw 0;
+    var done=[];rows.forEach(function(r){var bal=10000;done.forEach(function(c){if(c.e<=r.o)bal+=c.pnl});r.pnl=bal*0.10*Number(r.x.resultPct)/100;done.push(r)});
+    var byE=rows.slice().sort(function(a,b){return a.e-b.e}),bal=10000,curve=[10000],peak=10000,dip=0;
+    byE.forEach(function(r){bal+=r.pnl;curve.push(bal);if(bal>peak)peak=bal;dip=Math.max(dip,(peak-bal)/peak*100)});
+    var w=rows.filter(function(r){return r.pnl>0}),l=rows.filter(function(r){return r.pnl<0});
+    var gw=w.reduce(function(a,r){return a+r.pnl},0),gl=-l.reduce(function(a,r){return a+r.pnl},0);
+    var aw=w.length?w.reduce(function(a,r){return a+Number(r.x.resultPct)},0)/w.length:0,al=l.length?l.reduce(function(a,r){return a+Number(r.x.resultPct)},0)/l.length:0;
+    var v=one("#rv");v.textContent=usd(bal);v.className="big "+(bal>=10000?"up":"dn");
+    one("#rs").textContent=pct((bal/10000-1)*100)+" since "+(d.startedAt?day(Date.parse(d.startedAt)):"the start")+" · "+rows.length+" closed picks";
+    one("#rw").textContent=Math.round(w.length/rows.length*100)+"%";
+    one("#rp").textContent=gl>0?(gw/gl).toFixed(2):"–";
+    one("#ra").innerHTML='<span class="up">'+pct(aw)+'</span> / <span class="dn">'+pct(al)+"</span>";
+    one("#rd").textContent=dip>0?"−"+dip.toFixed(1)+"%":"0%";
+    var lo=Math.min.apply(null,curve),hi=Math.max.apply(null,curve);if(hi-lo<1)hi=lo+1;
+    var W=600,H=170,p=curve.map(function(c,i){return (i/(curve.length-1)*W).toFixed(1)+","+(8+(hi-c)/(hi-lo)*(H-16)).toFixed(1)}),base=(8+(hi-10000)/(hi-lo)*(H-16)).toFixed(1),col=bal>=10000?"var(--g)":"var(--red)";
+    one("#rc").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Paper account from $10,000 to '+usd(bal)+'"><line x1="0" x2="'+W+'" y1="'+base+'" y2="'+base+'" style="stroke:var(--line3)" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/><polygon points="0,'+H+" "+p.join(" ")+" "+W+","+H+'" style="fill:'+col+'" opacity=".1"/><polyline points="'+p.join(" ")+'" fill="none" style="stroke:'+col+'" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>';
+    var last=byE.slice(-6).reverse();
+    one("#rt").innerHTML='<div class="row h"><span>DATE</span><span>PAPER PICK</span><span class="hide">ENTRY → EXIT</span><span class="hide">WHY IT CLOSED</span><span class="r">RESULT</span></div>'+last.map(function(r){var x=r.x,res=Number(x.resultPct);
+      return '<div class="row"><span class="mono" style="color:var(--muted)">'+day(r.e)+'</span><span><b>'+esc(x.contract||x.ticker)+'</b>'+(x.horizon?' · '+esc(x.horizon):'')+'</span><span class="hide mono">$'+Number(x.entry).toFixed(2)+' → $'+Number(x.exitPrice).toFixed(2)+'</span><span class="hide" style="color:var(--muted)">'+esc(x.exitReason||"")+'</span><b class="mono r '+(res>=0?"up":"dn")+'">'+pct(res)+'</b></div>'}).join("");
+  }).catch(function(){one("#rv").textContent="See the record";one("#rs").textContent="The live record could not load here. Every trade is on the record page.";one("#rt").innerHTML='<div class="row"><a href="/record/">Open the full record →</a></div>'});
+})();
 </script>
 </body>
 </html>
