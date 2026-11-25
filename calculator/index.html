@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options Profit Calculator | Alfred by A&amp;O Analytics</title>
+  <meta name="description" content="Free options profit calculator. Build a call, put, spread, straddle, strangle, iron condor or butterfly, then see profit and loss at every price and date, breakevens, max profit, max loss and chance of profit. Type the trade in plain words.">
+  <link rel="canonical" href="https://tradewithao.com/calculator/">
+  <meta property="og:title" content="Options profit calculator, with a chat that builds the trade">
+  <meta property="og:description" content="Every price, every date: profit and loss, breakevens, max profit and loss and chance of profit for calls, puts and spreads. Free.">
+  <meta property="og:image" content="https://tradewithao.com/og-branded.png">
+  <link rel="icon" href="/ao-logo-small.jpg">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/calculator/ao-profit-calc.css?v=20261125-site1">
+  <style>
+    :root{--bg:#000;--panel:#0b0d12;--panel2:#10131a;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--copy:#f3f5f9;--text:#d7dce5;--white:#f3f5f9;--muted:#8d96a7;--faint:#5f6878;--dim:#5f6878;--green2:#3ce68d;color-scheme:dark}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    html,body{overflow-x:clip}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+    .wide{max-width:1440px}
+    .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(0,0,0,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+    .brand{display:inline-flex;align-items:baseline;font:900 26px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:var(--white)}.brand span{color:#02E476}
+    .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+    .links a:hover,.links a.on{color:var(--white)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:999px;font-weight:600;font-size:13px;border:0;cursor:pointer;white-space:nowrap}
+    .btn-light{background:var(--white);color:#0b0e13}
+    .btn-text{color:var(--muted);background:transparent}
+    .actions{display:flex;gap:8px;align-items:center}
+    .hero{text-align:center;padding:56px 0 28px}
+    .eyebrow{display:block;font-size:14px;font-weight:500;color:var(--green2);margin:0 0 12px}
+    .hero h1{margin:0 auto 14px;max-width:900px;font-size:clamp(34px,5vw,54px);line-height:1.06;letter-spacing:-.045em;font-weight:600;color:var(--white)}
+    .hero .lede{margin:0 auto;max-width:720px;font-size:clamp(16px,2vw,18px);line-height:1.6;color:#b5bccb}
+    .tool{padding-bottom:12px}
+    .live{margin:22px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#0d1016,#08090d)}
+    .live b{color:var(--white);font-size:16px}.live p{margin:2px 0 0;color:var(--muted);font-size:14px;max-width:820px}
+    section.blk{padding-top:72px}
+    section.blk h2{margin:0 0 18px;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;font-weight:600;color:var(--white)}
+    .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .faq div{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--panel)}
+    .faq h3{margin:0 0 6px;font-size:16px;color:var(--white);font-weight:600}.faq p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+    footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-size:13px;margin-top:96px}
+    @media (max-width:900px){.links{display:none}.faq{grid-template-columns:1fr}}
+    @media (max-width:640px){.wrap{padding:0 16px}.hero{padding-top:36px}.brand{font-size:22px}}
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Options Profit Calculator","url":"https://tradewithao.com/calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Alpha & Omega Analytics","url":"https://tradewithao.com/"}}</script>
+</head>
+<body>
+<div class="nav"><div class="wrap">
+  <a class="brand" href="/" aria-label="Alfred home">alfred<span>.</span></a>
+  <nav class="links" aria-label="Primary"><a href="/#how">How it works</a><a href="/#agents">Agents</a><a href="/#dashboard">Dashboard</a><a href="/#record">Track record</a><a href="/calculator/" class="on" aria-current="page">Calculator</a><a href="/#plans">Plans</a></nav>
+  <div class="actions"><a class="btn btn-text" href="https://dashboard.tradewithao.com/login">Log in</a><a class="btn btn-light" href="https://dashboard.tradewithao.com/signup">Sign up</a></div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Free tool</span>
+  <h1>Options profit calculator</h1>
+  <p class="lede">Build any trade and see what it can make or lose at every price and every date before it expires. Pick a strategy, or type it the way you would say it: "long SPY 720 call Friday at 3.20".</p>
+</div></header>
+
+<main class="tool"><div class="wrap wide">
+  <div class="pcalc-mount"><div id="calc"></div></div>
+  <div class="live"><div><b>Want live prices?</b><p>Inside Alfred the calculator fills every leg from the live options chain, marks the call wall, put wall and King node on the chart, and answers any question about the trade.</p></div><a class="btn btn-light" href="https://dashboard.tradewithao.com/signup">Start for $1</a></div>
+</div></main>
+
+<section class="blk"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="faq">
+    <div><h3>How are the numbers worked out?</h3><p>Each option is priced with the Black-Scholes model from the price, the strike, the time left to 4:00 PM ET on its expiry and its implied volatility. At expiry an option is worth only what it is in the money. The table adds every leg together.</p></div>
+    <div><h3>What does the table show?</h3><p>Rows are prices, columns are dates (or hours, for a same-day or next-day trade). Each cell is the whole trade's profit or loss if the stock is at that price at that time. Switch to % to see it as a share of the money at risk.</p></div>
+    <div><h3>What is the breakeven?</h3><p>The price at expiry where the trade neither makes nor loses money, before fees. Spreads like an iron condor have two, one on each side.</p></div>
+    <div><h3>What is the chance of profit?</h3><p>A model estimate of how likely the trade is worth more than it cost at expiry, using the legs' implied volatility. It is not a forecast and not a promise.</p></div>
+    <div><h3>What can I type in the chat?</h3><p>A trade ("iron condor 700/705/725/730 Friday for 1.20", "short 2 QQQ 640 puts tomorrow"), or a question about the one on screen: breakeven, max loss, chance of profit, "what if it closes at 725 Friday", "IV down 5".</p></div>
+    <div><h3>Why are the premiums marked as estimates?</h3><p>This free page has no live options chain, so each premium is a model price from the IV you set. Type the price you see at your broker into any leg to use it. Always confirm prices with your brokerage.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Alpha &amp; Omega Analytics provides educational tools and market analysis. Nothing here is financial advice or a recommendation to trade any security. Calculator values are theoretical, before fees and slippage, and depend on the inputs you give. Options involve substantial risk.</p>
+  <p><a href="/">Home</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/risk.html">Risk disclosure</a></p>
+</div></footer>
+
+<script>window.__AO_PC_NO_AUTO = true;</script>
+<script src="/calculator/ao-profit-calc.js?v=20261125-site1"></script>
+<script src="/calculator/ao-profit-calc-ui.js?v=20261125-site1"></script>
+<script>
+  (function () {
+    var C = AOProfitCalcUI.create(document.getElementById("calc"), { live: false, store: "ao.calc.site.v1", exampleSpot: 700 });
+    C.load({ ticker: C.S.ticker || "SPY" });
+  })();
+</script>
+</body>
+</html>
