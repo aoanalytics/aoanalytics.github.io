@@ -75,6 +75,8 @@
     if (!S.live && !(S.spot > 0)) S.spot = opts.exampleSpot || 600;
     S.msgs.push({ who: "a", text: S.live ? "Type a trade or pick one on the left. Try \"long " + S.ticker + " call Friday\", \"iron condor next Friday\", or ask \"what if it closes at 700?\"" : "Type a trade or pick one on the left. Premiums here are estimates from the IV you set. Alfred members see live prices." });
 
+    // Nov 26: anonymous usage counts (ao-calc-usage.js on the server); does nothing unless the page passes opts.track
+    function track(e, k) { if (typeof opts.track === "function") { try { opts.track(e, k); } catch (x) { /* counting never breaks the tool */ } } }
     function save() { if (!opts.store) return; try { global.localStorage.setItem(opts.store, JSON.stringify({ ticker: S.ticker, spot: S.spot, legs: S.legs, view: S.view, unit: S.unit, strat: S.strat })); } catch (e) { /* this viewer only */ } }
     function state() { return { ticker: S.ticker, spot: S.spot, rate: S.rate, now: Date.now(), legs: S.legs }; }
     function exps() { var e = chainExps(S.chain), today = P.etDay(Date.now()); return e.filter(function (d) { return d >= today; }); }
@@ -303,7 +305,7 @@
           snap(); fill(true);
           var named = P.STRATEGIES.filter(function (q) { return r.text.toLowerCase().indexOf("built a " + q[1].toLowerCase()) === 0; })[0]; S.strat = named ? named[0] : S.legs.length === 1 ? (S.legs[0].type === "P" ? "long_put" : "long_call") : "custom";
           if (named == null && S.legs.length === 1 && S.legs[0].side < 0) S.strat = "custom";
-          S.dateIdx = 0; save();
+          S.dateIdx = 0; save(); track(r.kind === "build" ? "trade" : "question");
           S.msgs.push({ who: "a", text: (r.kind === "build" ? "Built: " + P.describe(S.legs) + (S.ticker ? " on " + S.ticker : "") + "." : r.text) + (S.legs.length ? "\n" + summaryLine() : "") + (S.legs.some(function (l) { return l.type !== "S" && !l.live && !l.user; }) ? "\nPremiums marked est. are estimates." : "") });
           paint();
         };
@@ -313,9 +315,9 @@
         paint();
         return;
       }
-      if (r.kind === "answer") { S.msgs.push({ who: "a", text: r.text }); paintChat(); return; }
+      if (r.kind === "answer") { track("question"); S.msgs.push({ who: "a", text: r.text }); paintChat(); return; }
       if (typeof opts.ask === "function") {
-        S.busy = true; paintChat();
+        track("ask"); S.busy = true; paintChat();
         // the trade in words Ask Alfred reads as context and never as a position to track (its tracker listens for
         // "long", "bought" and "700 put"): "+1 of the 700 strike put expiring Nov 27, -1 of the 705 strike put ..."
         var words = S.legs.map(function (l) { var n = (l.side > 0 ? "+" : "-") + l.qty; return l.type === "S" ? n + " shares" : n + " of the " + lv(l.strike) + " strike " + (l.type === "C" ? "call" : "put") + " expiring " + P.dayLabel(l.expiry); }).join(", ");
@@ -325,7 +327,7 @@
           .catch(function () { S.busy = false; S.msgs.push({ who: "a", text: r.text }); paintChat(); });
         return;
       }
-      S.msgs.push({ who: "a", text: r.text }); paintChat();
+      track("question"); S.msgs.push({ who: "a", text: r.text }); paintChat();
     }
 
     /* ------------------------------------------------------------------ events (delegated, so redraws keep working) */
@@ -335,7 +337,7 @@
       if (b.hasAttribute("data-pc-say")) { say(b.getAttribute("data-pc-say")); return; }
       var a = String(b.getAttribute("data-pc-act")).split(":"), i = Number(a[1]);
       if (a[0] === "tk") { loadTicker(a[1], function () { setStrategy(S.strat === "custom" ? "long_call" : S.strat); }); return; }
-      if (a[0] === "view") { S.view = a[1]; save(); el.querySelector("[data-pc-ctrl]").innerHTML = controls(); paintView(); return; }
+      if (a[0] === "view") { if (a[1] === "chart" && S.view !== "chart") track("chart"); S.view = a[1]; save(); el.querySelector("[data-pc-ctrl]").innerHTML = controls(); paintView(); return; }
       if (a[0] === "unit") { S.unit = a[1]; save(); el.querySelector("[data-pc-ctrl]").innerHTML = controls(); paintView(); return; }
       if (a[0] === "resetsl") { S.ivShift = 0; S.zoom = 1; el.querySelector("[data-pc-ctrl]").innerHTML = controls(); paintView(); return; }
       if (a[0] === "side") { S.legs[i].side = -S.legs[i].side; S.strat = "custom"; }
@@ -346,7 +348,7 @@
     function onChange(e) {
       var f = e.target.getAttribute && e.target.getAttribute("data-pc-f"); if (!f) return;
       var v = e.target.value, a = f.split(":"), i = Number(a[1]), l = S.legs[i];
-      if (a[0] === "strat") { setStrategy(v); return; }
+      if (a[0] === "strat") { setStrategy(v); track("strategy", v); return; }
       if (a[0] === "spot") { var sp = num(v); if (sp > 0) { S.spot = sp; S.legs.forEach(function (x) { if (x.type === "S" && !x.user) x.price = sp; }); fill(); } save(); paint(); return; }
       if (!l) return;
       if (a[0] === "q") l.qty = Math.max(1, Math.round(num(v) || 1));
@@ -478,5 +480,21 @@
     doc.addEventListener("click", onCalcTap, true);
     doc.addEventListener("keydown", onCalcTap, true);
   }
-  global.AOProfitCalcUI = { create: create, open: open, attach: attach, wire: wire, _parseContract: parseContract, _decorate: decorate, _chainContract: chainContract, _chainExps: chainExps, _chainStrikes: chainStrikes, _proPage: proPage, _simpleScreen: simpleScreen };
+  /* Nov 26: the sender for anonymous usage counts. One random id per browser (localStorage "ao.calc.vid"), never
+     tied to an account. sendBeacon with text/plain, so a cross-site page needs no preflight. */
+  function beacon(url, surface) {
+    var vid = null;
+    try { vid = global.localStorage.getItem("ao.calc.vid"); } catch (e) { vid = null; }
+    if (!vid || !/^[A-Za-z0-9_-]{8,64}$/.test(vid)) {
+      vid = global.crypto && global.crypto.randomUUID ? global.crypto.randomUUID() : (Math.random().toString(36).slice(2) + Date.now().toString(36));
+      try { global.localStorage.setItem("ao.calc.vid", vid); } catch (e) { /* counted once per page load instead */ }
+    }
+    return function (e, k, src) {
+      var o = { e: e, s: surface, v: vid }; if (k) o.k = String(k); if (src) o.src = String(src);
+      var body = JSON.stringify(o);
+      try { if (global.navigator && global.navigator.sendBeacon && global.navigator.sendBeacon(url, new global.Blob([body], { type: "text/plain" }))) return; } catch (x) { /* fall back */ }
+      try { if (global.fetch) global.fetch(url, { method: "POST", body: body, keepalive: true, mode: "no-cors", headers: { "Content-Type": "text/plain" } }).catch(function () {}); } catch (x) { /* counting is best effort */ }
+    };
+  }
+  global.AOProfitCalcUI = { beacon: beacon, create: create, open: open, attach: attach, wire: wire, _parseContract: parseContract, _decorate: decorate, _chainContract: chainContract, _chainExps: chainExps, _chainStrikes: chainStrikes, _proPage: proPage, _simpleScreen: simpleScreen };
 })(typeof window !== "undefined" ? window : this);

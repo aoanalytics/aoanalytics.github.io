@@ -88,11 +88,16 @@
 
 <script>window.__AO_PC_NO_AUTO = true;</script>
 <script src="/calculator/ao-profit-calc.js?v=20261125-site1"></script>
-<script src="/calculator/ao-profit-calc-ui.js?v=20261125-site1"></script>
+<script src="/calculator/ao-profit-calc-ui.js?v=20261126-use1"></script>
 <script>
   (function () {
-    var C = AOProfitCalcUI.create(document.getElementById("calc"), { live: false, store: "ao.calc.site.v1", exampleSpot: 700 });
+    // Nov 26: anonymous usage counts (page opens, trades built, questions, chart views, Start for $1 clicks)
+    var track = AOProfitCalcUI.beacon ? AOProfitCalcUI.beacon("https://dashboard.tradewithao.com/api/public/calc-event", "site") : function () {};
+    var src = ""; try { src = (new URLSearchParams(location.search).get("src") || "").toLowerCase(); } catch (e) { src = ""; }
+    var C = AOProfitCalcUI.create(document.getElementById("calc"), { live: false, store: "ao.calc.site.v1", exampleSpot: 700, track: track });
     C.load({ ticker: C.S.ticker || "SPY" });
+    track("view", null, src);
+    var cta = document.querySelector(".live a"); if (cta) cta.addEventListener("click", function () { track("cta"); });
   })();
 </script>
 </body>
