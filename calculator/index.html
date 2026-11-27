@@ -47,6 +47,23 @@
     footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-size:13px;margin-top:96px}
     @media (max-width:900px){.links{display:none}.faq{grid-template-columns:1fr}}
     @media (max-width:640px){.wrap{padding:0 16px}.hero{padding-top:36px}.brand{font-size:22px}}
+    .sx{padding-top:64px}.sx h2{margin:0 0 14px;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;font-weight:600;color:var(--white)}
+    .sx p.big{font-size:18px;color:#c6ccd8;max-width:860px;margin:0 0 10px}
+    .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 0}
+    .kp div{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--panel)}
+    .kp em{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .kp p{margin:0;color:var(--copy);font-size:15.5px;line-height:1.55}
+    .kp .g em{color:#3ce68d}.kp .r em{color:#ff5c7a}.kp .y em{color:#ffd43b}
+    .ex{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:8px 20px 16px;margin-top:6px}
+    .ex table{width:100%;border-collapse:collapse;font-size:15.5px}.ex th{text-align:left;color:var(--muted);font-weight:600;padding:12px 16px 12px 0;width:190px;vertical-align:top;border-bottom:1px solid var(--line)}
+    .ex td{padding:12px 0;color:var(--white);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14.5px;border-bottom:1px solid var(--line)}
+    .ex .exn{color:var(--muted);font-size:13.5px;margin:12px 0 0}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two div{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--panel)}.two h3{margin:0 0 6px;font-size:17px;color:var(--white);font-weight:600}.two p{margin:0;color:var(--muted);font-size:15px}
+    .others{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .others a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel);color:var(--white);font-weight:600;font-size:15px}
+    .others a small{display:block;color:var(--muted);font-weight:500;font-size:12.5px;margin-top:2px}.others a:hover{border-color:var(--line2)}.others a.on{border-color:#3ce68d}
+    .lvl{margin:22px 0 0;padding:16px 20px;border:1px solid rgba(60,230,141,.35);border-radius:16px;background:rgba(60,230,141,.06);color:#c6ccd8;font-size:15px}.lvl a{color:#3ce68d;font-weight:600}
+    @media (max-width:900px){.kp,.two{grid-template-columns:1fr}.others{grid-template-columns:repeat(2,minmax(0,1fr))}.ex th{width:120px}}
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Options Profit Calculator","url":"https://tradewithao.com/calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Alpha & Omega Analytics","url":"https://tradewithao.com/"}}</script>
 <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_P8qk8PmMV0f4hO");whop.track("page");</script>
@@ -69,6 +86,7 @@
   <div class="live"><div><b>Want live prices?</b><p>Inside Alfred the calculator fills every leg from the live options chain, marks the call wall, put wall and King node on the chart, and answers any question about the trade.</p></div><a class="btn btn-light" href="https://dashboard.tradewithao.com/signup">Start for $1</a></div>
 </div></main>
 
+<section class="sx"><div class="wrap"><h2>Calculators by strategy</h2><div class="others"><a href="/calculator/long-call/">Long call<small>Bullish</small></a><a href="/calculator/long-put/">Long put<small>Bearish</small></a><a href="/calculator/cash-secured-put/">Cash-secured put<small>Bullish</small></a><a href="/calculator/covered-call/">Covered call<small>Neutral to bullish</small></a><a href="/calculator/bull-call-spread/">Bull call spread<small>Bullish</small></a><a href="/calculator/bear-put-spread/">Bear put spread<small>Bearish</small></a><a href="/calculator/bull-put-spread/">Bull put credit spread<small>Bullish</small></a><a href="/calculator/bear-call-spread/">Bear call credit spread<small>Bearish</small></a><a href="/calculator/long-straddle/">Long straddle<small>Big move either way</small></a><a href="/calculator/long-strangle/">Long strangle<small>Big move either way</small></a><a href="/calculator/short-straddle/">Short straddle<small>Quiet market</small></a><a href="/calculator/short-strangle/">Short strangle<small>Quiet market</small></a><a href="/calculator/iron-condor/">Iron condor<small>Quiet market</small></a><a href="/calculator/iron-butterfly/">Iron butterfly<small>Quiet market, pinned price</small></a><a href="/calculator/call-butterfly/">Call butterfly<small>Pinned price</small></a><a href="/calculator/put-butterfly/">Put butterfly<small>Pinned price</small></a><a href="/calculator/protective-put/">Protective put<small>Hedge</small></a><a href="/calculator/">Custom trade<small>Up to 4 legs</small></a></div><div class="lvl">Placing strikes around dealer levels? Today's SPY and SPX call wall, put wall and gamma flip are free on the <a href="https://dashboard.tradewithao.com/levels?src=calculator">daily gamma levels page</a>.</div></div></section>
 <section class="blk"><div class="wrap">
   <h2>How it works</h2>
   <div class="faq">

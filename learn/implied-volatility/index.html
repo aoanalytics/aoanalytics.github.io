@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Implied Volatility Explained: How Option Premiums Work | Alfred</title>
+  <meta name="description" content="What implied volatility is, how it sets an option&#x27;s price, the expected move formula, IV crush and skew, with worked SPY examples.">
+  <link rel="canonical" href="https://tradewithao.com/learn/implied-volatility/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Implied Volatility Explained: How Option Premiums Work">
+  <meta property="og:description" content="What implied volatility is, how it sets an option&#x27;s price, the expected move formula, IV crush and skew, with worked SPY examples.">
+  <meta property="og:url" content="https://tradewithao.com/learn/implied-volatility/">
+  <meta property="og:image" content="https://tradewithao.com/og-alfred-calculator.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/ao-logo-small.jpg">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Implied Volatility Explained: How Option Premiums Work","description":"What implied volatility is, how it sets an option's price, the expected move formula, IV crush and skew, with worked SPY examples.","datePublished":"2026-11-27","dateModified":"2026-11-27","author":{"@type":"Organization","name":"A&O Analytics"},"publisher":{"@type":"Organization","name":"Alfred by A&O Analytics","logo":{"@type":"ImageObject","url":"https://tradewithao.com/ao-logo-small.jpg"}},"image":"https://tradewithao.com/og-alfred-calculator.jpg","mainEntityOfPage":"https://tradewithao.com/learn/implied-volatility/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is implied volatility in options?","acceptedAnswer":{"@type":"Answer","text":"Implied volatility is the size of the moves an option's price assumes, written as a yearly percentage. It's worked backwards from the option's market price using a pricing model like Black-Scholes."}},{"@type":"Question","name":"Does higher IV make options more expensive?","acceptedAnswer":{"@type":"Answer","text":"Yes. Higher IV raises the extrinsic value of both calls and puts. For a 30-day at-the-money SPY option, each IV point is worth about $0.80 per share, or $80 per contract."}},{"@type":"Question","name":"What is IV crush?","acceptedAnswer":{"@type":"Answer","text":"IV crush is the sharp drop in implied volatility after a known event like earnings, once the uncertainty is gone. It lowers premiums even when the stock moves in your direction."}},{"@type":"Question","name":"How do I calculate the expected move from IV?","acceptedAnswer":{"@type":"Answer","text":"Multiply the stock price by IV and by the square root of the days left divided by 365. With SPY at 700 and IV at 18%, the 30-day expected move is about \u00b1$36."}},{"@type":"Question","name":"Should I use 365 or 252 days?","acceptedAnswer":{"@type":"Answer","text":"Both are common. Calendar days (365) match how most option IVs are quoted. Trading days (252) are often used for daily moves, like turning the VIX into a daily range. The answers differ only slightly, so pick one and be consistent."}},{"@type":"Question","name":"What's the difference between IV rank and IV percentile?","acceptedAnswer":{"@type":"Answer","text":"IV rank shows where today's IV sits between its 52-week low and high. IV percentile shows how many days in the past year had lower IV. One spike can make IV rank look low while IV percentile looks high."}},{"@type":"Question","name":"Why do puts have higher IV than calls on SPY?","acceptedAnswer":{"@type":"Answer","text":"That's skew. Large investors pay up for downside protection, and markets tend to fall faster than they rise, so lower-strike puts usually trade at higher IV."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tradewithao.com/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://tradewithao.com/learn/"},{"@type":"ListItem","position":3,"name":"Implied volatility explained","item":"https://tradewithao.com/learn/implied-volatility/"}]}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.art'),{delimiters:[{left:'\\[',right:'\\]',display:true}]})"></script>
+  <style>
+    :root{--bg:#000;--panel:#0b0d12;--panel2:#10131a;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--copy:#f3f5f9;--text:#d7dce5;--white:#f3f5f9;--muted:#8d96a7;--faint:#5f6878;--dim:#5f6878;--green2:#3ce68d;color-scheme:dark}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    html,body{overflow-x:clip}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+    .wide{max-width:1440px}
+    .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(0,0,0,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+    .brand{display:inline-flex;align-items:baseline;font:900 26px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:var(--white)}.brand span{color:#02E476}
+    .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+    .links a:hover,.links a.on{color:var(--white)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:999px;font-weight:600;font-size:13px;border:0;cursor:pointer;white-space:nowrap}
+    .btn-light{background:var(--white);color:#0b0e13}
+    .btn-text{color:var(--muted);background:transparent}
+    .actions{display:flex;gap:8px;align-items:center}
+    .hero{text-align:center;padding:56px 0 28px}
+    .eyebrow{display:block;font-size:14px;font-weight:500;color:var(--green2);margin:0 0 12px}
+    .hero h1{margin:0 auto 14px;max-width:900px;font-size:clamp(34px,5vw,54px);line-height:1.06;letter-spacing:-.045em;font-weight:600;color:var(--white)}
+    .hero .lede{margin:0 auto;max-width:720px;font-size:clamp(16px,2vw,18px);line-height:1.6;color:#b5bccb}
+    .tool{padding-bottom:12px}
+    .live{margin:22px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#0d1016,#08090d)}
+    .live b{color:var(--white);font-size:16px}.live p{margin:2px 0 0;color:var(--muted);font-size:14px;max-width:820px}
+    section.blk{padding-top:72px}
+    section.blk h2{margin:0 0 18px;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;font-weight:600;color:var(--white)}
+    .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .faq div{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--panel)}
+    .faq h3{margin:0 0 6px;font-size:16px;color:var(--white);font-weight:600}.faq p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+    footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-size:13px;margin-top:96px}
+    @media (max-width:900px){.links{display:none}.faq{grid-template-columns:1fr}}
+    @media (max-width:640px){.wrap{padding:0 16px}.hero{padding-top:36px}.brand{font-size:22px}}
+    .sx{padding-top:64px}.sx h2{margin:0 0 14px;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;font-weight:600;color:var(--white)}
+    .sx p.big{font-size:18px;color:#c6ccd8;max-width:860px;margin:0 0 10px}
+    .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 0}
+    .kp div{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--panel)}
+    .kp em{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .kp p{margin:0;color:var(--copy);font-size:15.5px;line-height:1.55}
+    .kp .g em{color:#3ce68d}.kp .r em{color:#ff5c7a}.kp .y em{color:#ffd43b}
+    .ex{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:8px 20px 16px;margin-top:6px}
+    .ex table{width:100%;border-collapse:collapse;font-size:15.5px}.ex th{text-align:left;color:var(--muted);font-weight:600;padding:12px 16px 12px 0;width:190px;vertical-align:top;border-bottom:1px solid var(--line)}
+    .ex td{padding:12px 0;color:var(--white);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14.5px;border-bottom:1px solid var(--line)}
+    .ex .exn{color:var(--muted);font-size:13.5px;margin:12px 0 0}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two div{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--panel)}.two h3{margin:0 0 6px;font-size:17px;color:var(--white);font-weight:600}.two p{margin:0;color:var(--muted);font-size:15px}
+    .others{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .others a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel);color:var(--white);font-weight:600;font-size:15px}
+    .others a small{display:block;color:var(--muted);font-weight:500;font-size:12.5px;margin-top:2px}.others a:hover{border-color:var(--line2)}.others a.on{border-color:#3ce68d}
+    .lvl{margin:22px 0 0;padding:16px 20px;border:1px solid rgba(60,230,141,.35);border-radius:16px;background:rgba(60,230,141,.06);color:#c6ccd8;font-size:15px}.lvl a{color:#3ce68d;font-weight:600}
+    @media (max-width:900px){.kp,.two{grid-template-columns:1fr}.others{grid-template-columns:repeat(2,minmax(0,1fr))}.ex th{width:120px}}
+    .art{max-width:780px;margin:0 auto;padding:0 24px}
+    .art .crumb{font-size:14px;color:var(--muted);margin:40px 0 10px}.art .crumb a{color:#3ce68d}
+    .art h1{margin:0 0 12px;font-size:clamp(34px,5vw,52px);line-height:1.06;letter-spacing:-.04em;font-weight:700;color:var(--white)}
+    .art .by{color:var(--muted);font-size:14px;margin:0 0 28px}
+    .art h2{margin:52px 0 14px;font-size:clamp(24px,3vw,30px);letter-spacing:-.025em;font-weight:650;color:var(--white);line-height:1.2}
+    .art h3{margin:32px 0 10px;font-size:20px;color:var(--white);font-weight:650}
+    .art p,.art li{font-size:18px;line-height:1.72;color:#c9cfdb}.art p{margin:0 0 18px}.art li{margin:6px 0}
+    .art strong{color:var(--white)}.art a{color:#3ce68d;text-decoration:underline;text-underline-offset:3px}
+    .art .note{font-size:15px;color:var(--muted);border-left:3px solid #3ce68d;padding:4px 0 4px 14px}
+    .art table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:table}
+    .art th{background:var(--panel2);color:var(--muted);text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:12px 14px}
+    .art td{padding:12px 14px;border-top:1px solid var(--line);color:var(--white);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px}
+    .art td.up{color:#3ce68d}.art td.down{color:#ff5c7a}
+    .art .math{overflow-x:auto;margin:6px 0 20px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--white);font-size:18px}
+    .art .faqs h3{margin:24px 0 6px;font-size:18px}.art .faqs p{font-size:17px}
+    .art .disc{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:40px;font-style:italic}
+    .cta-row{margin:26px 0 8px}.big{display:inline-flex !important;align-items:center;height:50px;padding:0 24px;border-radius:999px;background:#3ce68d;color:#05070b !important;font-weight:800;font-size:16px;margin:0 10px 10px 0;text-decoration:none !important}
+    .big.ghost{background:transparent;color:var(--white) !important;border:1px solid var(--line2)}
+    @media (max-width:640px){.art{padding:0 18px}.art p,.art li{font-size:17px}.art td,.art th{padding:10px 8px;font-size:13.5px}}
+  </style>
+<script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_P8qk8PmMV0f4hO");whop.track("page");</script>
+</head>
+<body>
+<div class="nav"><div class="wrap">
+  <a class="brand" href="/" aria-label="Alfred home">alfred<span>.</span></a>
+  <nav class="links" aria-label="Primary"><a href="/#how">How it works</a><a href="/#agents">Agents</a><a href="/#dashboard">Dashboard</a><a href="/#record">Track record</a><a href="/calculator/">Calculator</a><a href="/#plans">Plans</a></nav>
+  <div class="actions"><a class="btn btn-text" href="https://dashboard.tradewithao.com/login">Log in</a><a class="btn btn-light" href="https://dashboard.tradewithao.com/signup">Sign up</a></div>
+</div></div>
+<main class="art">
+<p class="crumb"><a href="/learn/">Learn</a> · Options pricing</p>
+<h1>Implied volatility explained: how option premiums are priced</h1>
+<p class="by">By A&amp;O Analytics · November 27, 2026 · 12 minute read</p>
+<p class="note">All the worked numbers below come from the Black-Scholes model with a 4% interest rate, and they're rounded to the cent. They're examples to learn from, not live prices.</p>
+
+<h2>Why the same option can cost $9 one week and $25 the next</h2>
+<p>Two traders look at the same SPY 700 call with 30 days left and the stock sitting right at 700. One pays about $9. The other, a few weeks later, pays about $25 for an identical contract. The stock price is the same. The strike is the same. The days left are the same.</p>
+<p>The difference is implied volatility, usually shortened to IV. It's the single biggest reason options feel expensive one day and cheap the next, and the reason a trade can be right on direction and still lose money.</p>
+<p>This guide goes from the basics to the math that market makers actually use: what a premium is made of, what IV really measures, how to turn IV into an expected move, why premiums collapse after earnings, and how to tell if IV is high or low right now. Every number is worked out, so you can check it yourself on the free <a href="/calculator/?src=learn-iv">options profit calculator</a>.</p>
+
+<h2>What an option premium is made of</h2>
+<p>Every premium splits into two parts:</p>
+<ul>
+<li><strong>Intrinsic value</strong> is what the option would be worth if it expired right now. A call's intrinsic value is the stock price minus the strike, or zero if that's negative. A put's is the strike minus the stock price, or zero.</li>
+<li><strong>Extrinsic value</strong>, also called time value, is everything else. It's what you pay for the chance that the option becomes worth more before it expires.</li>
+</ul>
+<p>Take SPY at 710 and the 700 call with 30 days left, priced at an IV of 18%. The model price is <strong>$21.46</strong>. Intrinsic value is 710 minus 700, which is <strong>$10.00</strong>. The other <strong>$11.46</strong> is extrinsic value.</p>
+<p>Now move the strike to 700 with SPY also at 700. Intrinsic value is zero, so the whole premium, <strong>$15.56</strong> at the same 18% IV, is extrinsic. An option with the strike at the stock price carries the most extrinsic value of any strike, because it has the most to gain from a move either way.</p>
+<p>Intrinsic value is simple arithmetic. Extrinsic value is where all the interesting pricing happens, and it's driven by three things: time left, interest rates (a small effect), and above all, implied volatility.</p>
+
+<h2>What implied volatility really is</h2>
+<p>Implied volatility is the size of the moves the market is pricing in, written as a yearly percentage. An IV of 18% means the option is priced as if the stock's typical one-year move is about 18% either way. It's one standard deviation, so roughly two out of three outcomes land inside that range.</p>
+<p>The word "implied" matters. Nobody announces IV. It's worked backwards from the option's price:</p>
+<ol>
+<li>Every pricing model needs five inputs: stock price, strike, time to expiry, interest rate and volatility.</li>
+<li>The first four are known. Volatility is the only one nobody can see.</li>
+<li>So you take the price the option actually trades at, and solve for the volatility that makes the model give that price. That number is the implied volatility.</li>
+</ol>
+<p>This means IV isn't a forecast someone made. It's the market's price for uncertainty, expressed as a percentage so you can compare options with different strikes, expiries and tickers. When traders rush for protection before an event, prices rise, and the IV worked back out of those prices rises with them.</p>
+<p>It also explains a common confusion. <strong>Historical volatility</strong> measures how much the stock actually moved in the past. <strong>Implied volatility</strong> measures how much the option prices say it will move. When IV sits well above historical volatility, options are priced for more movement than the stock has been showing.</p>
+
+<h2>The math behind the premium</h2>
+<p>The standard model for pricing options is Black-Scholes. For a call:</p>
+<div class="math">\[C = S \, N(d_1) - K e^{-rT} N(d_2)\]</div>
+<div class="math">\[d_1 = \frac{\ln(S/K) + (r + \sigma^2/2)\,T}{\sigma \sqrt{T}}, \qquad d_2 = d_1 - \sigma \sqrt{T}\]</div>
+<p>Here S is the stock price, K the strike, T the time to expiry in years, r the interest rate, σ the volatility, and N the standard normal distribution. In plain words: the premium is the chance-weighted value of owning the stock above the strike, minus the chance-weighted cost of paying the strike, and both chances depend on σ times the square root of time.</p>
+<p>That last part is the key. Volatility and time show up together as σ√T, the size of the move the model expects over the life of the option. Raise either one and the option is worth more.</p>
+<p>Here's one contract, SPY 700 call, 30 days left, SPY at 700, priced at five different IVs:</p>
+<table><thead><tr><th>Implied volatility</th><th>Premium</th><th>Change per 1 IV point (vega)</th></tr></thead><tbody>
+<tr><td>10%</td><td>$9.19</td><td>$0.79</td></tr><tr><td>15%</td><td>$13.17</td><td>$0.80</td></tr><tr><td>20%</td><td>$17.16</td><td>$0.80</td></tr><tr><td>25%</td><td>$21.15</td><td>$0.80</td></tr><tr><td>30%</td><td>$25.14</td><td>$0.80</td></tr>
+</tbody></table>
+<p>Every 5 points of IV adds about $4.00 to this premium, or $400 per contract. For an option with the strike at the stock price, the premium rises almost in a straight line with IV. That's why a move in IV alone can swing your profit and loss as much as a move in the stock.</p>
+<p>One caveat: Black-Scholes assumes one volatility for every strike and every day, and real markets don't work that way. It's still the language everyone prices in, which is why IV is quoted the way it is. The skew section below covers where it bends.</p>
+
+<h2>From IV to the expected move</h2>
+<p>IV becomes much more useful once you turn it into dollars. The expected move is one standard deviation over the time you care about:</p>
+<div class="math">\[\text{Expected move} = S \times \text{IV} \times \sqrt{\frac{\text{days}}{365}}\]</div>
+<p>With SPY at 700 and an IV of 18%:</p>
+<table><thead><tr><th>Time window</th><th>Expected move</th><th>Range (about 2 in 3 outcomes)</th></tr></thead><tbody>
+<tr><td>1 day</td><td>±$6.60</td><td>693.40 to 706.60</td></tr><tr><td>7 days</td><td>±$17.45</td><td>682.55 to 717.45</td></tr><tr><td>30 days</td><td>±$36.12</td><td>663.88 to 736.12</td></tr>
+</tbody></table>
+<p>Notice the square root. Four times the time doesn't give four times the move, only about two times. That's why longer options cost more in total but less per day.</p>
+<p>This is how you sanity-check any trade. If you need SPY to move $25 in a week for your call to pay, and the options are pricing a $17 move, you're betting on something bigger than what the market is paying for. That can work, but you should know it going in.</p>
+<p>The free <a href="/calculator/?src=learn-iv">calculator</a> draws this expected move as a shaded band on the chart, so you can see where your breakeven sits inside or outside it. For today's real numbers, the <a href="https://dashboard.tradewithao.com/levels?src=learn-iv">daily SPY and SPX gamma levels page</a> lists the expected move for each index every morning.</p>
+
+<h2>Vega and theta: how IV and time move your premium</h2>
+<p>Two Greeks connect IV and time to your premium:</p>
+<ul>
+<li><strong>Vega</strong> is how much the premium changes when IV moves 1 point. In the table above it's $0.80, so a 3-point drop in IV takes about $2.40 off the option even if the stock doesn't move.</li>
+<li><strong>Theta</strong> is how much the premium loses per day from time passing, with everything else unchanged.</li>
+</ul>
+<p>They trade places as expiry gets close. Here's the same at-the-money SPY 700 call at 18% IV, measured at different times before expiry:</p>
+<table><thead><tr><th>Days left</th><th>Premium</th><th>Theta (lost per day)</th><th>Vega (per IV point)</th></tr></thead><tbody>
+<tr><td>30</td><td>$15.56</td><td>$0.28</td><td>$0.80</td></tr><tr><td>14</td><td>$10.38</td><td>$0.39</td><td>$0.55</td></tr><tr><td>7</td><td>$7.23</td><td>$0.54</td><td>$0.39</td></tr><tr><td>3</td><td>$4.67</td><td>$0.80</td><td>$0.25</td></tr><tr><td>1</td><td>$2.67</td><td>$1.35</td><td>$0.15</td></tr>
+</tbody></table>
+<p>Two patterns stand out:</p>
+<ol>
+<li><strong>Time decay speeds up.</strong> The option loses $0.28 a day with a month left and $1.35 a day with one day left. Extrinsic value doesn't melt evenly; most of it goes in the last week.</li>
+<li><strong>IV matters less near expiry.</strong> Vega falls from $0.80 to $0.15. With a month left, an IV change can swamp a small stock move. With a day left, it's almost all about where the stock goes.</li>
+</ol>
+<p>For same-day (0DTE) options this is extreme. The same at-the-money call is worth about $1.38 with a full session left, about $0.94 with three hours left and about $0.54 with one hour left, if the stock goes nowhere. That's why 0DTE traders need the move to come quickly: every hour the stock sits still costs real money.</p>
+
+<h2>IV crush: why you can be right and still lose</h2>
+<p>Before a known event like earnings, IV climbs because nobody knows how big the move will be. Once the news is out, that uncertainty is gone and IV drops fast. That drop is IV crush, and it can wipe out a winning direction.</p>
+<p>Here's a worked example. A $150 stock reports after the close, three days before expiry. The 150 call is priced at an IV of 85% and costs <strong>$4.63</strong>. Using the expected move formula, that IV prices in a move of about ±$11.56, or 7.7%.</p>
+<p>The next morning IV falls to 35%. What happens to the call depends on how far the stock moved:</p>
+<table><thead><tr><th>Stock the next morning</th><th>Call price</th><th>Change</th></tr></thead><tbody>
+<tr><td>$153 (up 2%)</td><td>$3.53</td><td class="down">down 24%</td></tr><tr><td>$156 (up 4%)</td><td>$6.14</td><td class="up">up 33%</td></tr>
+</tbody></table>
+<p>The stock went up in both cases. With a 2% move the call still lost almost a quarter of its value, because the drop in IV took away more than the move added. It took a move closer to 4% to come out ahead.</p>
+<p>The lesson isn't that options around earnings are bad. It's that you're paying for a move of a certain size, and the move has to beat what you paid for. A quick way to see the priced-in move: add the at-the-money call and put together. Here that straddle costs about $9.22, roughly 6.1% of the stock price. The straddle runs a little below the 7.7% figure because it prices the average move, which is about 80% of one standard deviation. You can build that straddle on the <a href="/calculator/long-straddle/?src=learn-iv">long straddle calculator</a>.</p>
+
+<h2>Skew and term structure: not every option has the same IV</h2>
+<p>If Black-Scholes were the whole story, every option on SPY would show the same IV. They don't, and the pattern tells you what the market is worried about.</p>
+<p><strong>Skew (across strikes).</strong> On index options like SPX, SPY and QQQ, puts below the stock price usually carry higher IV than calls the same distance above it. Big funds pay up for crash protection, and markets tend to fall faster than they rise. So a put 5% below the price is often priced at a noticeably higher IV than a call 5% above it. Some single stocks flip this: when traders crowd into upside calls, call IV can sit above put IV.</p>
+<p>What it means in practice:</p>
+<ul>
+<li>Out-of-the-money index puts are usually more expensive than the same-distance calls, even with the stock flat.</li>
+<li>A put spread often costs less than you'd expect from the single put, because the strike you're short also carries a high IV.</li>
+<li>When skew steepens fast, the market is paying more for protection, which is useful to notice even if you never trade puts.</li>
+</ul>
+<p><strong>Term structure (across expiries).</strong> Normally longer expiries carry slightly higher IV than shorter ones, because more can happen over more time. Before a known event, the expiry that covers the event jumps above its neighbors, which is the earnings bump from the last section. In a sell-off the whole curve can flip, with short-dated IV above long-dated IV. That inversion is one of the clearer signs that traders are paying for protection right now.</p>
+<p>The VIX is simply the 30-day implied volatility of SPX options, pulled from a strip of strikes. When people say "the VIX is 20," they mean SPX options are priced for about a 20% yearly move, or roughly 1.26% per trading day (20 divided by the square root of 252).</p>
+
+<h2>Is IV high or low right now? IV rank and IV percentile</h2>
+<p>An IV of 40% is low for a biotech and very high for SPY. To judge IV you need to compare a ticker against its own history. Two measures do that:</p>
+<div class="math">\[\text{IV rank} = \frac{\text{IV now} - \text{52-week low}}{\text{52-week high} - \text{52-week low}} \times 100\]</div>
+<p><strong>IV percentile</strong> is the share of days in the past year when IV was lower than it is now.</p>
+<p>They can tell different stories. Suppose a stock's IV ranged from 20% to 80% over the year, but it spent most days between 20% and 30% after a single spike to 80%. With IV at 30% today:</p>
+<ul>
+<li>IV rank is (30 minus 20) divided by (80 minus 20), which is about <strong>17</strong>. Sounds low.</li>
+<li>IV percentile might be around <strong>85</strong>, because IV was lower than 30% on most days. Sounds high.</li>
+</ul>
+<p>One spike stretches the range and drags IV rank down. That's why many traders lean on IV percentile, and look at both.</p>
+<p>How traders use them:</p>
+<ul>
+<li><strong>High IV (rank or percentile above about 50):</strong> premiums are rich. Strategies that collect premium, like credit spreads, benefit if IV falls back. Paying for long options means you need a bigger move.</li>
+<li><strong>Low IV:</strong> premiums are cheap relative to that ticker's history. Long options and debit spreads cost less, and a rise in IV helps them.</li>
+</ul>
+<p>Neither one tells you what to do on its own. They tell you whether you're paying up or getting a discount for the move you expect.</p>
+
+<h2>Putting it together: a 5-step check before any options trade</h2>
+<ol>
+<li><strong>Split the premium.</strong> How much is intrinsic value and how much is extrinsic? Extrinsic value is what you lose if the stock goes nowhere.</li>
+<li><strong>Turn IV into a move.</strong> Use price times IV times the square root of days over 365. Is the move you need bigger or smaller than that?</li>
+<li><strong>Check the calendar.</strong> Is there earnings or a big report before expiry? If so, expect IV to drop right after, and size the move you need accordingly.</li>
+<li><strong>Look at theta.</strong> How much does the option lose per day if nothing happens? With a week or less left, the answer is a lot.</li>
+<li><strong>Compare IV to its own history.</strong> Use IV rank and IV percentile to see whether you're paying a premium or getting a discount.</li>
+</ol>
+
+<h3>Try it on the free calculator</h3>
+<p>The <a href="/calculator/?src=learn-iv">options profit calculator</a> is free, needs no sign-up and shows ads to no one. To see everything in this guide on a real trade:</p>
+<ol>
+<li>Type a trade in plain words, like "long SPY 705 call Dec 19".</li>
+<li>Look at the table. Each cell is the trade's profit or loss at a price and a date, so you can watch theta eat the extrinsic value as the dates move right.</li>
+<li>Move the <strong>IV slider</strong> down 5 points. Every value shifts, even at today's price. That's vega.</li>
+<li>Switch to the <strong>chart</strong>. The shaded band is the expected move, and you can see whether your breakeven sits inside it.</li>
+<li>Ask "chance of profit?" in the chat for the model's estimate.</li>
+</ol>
+<p class="cta-row"><a class="big" href="/calculator/?src=learn-iv">Open the free calculator</a><a class="big ghost" href="/calculator/iron-condor/?src=learn-iv">Try an iron condor</a></p>
+
+<h2>Frequently asked questions</h2>
+<div class="faqs"><h3>What is implied volatility in options?</h3><p>Implied volatility is the size of the moves an option&#x27;s price assumes, written as a yearly percentage. It&#x27;s worked backwards from the option&#x27;s market price using a pricing model like Black-Scholes.</p><h3>Does higher IV make options more expensive?</h3><p>Yes. Higher IV raises the extrinsic value of both calls and puts. For a 30-day at-the-money SPY option, each IV point is worth about $0.80 per share, or $80 per contract.</p><h3>What is IV crush?</h3><p>IV crush is the sharp drop in implied volatility after a known event like earnings, once the uncertainty is gone. It lowers premiums even when the stock moves in your direction.</p><h3>How do I calculate the expected move from IV?</h3><p>Multiply the stock price by IV and by the square root of the days left divided by 365. With SPY at 700 and IV at 18%, the 30-day expected move is about ±$36.</p><h3>Should I use 365 or 252 days?</h3><p>Both are common. Calendar days (365) match how most option IVs are quoted. Trading days (252) are often used for daily moves, like turning the VIX into a daily range. The answers differ only slightly, so pick one and be consistent.</p><h3>What&#x27;s the difference between IV rank and IV percentile?</h3><p>IV rank shows where today&#x27;s IV sits between its 52-week low and high. IV percentile shows how many days in the past year had lower IV. One spike can make IV rank look low while IV percentile looks high.</p><h3>Why do puts have higher IV than calls on SPY?</h3><p>That&#x27;s skew. Large investors pay up for downside protection, and markets tend to fall faster than they rise, so lower-strike puts usually trade at higher IV.</p></div>
+<p class="disc">This article is for education only and is not financial advice. Options carry risk, and you can lose the entire premium you pay or more with some strategies. Example prices are calculated with the Black-Scholes model and are not live quotes. Alfred by A&amp;O Analytics is a research and education tool and never places trades.</p>
+</main>
+<footer><div class="wrap">
+  <p>Alpha &amp; Omega Analytics provides educational tools and market analysis. Nothing here is financial advice or a recommendation to trade any security. Options involve substantial risk.</p>
+  <p><a href="/">Home</a> · <a href="/learn/">Learn</a> · <a href="/calculator/">Calculator</a> · <a href="https://dashboard.tradewithao.com/levels?src=learn">Daily gamma levels</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/risk.html">Risk disclosure</a></p>
+</div></footer>
+</body>
+</html>
