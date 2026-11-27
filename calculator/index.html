@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/calculator/ao-profit-calc.css?v=20261125-site1">
+  <link rel="stylesheet" href="/calculator/ao-profit-calc.css?v=20261127-cap1">
   <style>
     :root{--bg:#000;--panel:#0b0d12;--panel2:#10131a;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--copy:#f3f5f9;--text:#d7dce5;--white:#f3f5f9;--muted:#8d96a7;--faint:#5f6878;--dim:#5f6878;--green2:#3ce68d;color-scheme:dark}
     *{box-sizing:border-box}
@@ -88,14 +88,22 @@
 
 <script>window.__AO_PC_NO_AUTO = true;</script>
 <script src="/calculator/ao-profit-calc.js?v=20261125-site1"></script>
-<script src="/calculator/ao-profit-calc-ui.js?v=20261126-use1"></script>
+<script src="/calculator/ao-profit-calc-ui.js?v=20261127-cap1"></script>
 <script>
   (function () {
+    var API = "https://dashboard.tradewithao.com";
     // Nov 26: anonymous usage counts (page opens, trades built, questions, chart views, Start for $1 clicks)
-    var track = AOProfitCalcUI.beacon ? AOProfitCalcUI.beacon("https://dashboard.tradewithao.com/api/public/calc-event", "site") : function () {};
-    var src = ""; try { src = (new URLSearchParams(location.search).get("src") || "").toLowerCase(); } catch (e) { src = ""; }
-    var C = AOProfitCalcUI.create(document.getElementById("calc"), { live: false, store: "ao.calc.site.v1", exampleSpot: 700, track: track });
-    C.load({ ticker: C.S.ticker || "SPY" });
+    var track = AOProfitCalcUI.beacon ? AOProfitCalcUI.beacon(API + "/api/public/calc-event", "site") : function () {};
+    var q = null; try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+    var src = ((q && q.get("src")) || "").toLowerCase();
+    // Nov 26: Share links (?t=), and the sign-up moments (Send to me, the card after the third trade, open questions).
+    // The calculator never needs an account.
+    var C = AOProfitCalcUI.create(document.getElementById("calc"), {
+      live: false, store: "ao.calc.site.v1", exampleSpot: 700, track: track, shareBase: "https://tradewithao.com/calculator/",
+      capture: { url: API + "/api/public/calc-lead", trialUrl: API + "/try/calculator", privacyUrl: "/privacy.html", src: src, visitor: function () { return track.vid || ""; } }
+    });
+    var shared = q && q.get("t") && AOProfitCalcUI.decodeTrade ? AOProfitCalcUI.decodeTrade(q.get("t"), new Date().toISOString().slice(0, 10)) : null;
+    if (shared) { if (shared.spot) C.S.spot = shared.spot; C.load(shared); } else C.load({ ticker: C.S.ticker || "SPY" });
     track("view", null, src);
     var cta = document.querySelector(".live a"); if (cta) cta.addEventListener("click", function () { track("cta"); });
   })();
