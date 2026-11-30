@@ -378,12 +378,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;font-weight:600}f
 
 <section id="record" class="sec">
 <div class="wrap col">
-<div class="head"><span class="eye">Omega's public record</span><h2 class="h2">An agent trades the model on paper. <span style="color:var(--g)">Every trade stays, unedited.</span></h2><p class="lead">Omega takes its own picks from the model at 10:05 AM ET. No one chooses which to show. The numbers below load live from the record, wins and losses.</p></div>
+<div class="head"><span class="eye">Omega's public record</span><h2 class="h2">The $10K model portfolio. <span style="color:var(--g)">Every trade stays, unedited.</span></h2><p class="lead">Omega takes its own picks from the model at 10:05 AM ET. No one chooses which to show. A $10,000 paper account is built from every one of them, wins and losses, and loads live below.</p></div>
+<div class="btns" id="planbtns" role="group" aria-label="Exit plan">
+<button type="button" class="step is-on" data-p="trail" aria-pressed="true">Trail after +30%</button>
+<button type="button" class="step" data-p="official" aria-pressed="false">As traded</button>
+</div>
 <div class="grid2" style="align-items:stretch">
 <div class="card" style="padding:24px;gap:10px">
-<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted)">OMEGA PAPER ACCOUNT · $10,000 START · 10% PER PICK</span>
+<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted)" id="rk">$10K MODEL PORTFOLIO · TRAIL AFTER +30%</span>
 <b class="big" id="rv">Loading…</b>
 <span style="font-size:14px;color:var(--muted)" id="rs">Loading the live record</span>
+<span style="font-size:13px;color:var(--muted)" id="rh"></span>
 <div class="curve" id="rc" aria-label="Paper account value after each closed pick"></div>
 </div>
 <div class="grid2" style="gap:14px">
@@ -397,7 +402,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;font-weight:600}f
 <div class="row h"><span>DATE</span><span>PAPER PICK</span><span class="hide">ENTRY → EXIT</span><span class="hide">WHY IT CLOSED</span><span class="r">RESULT</span></div>
 <div class="row"><span class="note">Loading the latest closed picks…</span></div>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center"><p class="note" style="max-width:760px">Paper trades at quoted prices, before fees and spreads. Not anyone's account. The paper account puts 10% of its balance on each pick. The rules for entries and exits are set before any trade is scored. Past results do not predict future ones.</p><a href="/record/" style="font-weight:800">Open the full record →</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center"><p class="note" style="max-width:760px" id="rnote">Hypothetical $10,000 paper account built from the public record: 10% of the closed balance per pick, 5% for picks from Nov 9, no fees. <b>Trail after +30%</b> takes the same picks and replays a different exit on their 5-minute prices (once a pick is up 30%, it trails 25% off its high). Those exits were not taken; <b>As traded</b> shows the exits that were. Past results do not predict future ones. Education only, not financial advice.</p><a href="/record/" style="font-weight:800">Open the full record →</a></div>
 </div>
 </section>
 
@@ -564,34 +569,43 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;font-weight:600}f
   // preload the other tab images after load so switching is instant
   window.addEventListener("load",function(){setTimeout(function(){[modes.pro,steps[2],steps[3],steps[4],tools.flow,tools.breadth].forEach(function(v){var i=new Image();i.src=v[0]})},1500)});
 
-  // live record: the same math as the record page (10% of balance per pick, $10,000 start)
-  var API="https://dashboard.tradewithao.com/api/public/";
+  // Nov 30 (owner): the record section is the $10K model portfolio, the same card and the same math as the dashboard's
+  // Track Record. It loads the dashboard's own ao-portfolio-sim.js so the two never disagree. Trail after +30% opens first,
+  // labeled as a replay; As traded is one tap away.
+  var API="https://dashboard.tradewithao.com/api/public/",SIM="https://dashboard.tradewithao.com/beginner-ui/ao-portfolio-sim.js";
   function usd(v){return "$"+Math.round(v).toLocaleString("en-US")}
   function pct(v){return (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%"}
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function day(ms){return new Date(ms).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"America/New_York"})}
-  fetch(API+"track-record",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
-    var rows=(d.trades||[]).filter(function(x){return x&&!x.shadow&&!x.unpriced&&x.status==="closed"&&isFinite(Number(x.resultPct))&&x.exitAt}).map(function(x){return{x:x,o:Date.parse(x.openedAt)||Date.parse(x.exitAt),e:Date.parse(x.exitAt)}}).sort(function(a,b){return a.o-b.o||a.e-b.e});
-    if(!rows.length)throw 0;
-    var done=[];rows.forEach(function(r){var bal=10000;done.forEach(function(c){if(c.e<=r.o)bal+=c.pnl});r.pnl=bal*0.10*Number(r.x.resultPct)/100;done.push(r)});
-    var byE=rows.slice().sort(function(a,b){return a.e-b.e}),bal=10000,curve=[10000],peak=10000,dip=0;
-    byE.forEach(function(r){bal+=r.pnl;curve.push(bal);if(bal>peak)peak=bal;dip=Math.max(dip,(peak-bal)/peak*100)});
-    var w=rows.filter(function(r){return r.pnl>0}),l=rows.filter(function(r){return r.pnl<0});
-    var gw=w.reduce(function(a,r){return a+r.pnl},0),gl=-l.reduce(function(a,r){return a+r.pnl},0);
-    var aw=w.length?w.reduce(function(a,r){return a+Number(r.x.resultPct)},0)/w.length:0,al=l.length?l.reduce(function(a,r){return a+Number(r.x.resultPct)},0)/l.length:0;
-    var v=one("#rv");v.textContent=usd(bal);v.className="big "+(bal>=10000?"up":"dn");
-    one("#rs").textContent=pct((bal/10000-1)*100)+" since "+(d.startedAt?day(Date.parse(d.startedAt)):"the start")+" · "+rows.length+" closed picks";
-    one("#rw").textContent=Math.round(w.length/rows.length*100)+"%";
-    one("#rp").textContent=gl>0?(gw/gl).toFixed(2):"–";
-    one("#ra").innerHTML='<span class="up">'+pct(aw)+'</span> / <span class="dn">'+pct(al)+"</span>";
-    one("#rd").textContent=dip>0?"−"+dip.toFixed(1)+"%":"0%";
-    var lo=Math.min.apply(null,curve),hi=Math.max.apply(null,curve);if(hi-lo<1)hi=lo+1;
-    var W=600,H=170,p=curve.map(function(c,i){return (i/(curve.length-1)*W).toFixed(1)+","+(8+(hi-c)/(hi-lo)*(H-16)).toFixed(1)}),base=(8+(hi-10000)/(hi-lo)*(H-16)).toFixed(1),col=bal>=10000?"var(--g)":"var(--red)";
-    one("#rc").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Paper account from $10,000 to '+usd(bal)+'"><line x1="0" x2="'+W+'" y1="'+base+'" y2="'+base+'" style="stroke:var(--line3)" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/><polygon points="0,'+H+" "+p.join(" ")+" "+W+","+H+'" style="fill:'+col+'" opacity=".1"/><polyline points="'+p.join(" ")+'" fill="none" style="stroke:'+col+'" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>';
-    var last=byE.slice(-6).reverse();
-    one("#rt").innerHTML='<div class="row h"><span>DATE</span><span>PAPER PICK</span><span class="hide">ENTRY → EXIT</span><span class="hide">WHY IT CLOSED</span><span class="r">RESULT</span></div>'+last.map(function(r){var x=r.x,res=Number(x.resultPct);
-      return '<div class="row"><span class="mono" style="color:var(--muted)">'+day(r.e)+'</span><span><b>'+esc(x.contract||x.ticker)+'</b>'+(x.horizon?' · '+esc(x.horizon):'')+'</span><span class="hide mono">$'+Number(x.entry).toFixed(2)+' → $'+Number(x.exitPrice).toFixed(2)+'</span><span class="hide" style="color:var(--muted)">'+esc(x.exitReason||"")+'</span><b class="mono r '+(res>=0?"up":"dn")+'">'+pct(res)+'</b></div>'}).join("");
-  }).catch(function(){one("#rv").textContent="See the record";one("#rs").textContent="The live record could not load here. Every trade is on the record page.";one("#rt").innerHTML='<div class="row"><a href="/record/">Open the full record →</a></div>'});
+  function fail(){one("#rv").textContent="See the record";one("#rs").textContent="The live record could not load here. Every trade is on the record page.";one("#rt").innerHTML='<div class="row"><a href="/record/">Open the full record →</a></div>'}
+  function loadSim(){return new Promise(function(ok,no){if(window.AOPortfolioSim)return ok(window.AOPortfolioSim);var sc=document.createElement("script");sc.src=SIM;sc.async=true;sc.onload=function(){window.AOPortfolioSim?ok(window.AOPortfolioSim):no()};sc.onerror=no;document.head.appendChild(sc)})}
+  var LABEL={trail:"TRAIL AFTER +30%",official:"AS TRADED"};
+  Promise.all([loadSim(),fetch(API+"track-record",{cache:"no-store"}).then(function(r){return r.json()})]).then(function(v){
+    var S=v[0],d=v[1],trades=(d.trades||[]).filter(function(x){return x&&!x.shadow&&!x.unpriced});
+    var sims={trail:S.simulate(trades,"trail"),official:S.simulate(trades,"official")};
+    if(!sims.official.positions)throw 0;
+    var since=d.startedAt?day(Date.parse(d.startedAt)):"the start";
+    function paint(plan){
+      var c=sims[plan],o=sims.official,up=c.final>=c.start;
+      one("#rk").textContent="$10K MODEL PORTFOLIO · "+LABEL[plan];
+      var rv=one("#rv");rv.textContent=usd(c.final);rv.className="big "+(up?"up":"dn");
+      one("#rs").textContent=pct(c.returnPct)+" since "+since+" · "+c.positions+" closed picks";
+      one("#rh").innerHTML=plan==="trail"?"Same picks, exit replayed on "+c.replayed+" of "+c.positions+" (the rest count as traded). Not trades that were taken. As traded: <b>"+usd(o.final)+"</b> ("+pct(o.returnPct)+").":"The exits Omega actually took. Trail after +30%, replayed: <b>"+usd(sims.trail.final)+"</b> ("+pct(sims.trail.returnPct)+").";
+      one("#rw").textContent=c.winRate+"%";
+      one("#rp").textContent=c.profitFactor==null?"–":c.profitFactor.toFixed(2);
+      one("#ra").innerHTML='<span class="up">'+pct(c.avgWin||0)+'</span> / <span class="dn">'+pct(c.avgLoss||0)+"</span>";
+      one("#rd").textContent=c.maxDrawdownPct<0?"−"+Math.abs(c.maxDrawdownPct).toFixed(1)+"%":"0%";
+      var curve=c.curve.map(function(p){return p.v}),lo=Math.min.apply(null,curve),hi=Math.max.apply(null,curve);if(hi-lo<1)hi=lo+1;
+      var W=600,H=170,pts=curve.map(function(cv,i){return (i/(curve.length-1)*W).toFixed(1)+","+(8+(hi-cv)/(hi-lo)*(H-16)).toFixed(1)}),base=(8+(hi-c.start)/(hi-lo)*(H-16)).toFixed(1),col=up?"var(--g)":"var(--red)";
+      one("#rc").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="$10K model portfolio from $10,000 to '+usd(c.final)+'"><line x1="0" x2="'+W+'" y1="'+base+'" y2="'+base+'" style="stroke:var(--line3)" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/><polygon points="0,'+H+" "+pts.join(" ")+" "+W+","+H+'" style="fill:'+col+'" opacity=".1"/><polyline points="'+pts.join(" ")+'" fill="none" style="stroke:'+col+'" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>';
+      var last=c.ledger.slice(0,6);
+      one("#rt").innerHTML='<div class="row h"><span>DATE</span><span>PAPER PICK</span><span class="hide">ENTRY → EXIT</span><span class="hide">WHY IT CLOSED</span><span class="r">RESULT</span></div>'+last.map(function(r){var x=r.x,res=Number(r.pct),traded=Number(x.resultPct),rep=plan!=="official"&&Math.abs(res-traded)>=0.05;
+        var why=rep?"Trail replay (traded "+pct(traded)+")":esc(S.exitLabel(x).text);
+        return '<div class="row"><span class="mono" style="color:var(--muted)">'+day(r.exit)+'</span><span><b>'+esc(x.contract||x.ticker)+'</b>'+(x.horizon?' · '+esc(x.horizon):'')+'</span><span class="hide mono">$'+Number(x.entry).toFixed(2)+' → '+(rep?'replayed':'$'+Number(x.exitPrice).toFixed(2))+'</span><span class="hide" style="color:var(--muted)">'+why+'</span><b class="mono r '+(res>=0?"up":"dn")+'">'+pct(res)+'</b></div>'}).join("");
+    }
+    paint("trail");
+    group(one("#planbtns"),"data-p",paint);
+  }).catch(fail);
 })();
 </script>
 </body>
